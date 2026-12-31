@@ -1,0 +1,20 @@
+{
+  "id": "3-light-bar",
+  "type": "device",
+  "name": "RGB Light Bar, 3 lights",
+  "names": { "tr": "RGB Işık Çubuğu, 3 ışık" },
+  "version": "1.1.2",
+  "author": "Hüseyin Yamakoğlu <huseyin@yamakoglu.com>",
+  "license": "GPL-3.0-only",
+  "requires": { "driver": "steelseries-alc", "minVersion": "1.5.0" },
+  "controllers": ["1038:1163"],
+  "driverOptions": { "colorScale": [255, 255, 255] },
+  "generic": true,
+  "description": "The light bar of the Stealth 18 Mercedes-AMG (USB 1038:1163), between the keyboard and the touch pad: three lights, 0 to 2 from left to right; its lid has no light. \"colorScale\" lets every channel of the controller through; the color correction makes white look white.",
+  "zones": [
+    { "id": "bar", "type": "strip", "name": "RGB Light Bar", "names": { "tr": "RGB Işık Çubuğu" },
+      "words": { "label": "Light bar", "inSentence": "light bar", "tr": { "label": "Işık çubuğu", "inSentence": "ışık çubuğu" } },
+      "size": [3, 1], "colorCorrection": { "r": 1, "g": 0.58, "b": 0.58 }, "edge": "front", "look": "smooth", "leds": [0, 1, 2] }
+  ],
+  "check": ["bar:0", "bar:2"]
+}

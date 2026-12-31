@@ -1,0 +1,107 @@
+# RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
+# Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+#
+# This file is part of RGB Manager for MSI Laptops.
+#
+# RGB Manager for MSI Laptops is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, version 3.
+#
+# RGB Manager for MSI Laptops is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with RGB Manager for MSI Laptops.  If not, see <https://www.gnu.org/licenses/>.
+#
+# SPDX-License-Identifier: GPL-3.0-only
+
+# Every push: the build (with every package checked) and all the checks of the repository. The exe and the Linux
+# packages that came out can be downloaded from the run's page, so that a change can be tried without building it.
+# The push of a version's tag (v1.0.0) puts the same files into the draft of a release, with the version's part of the
+# changelog as its text; GitHub shows the SHA-256 of each file beside it. It is published by hand. The files' names say
+# the system and not the version, so the address of each stays the same: releases/latest/download/<the file>.
+# Of the self-tests the golden traces are run here, whose clock is their own. Part of the others measures times and draws
+# on a screen, which a shared server does not give evenly: they are run on one's own computer (docs/guides/contributing.md).
+# Each action is named by its commit, which nobody can move, with its version beside it (tools/check-versions.ps1).
+name: Build and checks
+on:
+  push:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '11.0.x'   # (Directory.Build.props, TargetFramework)
+      - name: Build
+        shell: powershell
+        run: .\build\build.ps1 -NoTests -Linux
+      - name: All checks
+        shell: powershell
+        run: .\build\check.ps1 -All
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rgb-manager-for-msi-laptops
+          path: |
+            bin/rgb-manager-for-msi-laptops_*
+          if-no-files-found: error
+  # on its own: another computer's math library may round a color otherwise, which is to be looked at but holds up no file
+  traces:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '11.0.x'
+      - name: Golden traces
+        shell: powershell
+        run: .\tools\golden-trace.ps1 compare
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write       # these two: for the attestation alone
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: rgb-manager-for-msi-laptops
+          path: files
+      # GitHub's own record that this workflow built these files from this commit: "gh attestation verify" asks for it. A
+      # private repository has none (but on GitHub Enterprise Cloud).
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        if: ${{ !github.event.repository.private }}
+        with:
+          subject-path: files/rgb-manager-for-msi-laptops_*
+      - name: Draft of the release
+        working-directory: files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # the tag names the version that was built, and every file is there
+          v="${GITHUB_REF_NAME#v}"
+          [ "$(dpkg-deb -f rgb-manager-for-msi-laptops_debian_amd64.deb Version)" = "$v" ]
+          ls rgb-manager-for-msi-laptops_windows.exe rgb-manager-for-msi-laptops_arch_x86_64.pkg.tar.gz rgb-manager-for-msi-laptops_linux_x64.tar.gz
+          # its part of the changelog, whose links are the repository's files; nothing written there: no release
+          awk -v h="## [$v]" 'index($0, h) == 1 { on = 1; next } /^## |^\[[^]]*\]: / { on = 0 } on' ../CHANGELOG.md \
+            | sed "s#](docs/#]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/docs/#g" > ../notes.md
+          grep -q '[^[:space:]]' ../notes.md
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "RGB Manager for MSI Laptops $v" --notes-file ../notes.md rgb-manager-for-msi-laptops_*

@@ -1,0 +1,515 @@
+ZONE keyboard leds=98 effects=188 aquarium arrowWind audioBars audioPulse aurora balance ball ballPit battery bees binary bokeh breathing bricks bubbles candle candyStripes carWelcome cascade caustics cellRows chase checker chevron circuit clock clouds collide colorCycle comet confetti contour corners countdown cradle crossBeams crystal daylight diskActivity dissolve drip dvd ecg embers equalizer eyes fairyLights fallingBlocks fanSpeed fire fireflies fireworks flag flock flower fountain fractal frames frost fuse galaxy glitch gpuLoad gradient gradientScroll heartbeat heatmap helix highway honeycomb hueSwing hwDisco hwProgram hwReactive hwWave invaders jellyfish juggle kaleidoscope keyBurst keyCharge keyCross keyDrops keyEqualizer keyGlow keyIce keyLightning keyPaint keyRipple laptopReading laserFan lava levelMeter life lightCycles lightSwords lightning liquid lissajous loading lockKeys matrixRain melting meteor microphone mirrorBall moire morse mosaic neon netActivity ocean orbits pacman panes pendulum petals picture pinball pinwheel pipes pixelIcons plaid plasma plasmaGlobe police pong popcorn radar radial rainGlass rainbowWave ripple rotGradient rubik sand scanner screenMirror shapes shimmer shortcuts shySwarm sinewave slots smoke snake snow soap soda solarFlares sorting spaceBattle sparkler spiral splatter spotlights springs stack stadium stainedGlass starlight static storm strobe sunrise supernova sweep synthwave sysload temperature textScroll timer trafficLight tunnel tvGlow twinWheels twoTides typingSpeed volcano vortex warp washer watercolor waterfall welcomeSweep wildfire wipe zigzag
+FX aquarium keyboard caps=1 frames=dac9e9797c9d,5d139670e4c2,73079a93c71d,01a97c31bbbe,ffaeb3481d26,d6c2a67b868c,eece7c2e4af4 cycle=0
+FX arrowWind keyboard caps=1 frames=ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517 cycle=0
+FX audioBars keyboard skipped (reads the system)
+FX audioPulse keyboard skipped (reads the system)
+FX aurora keyboard caps=1 frames=ea50aa244d8b,709e278c0e7b,0c7ec693d90d,f12b3804287c,e321b0898085,696cce94b2c8,cff8ad4166e8 approx=87c30d7ed793 cycle=0
+FX balance keyboard caps=1 frames=fb29d83fa1e6,b7a064b7d25a,a01af5c79f86,52f8428de06f,733b47ef2ecc,2ed5f243faf7,733b47ef2ecc cycle=0
+FX ball keyboard caps=1 frames=4ad80ff80a15,473894f1475c,61159b2f7b6d,cea5a162f146,4476575d45af,5964badfc6cf,b00aa0cd4f62 cycle=0
+FX ballPit keyboard caps=1 frames=91ea369fb541,42af482b07cb,1d7d71303fd7,77944f24769a,3cb3da797935,ee3ccb38720e,dd165add5eae cycle=0
+FX battery keyboard skipped (reads the system)
+FX bees keyboard caps=1 frames=302902611841,130644ebd5b1,e85e9cdd925c,0ecfef338320,b99e80e85866,5fb2864a9dce,8e6a5630d27d cycle=0
+FX binary keyboard caps=1 frames=6fe1db255114,a5c91baea978,180f5f953c5e,f0d98744ead7,4d0e4d1cbc45,e2d133cdf1a1,07f588adff17 cycle=0
+FX bokeh keyboard caps=1 frames=a4ddf1d63e23,0910abe64ee7,4fde4d263c5c,fe27a6dce978,78ee5cf962ee,a0b5938d9e7b,68b731ad582a cycle=0
+FX breathing keyboard caps=3 frames=31c455e893de,3caefbc03fe2,35998f0820e6,3980306b733d,5bf9f71ed669,ebc30d0f2f41,3b85f884d422 compile=bdc75bcf311c approx=bdc75bcf311c cycle=5.12
+FX bricks keyboard caps=1 frames=2b321bc82088,afcf308c1467,311a37ee763e,2be2374ba1aa,a15bd075d186,091fb47618b7,b88a14779967 cycle=0
+FX bubbles keyboard caps=1 frames=8752e0a04107,2ab9498ee197,bbe618e914ec,0f1f68af4adb,5db425041d53,19347aed4a3a,4519e1a151a1 cycle=0
+FX candle keyboard caps=1 frames=497e2a0e486f,36e185b731ab,602f3bc1be7f,d174ffecfa19,ac9438bf21d7,c7db27e8ff3e,13c3e7617e37 approx=eb1e10db9f4c cycle=0
+FX candyStripes keyboard caps=1 frames=a055693868f7,c3563bd145db,b71559dda9e6,718b0dab1fae,7cefeb0ff8ef,7706766e535d,32c1f7a0a297 cycle=3.80952380952381
+FX carWelcome keyboard caps=1 frames=ff2bc8f42517,99a75125a044,b937b1f745d9,989b4b22dcb5,7ee7ef2105d8,ff2bc8f42517,7ee7ef2105d8 approx=6c8e40e28b26 cycle=4.75
+FX cascade keyboard caps=1 frames=ff2bc8f42517,8296f3ec5b96,3c94de2b2828,7b12cfb9ee02,28e97fcaf0c6,5933953c318d,9d502ecdcb9b approx=7f946b52fbc7 cycle=2.68
+FX caustics keyboard caps=1 frames=bf8f5cc2fe24,2322f658017c,e9779ceb7326,cebcbc1bbbd8,d3b15bb4106f,8c07ab774206,63f482482a85 cycle=0
+FX cellRows keyboard caps=1 frames=867706a18c2f,867706a18c2f,6eefdb456c51,eb3fff19903a,dae617d279fc,2ce7ee599eb8,e43f28c56e18 cycle=0
+FX chase keyboard caps=1 frames=d0d950433bca,dd5925292c70,701f623ae956,d0d950433bca,76e9d482629a,26cf07659fd0,b6810d853c28 approx=f03e8a8654f9 cycle=2
+FX checker keyboard caps=1 frames=b58131000ecc,7ae09e5fddb6,23d6dcf7c37b,b8f9ce122c0b,8604716604d8,52fe1eebc368,d17f1869abee approx=cbc25d9566e4 cycle=2
+FX chevron keyboard caps=1 frames=9d43fa938b63,732da4aa6ed4,26a31d89fdf5,ea2b03e417c4,26427e588d06,eceb945b7d2e,0b015b046707 approx=0611b71a277f cycle=3
+FX circuit keyboard caps=1 frames=71e9792eb2c6,475ef01c4c41,8e611813fd03,e157ee9c8b8b,48a6477195dd,c37f6473c2a5,089d7a7ca7cb cycle=0
+FX clock keyboard skipped (reads the system)
+FX clouds keyboard caps=1 frames=c4a8a915e12f,33c770a89212,b756e1e40b50,e10da3472a76,d94ec93cbef3,fabe4588ded2,82408df0abb2 cycle=0
+FX collide keyboard caps=1 frames=fb99bf775762,4d2dc35651b0,bc6c6ae3dc1c,a7bdcbdf066c,1b05169b0be4,8d4e8c13faee,29f5393c5502 approx=9255a8741371 cycle=4
+FX colorCycle keyboard caps=3 frames=d88304be5215,468fdad0771b,6239afb89c18,9ed305b2af22,7da1f979b750,3f8918e1ee24,c34d9340cfba compile=8241897c7c8d approx=8241897c7c8d cycle=9.6
+FX comet keyboard caps=1 frames=e552e9c80b49,2db659ed7add,75ca97508b25,322b85c93fbe,bde4eb28c36a,ac310b2276f5,fb7dd863f2b4 approx=95fa4b5723cb cycle=4
+FX confetti keyboard caps=1 frames=ff2bc8f42517,4d4125109790,52ac62cc6134,a9965a6b0987,b6f3d6522640,4fce9731b5f7,ac02e9f0cb89 approx=7a8ca7e1350d cycle=0
+FX contour keyboard caps=1 frames=b3a0598765d2,2687916cf07b,8e21779b2e60,b1ceed1c0e74,71fad18926f7,7c5164e62b26,17ce8fa95a59 cycle=0
+FX corners keyboard caps=1 frames=de1a3d88ced3,1e4c74573ac8,fdda08675108,c2edf2a55a2e,5166692580c5,16c75f795d10,b35cf6941ca5 cycle=16
+FX countdown keyboard caps=1 frames=7725c7e76768,00da5b48b1ea,0ea4abd98884,1c35bae55fc8,ea9ad47d0552,46951db2c1d9,2ab06b122c2d cycle=305
+FX cradle keyboard caps=1 frames=6c44001096e0,5636451dc054,400156419f68,88d399251a52,e3926a36f792,9f2c0fed6cd3,e3e2feb3108c cycle=2
+FX crossBeams keyboard caps=1 frames=5d6666790546,042d6ffa81c3,e15fd8ae88eb,f246339ce742,bd7ac47c7bc6,39ecdf66b3e2,f46172db2d23 cycle=0
+FX crystal keyboard caps=1 frames=e769340ba69b,4c757dc24213,733afd280319,b005f2600f3f,04dc46b6854a,a0106b42c10a,56703885633d cycle=0
+FX daylight keyboard skipped (reads the system)
+FX diskActivity keyboard skipped (reads the system)
+FX dissolve keyboard caps=1 frames=2f39fced7a15,f4bee1e07ad9,c202f996656a,01312ec3b858,0ecbc5b38e99,6b91709f7907,1ce6a62d9c33 approx=fb16bc4537f7 cycle=10.4
+FX drip keyboard caps=1 frames=a10e4313a84f,e5b21b07fbcc,f4bad9a653ce,55ee25b78f1c,2801b4826f9f,1befde14aa9e,45c05f040751 cycle=0
+FX dvd keyboard caps=1 frames=119944f9790b,1530d464fad6,396a44f43900,43d3eb32ed21,0277f5088440,312a5289ba5f,221b6b5b8646 cycle=0
+FX ecg keyboard caps=1 frames=cbcfb39fd8a8,3edcdfa341bb,6d7273c1c5df,6da70ad394b8,1f1796d0acd5,3d6c0828250d,f5894951a4bd cycle=15
+FX embers keyboard caps=1 frames=83c18aa45161,b137805349fe,70580fb4751c,5b2062b3af13,1ab79eb6c41b,bad65d8dbdbd,2580d0c59185 cycle=0
+FX equalizer keyboard caps=1 frames=c45c30686631,5f70d924d1d3,e5a1d123e9a0,2a9d860f6f36,0845c2e36c2f,e5987f6af3d8,ce649b7398cf approx=de86a97bbd15 cycle=0
+FX eyes keyboard caps=1 frames=ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,954dc20f2176,954dc20f2176,160e5442df50,e4b5c897c71a approx=1afb6b52f7d6 cycle=0
+FX fairyLights keyboard caps=1 frames=f493663c1f5b,42313db7e148,a16860d2d405,ad7e21996f4f,88f7f9843a2e,21a51119c89c,d9901e30dee1 cycle=0
+FX fallingBlocks keyboard caps=1 frames=fbb92eae3a2a,bd4bfc42a570,96b6aa779f89,7ea5fc298224,e5a679f06193,5eb876cdd35f,0449c8385d10 cycle=0
+FX fanSpeed keyboard skipped (reads the system)
+FX fire keyboard caps=1 frames=39d5b52250f1,24d519b0c1c7,c5e58e812570,f049ff14e6b2,938e9b081dd2,2e9fcae0bd2b,4497f5f4b980 approx=fc207a18af45 cycle=0
+FX fireflies keyboard caps=1 frames=258d4493aed8,786a6e820ce8,86c64b4c2efd,a900943376c0,f4efe5b3bae5,533f4a4e3892,a3035345f1fa approx=8c8d6d59aeec cycle=0
+FX fireworks keyboard caps=1 frames=a0efcdc36252,9a2b5446085b,d7571aef221b,bea7c5fe2282,ba9accc6e019,09733ba13458,a2fd9023ea29 approx=2261a7f9cd18 cycle=0
+FX flag keyboard caps=1 frames=f3b15e84ccdf,46a6cc7018c0,5208d1b4c9ae,4663b38823aa,765e48b9771f,34e067a9f5a0,b57ec8770074 cycle=31.41592653589793
+FX flock keyboard caps=1 frames=b982e63b5bee,a8bb6fea1da8,1d370bbaec53,52a4d2e26e6c,e1b15e70373c,9014b3962c5e,5c250103d156 cycle=0
+FX flower keyboard caps=1 frames=f398c7fc7106,90bc3a5c94e2,d3684a1a50d3,4f38414cdfdb,a2141d2dff72,2792b3728aab,68b071528b64 cycle=0
+FX fountain keyboard caps=1 frames=06eeaf35257c,ff097d33fbbf,8c3f1a6877a2,ca6cbd569a7e,3ab57f39a12a,835bf10ac7ab,929af1952327 cycle=0
+FX fractal keyboard caps=1 frames=ef4562f44280,d4e89f9e2a00,fd4796a74d42,5ba60f0f8d02,9e9de797651b,e181005e475d,e30d057c4a06 cycle=0
+FX frames keyboard caps=1 frames=ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517 cycle=0
+FX frost keyboard caps=1 frames=328d166c8886,328d166c8886,816c480fa477,84216b089178,943ce9fd0793,1edceecab5aa,9daf992ac80d cycle=0
+FX fuse keyboard caps=1 frames=28d159c494d3,abc5e6c5afae,59b971da2c0a,94be6b261337,da59f0588b30,75de1b7e849e,41c1403b62af cycle=0
+FX galaxy keyboard caps=1 frames=7791b3ba109b,eef671ab6127,f3bfd7bdbe7d,1c682f2676aa,23f53957eb0a,5d23cb35386a,3c360bda6700 cycle=0
+FX glitch keyboard caps=1 frames=d624f02e2cff,780b9797ac7c,969333cf4b7c,d326526419f9,daf7a0c08eac,16f883684a92,5ba9ef0d5db5 approx=7c204f59bbc6 cycle=0
+FX gpuLoad keyboard skipped (reads the system)
+FX gradient keyboard caps=5 frames=6de5b6ba9ccb,6de5b6ba9ccb,6de5b6ba9ccb,6de5b6ba9ccb,6de5b6ba9ccb,6de5b6ba9ccb,6de5b6ba9ccb cycle=0
+FX gradientScroll keyboard caps=1 frames=3df93b37e11f,0a0511368ec7,30e3d2af7ea3,48162bea466f,2df37b07922c,02578fe70e0d,67bd50a557f6 approx=7b698eb739af cycle=4
+FX heartbeat keyboard caps=1 frames=e24f4551a112,ac7218d97a83,eeadc8e0aff3,e24f4551a112,1d491e9285a2,e24f4551a112,e24f4551a112 approx=c333c60e5385 cycle=1
+FX heatmap keyboard caps=1 frames=f189ff0bedd2,f189ff0bedd2,f189ff0bedd2,f189ff0bedd2,f189ff0bedd2,f189ff0bedd2,f189ff0bedd2 cycle=0
+FX helix keyboard caps=1 frames=c7a230d1b96b,dc8f50bae3c8,4d182c2480e0,26890d03a95f,ba5af9b9b8f4,a1803e2f85a5,3c5f651f77de approx=a6df10881cd9 cycle=2
+FX highway keyboard caps=1 frames=832624d4c021,28e78d9d2860,05248fd8d3ef,89fd452c5c82,0242800d31bd,3ad81af2ceb8,a6b929445495 cycle=0
+FX honeycomb keyboard caps=1 frames=e6f6d3462221,ab75b2a37f8e,0f1fc7ec848f,57aa2a5a3afb,86394a8166d1,3c3393e8315b,4fad7fd3f06f cycle=0
+FX hueSwing keyboard caps=1 frames=36bb29e1b881,97ec0526c8ff,5aa81f50eac1,a3bc2d28aa12,87a8c349f101,a190813fcc98,36202a07a6bc cycle=6
+FX hwDisco keyboard caps=3 frames=8eda0b712c3e,8216758b2995,4f79716e9d14,945e4b4c258c,cf91aa494540,baa69c42c58f,ccb730fb84a9 compile=17471cd084a0 approx=17471cd084a0 cycle=3.84
+FX hwProgram keyboard caps=3 frames=ff2bc8f42517,11dff6635ed5,2ee50386455a,bc112ddc5deb,23d0f71c40c8,84b7aa0ae913,7cb06b440799 compile=dd279a62d9a5 approx=dd279a62d9a5 cycle=5.76
+FX hwReactive keyboard caps=3 frames=ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517 cycle=0 react=255.255.255/500 perkey=df8f138e0ffb
+FX hwWave keyboard caps=3 frames=a8b9923378c2,88fd78fd776b,4a88ba5588bf,2b38d7b8102b,1b151ea98888,4fa298a5f852,e4f45889d17c compile=9598d876b1b8 approx=9598d876b1b8 cycle=8.64
+FX invaders keyboard caps=1 frames=c0c453c2f5f2,4a1e2feb6a31,f3675b2955ef,07659574f962,0e5690a5e007,c794a3c3c923,013b254549ad cycle=0
+FX jellyfish keyboard caps=1 frames=bbe8ee487134,76eb6cbadb40,f81c1541fdc5,d823b0853d06,5b2b6dc97a18,f6b183b22d21,36823bcb0012 cycle=0
+FX juggle keyboard caps=1 frames=e085732713f5,134e578c71e5,4a82798732a0,ac384741090c,54be90f28845,56090f1c0a90,544db2f8a384 approx=878239f266f3 cycle=0
+FX kaleidoscope keyboard caps=1 frames=fa8b825ba004,ddd37fd97598,d8ce36939ad9,3fe5544ed04b,dcd4c969a28b,02d5ec2d1d4f,4ecbac69136d cycle=0
+FX keyBurst keyboard caps=1 frames=ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517 cycle=0
+FX keyCharge keyboard caps=1 frames=ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517 cycle=0
+FX keyCross keyboard caps=1 frames=ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517 cycle=0
+FX keyDrops keyboard caps=1 frames=ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517 cycle=0
+FX keyEqualizer keyboard caps=1 frames=ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517 cycle=0
+FX keyGlow keyboard caps=1 frames=ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517 cycle=0
+FX keyIce keyboard caps=1 frames=659765ea0f69,d1acec4d783d,d05bae435862,1cd6f1070fd3,3aa1a4a3f7db,dca169a356ab,ff9145cc6ab1 cycle=0
+FX keyLightning keyboard caps=1 frames=ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517 cycle=0
+FX keyPaint keyboard caps=1 frames=ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517 cycle=0
+FX keyRipple keyboard caps=1 frames=ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517 cycle=0
+FX laptopReading keyboard skipped (reads the system)
+FX laserFan keyboard caps=1 frames=23635d9c67e1,a23b18c66a43,959cae6b55a7,28bebebf1077,5eae8066b256,7b076a3d40ac,17ffe9113d05 cycle=0
+FX lava keyboard caps=1 frames=668e41092b0d,c8a7f9f32bf5,f80fc50e873f,8ea6e53bf662,5638fe7b08dd,8283433e5f1f,f4b7f1969330 approx=94a120f317d9 cycle=0
+FX levelMeter keyboard skipped (reads the system)
+FX life keyboard caps=1 frames=b7d7364570e5,b7d7364570e5,b7d7364570e5,78689d655e26,32b4e9ad6a27,26f2b9a051b4,ef76f5f6c751 approx=23200d4b936a cycle=0
+FX lightCycles keyboard caps=1 frames=45dfb16e24bc,070056843c7c,1c1e5f27acb2,be3fab6a2524,3139e1262f23,8e1e76e49ca2,c5a088c8588e cycle=0
+FX lightSwords keyboard caps=1 frames=dbd7d22cacfd,c8e22459d261,3e884e3f50a4,fba446ee2c4b,abb9d3bd450f,8c85d58f1e2f,56f93ff33a1d cycle=0
+FX lightning keyboard caps=1 frames=8863ff590005,8863ff590005,8863ff590005,5e2dc4df05e6,8863ff590005,8863ff590005,8863ff590005 approx=eb6456e25786 cycle=0
+FX liquid keyboard caps=1 frames=43c1fae2abc9,87b075504097,de0ba996dd2e,d9ca41d5631a,9af0ad859c5b,c498aa76a463,fcb4a3534917 cycle=0
+FX lissajous keyboard caps=1 frames=b922890f3c31,b524b7bc6b40,11d87d9baa7c,a52c9eef873f,90c014967b97,af25d215921c,5d9a75428570 cycle=0
+FX loading keyboard caps=1 frames=65b2cbe05330,87662b4d1d84,82c2c1d03457,312b09759d2a,93309cccaa58,312b09759d2a,6f8036acf87d cycle=1.3
+FX lockKeys keyboard skipped (reads the system)
+FX matrixRain keyboard caps=1 frames=17b4d48a2d4c,2d31e5917be9,344195529cff,3694ef043f7d,b00a8bebb6ab,1baf6ad939c0,a7e3a6790702 approx=134b3145d77d cycle=0
+FX melting keyboard caps=1 frames=1cce7014052d,5f99acd26cc5,a6ab1ff6da64,746c3decdd5b,543dc2fa11d7,4bafa3a74a53,8057ecd785f5 cycle=0
+FX meteor keyboard caps=1 frames=29edb550ac13,42a90e940b3a,edb22d13d286,5e9b2f85394e,50605b5f2687,a0efcdc36252,ec41e96461e5 cycle=0
+FX microphone keyboard skipped (reads the system)
+FX mirrorBall keyboard caps=1 frames=7c3f1420c971,3f6542490a71,96afcd16bf29,4e5b6e075e47,7f4f3f8a8d7e,46ee7e79f94a,4e588414cf1a cycle=19.039955476301778
+FX moire keyboard caps=1 frames=935acfed3ed0,d3ea41f49496,ac872554f60f,cf1077db0d55,d44506e4d5ea,5fcfddf9c6ae,3e5ae9dbd460 cycle=0
+FX morse keyboard caps=1 frames=c3bbf476c322,80ad7890ae37,d0796bc5b90f,1041fc62ec9d,e3e1841d5768,9db60d4650c8,ccfe6f559254 cycle=6.166666666666667
+FX mosaic keyboard caps=1 frames=337fc4c4fd1f,337fc4c4fd1f,873426f33d84,625cdf4c1599,8bc49997f34d,e6b642862eed,9ddcc032c96e approx=4db36790e1bf cycle=0
+FX neon keyboard caps=1 frames=ae9017738a49,0a9c43f9d1dd,0a9c43f9d1dd,1384c9e55170,1384c9e55170,5838d64e8872,0a9c43f9d1dd approx=73078f745108 cycle=0
+FX netActivity keyboard skipped (reads the system)
+FX ocean keyboard caps=1 frames=0b384f93ba78,defb4d83605d,bb8e165809c6,dfdb01caff6d,1cbb8a142ba3,3aedda12a670,b20d00600568 approx=a23f8bf89426 cycle=31.41592653589793
+FX orbits keyboard caps=1 frames=c89a4a787d07,30cef0df2a29,11f9e3e73424,610e33ea7be7,e219aa4d0c44,c6882a2b5264,3660b95f91ce cycle=0
+FX pacman keyboard caps=1 frames=4148b19809c7,079c733a0826,7b89f3d8e8c5,75c2e35c124c,6b4cb1d0a56e,9af7cc9f6a82,260ea68446f7 cycle=0
+FX panes keyboard caps=1 frames=8377978b771d,414079a9db02,1d6cd7a91c7f,f54d5a1536f4,39403dee577d,b996cd56a2f2,dfa525d204ac cycle=8.333333333333334
+FX pendulum keyboard caps=1 frames=4a8e1b78f628,b288638f0d42,3afda727059c,a76efb23114d,4787d693dcd5,44672a650408,4a5870964a85 cycle=40
+FX petals keyboard caps=1 frames=793b5376a343,bcdbc163a3c0,272a76be4484,35bfa6aa3812,ad25f1da0321,8196a0fbd883,1515d1e94001 cycle=0
+FX picture keyboard caps=5 frames=ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517 cycle=0
+FX pinball keyboard caps=1 frames=db32500dbdfa,3fbcff011d17,27cd706aba67,3c2c7f9f716a,0a679bcec97e,5605244268a7,cc5a00e56a25 cycle=0
+FX pinwheel keyboard caps=1 frames=e34c1b9feb1c,5fcdaf159266,9c6add839d2b,27fe5e381939,ac7197210075,16599dd40d48,2d8434cdda25 approx=993847cc8e0f cycle=4
+FX pipes keyboard caps=1 frames=583c491b6cf8,1c6175c7ce0d,521a22cb9da2,fdb72a724b10,048ce830046f,18f8ed0a94d1,9ff0a6189ecd cycle=0
+FX pixelIcons keyboard caps=1 frames=d04dfcb7af9a,314ac24b3497,7b3ca1995172,21e4db57cf0f,56e039875ae0,b089184b75f4,b99509c264f6 cycle=17.5
+FX plaid keyboard caps=1 frames=921a5020c518,c4d3330bf860,ce6209913d9d,2b4f805c9389,450f4138e836,5fa2cd57b1e5,e657f7701990 approx=5e1479397825 cycle=40
+FX plasma keyboard caps=1 frames=9ac11bb38942,82af4bf84e03,795b031db2b4,ea212a2e52ff,96b394217d53,b2e959bae10f,05dc9762a543 approx=7cd8b04eeecb cycle=0
+FX plasmaGlobe keyboard caps=1 frames=bb5ce36d544c,7d8fb710525a,ad0264b9841d,3e9c15fe623a,440b2becf7ba,659d538e69df,3b82ddc54789 cycle=0
+FX police keyboard caps=1 frames=515d3630b964,515d3630b964,515d3630b964,515d3630b964,c8ca6365f54d,68186d0196e8,68186d0196e8 approx=6a7d2c6421fa cycle=1
+FX pong keyboard caps=1 frames=e36f9bee0b66,1be26bfd43e0,c74a2888952e,f05595b6f746,649813c63156,ad578effdee7,647d07b5a272 cycle=0
+FX popcorn keyboard caps=1 frames=d1d44aca0ce9,d1d44aca0ce9,a64290e5f867,74e26201e1e5,0b869e7c3b5c,87bc8efb4f53,f31035aa5525 cycle=0
+FX radar keyboard caps=1 frames=77c7eceba10f,f68961eb94a2,2a166e801f5b,30b5d99525c5,41f3ad897203,e27bb541eef2,410456c40f62 approx=b4548d790c4d cycle=3
+FX radial keyboard caps=1 frames=2cebf98469cd,810d81de754c,00fac68c8488,155781986f97,538c5aa0e97b,9d9aaf57c020,4a96869f03d5 approx=0611b71a277f cycle=3
+FX rainGlass keyboard caps=1 frames=2bad5c5201db,34eab43f0631,69cbf911dbcc,b9b6307839d2,40b34c16b9bc,633e3152c57f,4237d3555462 cycle=0
+FX rainbowWave keyboard caps=1 frames=2170fca433ba,a13dbfade343,69e83d3431a3,716947cda86e,9a29118a100a,c4b366dbda9a,7c0bb530d79d approx=5d1509d7f928 cycle=4
+FX ripple keyboard caps=1 frames=6269d4514108,1bfe262c9b19,616103580d06,49bab797496e,72eee9625f53,774131d37210,d3229f2ec850 approx=2815b7647800 cycle=0
+FX rotGradient keyboard caps=1 frames=31b942a2c82c,ec42e2cc38fc,3d481cb9a953,3b7bb07493c8,b3ad01e1e49c,e13ed342a16a,595502d72449 cycle=12.566370614359172
+FX rubik keyboard caps=1 frames=d022c76c139d,d022c76c139d,b13e8221dc8b,4417e97fc253,1fac1ee6267c,5866f4c258a1,d05019d49bd9 cycle=0
+FX sand keyboard caps=1 frames=dc2e3ee54d6e,dc2e3ee54d6e,d9e4244490f0,2bb6393a5a6f,7d7803888900,b19711565ac6,31c026cccf13 cycle=0
+FX scanner keyboard caps=1 frames=11b155594000,748ad8fc46bd,4ecc92739c4c,05333dd85386,d309ea8d400c,f73b7b46c077,9603e6510e7a approx=834deaf7ea96 cycle=4
+FX screenMirror keyboard skipped (reads the system)
+FX shapes keyboard caps=1 frames=c54c363d4244,c54c363d4244,c54c363d4244,c54c363d4244,4f317ac1ec90,d4b0dbec3c86,b055b4715236 cycle=7.199999999999999
+FX shimmer keyboard caps=1 frames=7b4c6a647bfa,7b4c6a647bfa,63fe016388d0,0097f8e0dba9,7b4c6a647bfa,7b4c6a647bfa,8ad194cd6232 cycle=3.1
+FX shortcuts keyboard caps=1 frames=ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517 cycle=0
+FX shySwarm keyboard caps=1 frames=b8985785b51b,fd7ab8b30714,1a0351b6fd64,b736da003b4e,18ec6d071d37,b762217faf97,162e6eab43ac cycle=0
+FX sinewave keyboard caps=1 frames=7dc379a74fc3,e65a91ed4249,29119b8e2790,c054f9a8de96,d8b3c54f2bc4,ff77d07feb93,d8b3c54f2bc4 approx=25e42fb4cb83 cycle=0.5
+FX slots keyboard caps=1 frames=805dd3a5939a,6a2a403a6ba9,90d69112b0d8,c40707d50dea,ddd7d22ffe6b,fe5a1397ce90,8adad1f414c8 cycle=0
+FX smoke keyboard caps=1 frames=6b814df273b2,459bec7d7e25,e4a6313ec1ee,de464e634f71,177e6ed69d72,bd611682b741,ffb0da694c37 cycle=0
+FX snake keyboard caps=1 frames=2a3372222fd2,e4fb2d02d097,f4d9d51afa8d,70cc7d291141,e77ab14c61da,d5d9283adbe9,4a78c2b45e0d approx=0f524f322469 cycle=0
+FX snow keyboard caps=1 frames=477879d88578,b219a8919f00,30bbbada0d79,7954a6860d07,c1c44b9fd9a6,a3a9490e0a3d,267377e3b8a2 cycle=0
+FX soap keyboard caps=1 frames=b6e9e6b293bf,24724f69236e,20ab130d8f47,114bc2c05ba0,2f64dcea274e,aae42a1996d6,49ee6ba129ce cycle=0
+FX soda keyboard caps=1 frames=7ebaca1c11bb,3adbef39eb86,6b0a61eeede0,39007a8880c0,a6690c7b2880,278827d9070e,0e3dacb92fba cycle=0
+FX solarFlares keyboard caps=1 frames=408c8ee1fdc2,7a5c92b7729e,9add773f6de5,20097040d60f,894326f1f167,b903302b51e7,879df5408aca cycle=0
+FX sorting keyboard caps=1 frames=bce3f9fac59c,fbaa3927878a,b522898959d4,96fed005e1f6,f7f7a615de6d,d866e55be5bf,d95df7fedfce cycle=0
+FX spaceBattle keyboard caps=1 frames=15a1498a008b,1610ebbb0ae4,d1ce387144aa,d9aaa9dc72fc,de13f9e762b5,4305338bfaaa,8663b831b7b0 cycle=0
+FX sparkler keyboard caps=1 frames=82208ea331ff,777ea2b2e73f,865b0a973408,f2095f935f10,93bedbf6f50e,61c425b4e403,5bfe99427330 cycle=0
+FX spiral keyboard caps=1 frames=a6324ae6a24a,6bbc79d3523e,9671bad93340,22c1db28c908,7f79379d4ddb,b363e46e8a22,f66295b164b5 approx=213431ea65c4 cycle=4
+FX splatter keyboard caps=1 frames=2a43a4a34b4c,2a43a4a34b4c,2a43a4a34b4c,1b344e12988f,55cfc18a232d,83d3de859a0b,2071411e36a4 cycle=0
+FX spotlights keyboard caps=1 frames=ab1f9cdcddea,a410a5757111,5e0fd12f4908,6d848f90de43,cf486e515235,816168c2487c,ee6deb2f378c cycle=0
+FX springs keyboard caps=1 frames=8255b9c84d75,a2cbe8f1fbcf,f5a22f668caf,d4a47d6e9533,4b6b4199eaa2,3fef69733410,1c4282ca52d2 cycle=0
+FX stack keyboard caps=1 frames=d09179726a31,73388f541379,df634b48426a,d09179726a31,c7e4d066e07d,f24f64046a66,a94d77e79546 approx=8aedb6f0de5d cycle=0
+FX stadium keyboard caps=1 frames=aff0415f43ee,be7ae320d795,7ded4c6b6678,a7b3a07aac19,90d0ec3d51b0,f2ad61ff4d9c,ec6259c8c5cb cycle=4
+FX stainedGlass keyboard caps=1 frames=32e7be3884a7,972a9472e1c4,a6aa03a1e7f8,1d1572fe3f77,a557d23a8be5,9ce8e0850232,86bf913abd4a cycle=0
+FX starlight keyboard caps=1 frames=0d90aed057bf,faaeb683870b,f998ff61d110,9da798e93b46,9d381fe48932,d743b765f5f5,07070d3fb641 approx=fc53d6f95c59 cycle=0
+FX static keyboard caps=5 frames=45a476cfc00f,45a476cfc00f,45a476cfc00f,45a476cfc00f,45a476cfc00f,45a476cfc00f,45a476cfc00f cycle=0
+FX storm keyboard caps=1 frames=a97eb5b19b0b,a926b9c83663,10e7d4eea435,2e04a3108cca,6b496a9b2c0d,c463c5d76c47,be38ca90d520 cycle=0
+FX strobe keyboard caps=1 frames=df8f138e0ffb,ff2bc8f42517,df8f138e0ffb,df8f138e0ffb,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517 approx=29ddc98a6d25 cycle=0.25
+FX sunrise keyboard caps=1 frames=5f5b7bccaecb,5f5b7bccaecb,5f5b7bccaecb,5f5b7bccaecb,5f5b7bccaecb,b3be601eb321,906c9e0eb32f approx=7b98036a3602 cycle=24
+FX supernova keyboard caps=1 frames=a19a38c1c7a7,346f0017733e,aaa0aa7534bf,4b699a16426a,680a0fa1d477,4272b5a83846,93506d5f61ac cycle=23.700000000000003
+FX sweep keyboard caps=1 frames=ee3a53ee2416,9b82564c2e6c,0ae112b8b2cb,aff9b83fac40,17c6a2e1030a,6526abe93d34,b0b097430eaf approx=b203d57f6c82 cycle=4
+FX synthwave keyboard caps=1 frames=0ec0d8e780d6,333c1e5addfc,375e7e87506b,ac78cdc726c7,d51626d52a46,b8ba09416381,617fd7923ba5 cycle=16.666666666666668
+FX sysload keyboard skipped (reads the system)
+FX temperature keyboard skipped (reads the system)
+FX textScroll keyboard caps=1 frames=698af9c63764,8bb3bf6a16b1,22b955756b4a,17185610d7fd,48add53753fb,16464912193b,7c7d13eae4bb approx=e2a894b20c89 cycle=16.75
+FX timer keyboard caps=1 frames=ff2bc8f42517,82fdfe21254c,82fdfe21254c,82fdfe21254c,82fdfe21254c,82fdfe21254c,82fdfe21254c approx=f9864d093ebd cycle=1808
+FX trafficLight keyboard caps=1 frames=5d8ef0b49343,5d8ef0b49343,5d8ef0b49343,5d8ef0b49343,5d8ef0b49343,5d8ef0b49343,9cde0648660e cycle=13.2
+FX tunnel keyboard caps=1 frames=2e2249495a4c,409651e7ef76,6b458c1a6d2c,4acf067edd9e,9e4ad8e4cacf,34e9e7b5ccc3,113d91b27f28 cycle=3.3333333333333335
+FX tvGlow keyboard caps=1 frames=18f878e19b69,7134e771f4d7,a35b42ea191a,bfe894d6c717,5796007efc7a,7dadc23165cc,25122b963025 approx=4d7ae06c85ed cycle=0
+FX twinWheels keyboard caps=1 frames=8299a7fa5d6a,add21b7f7c9d,710d8883468c,056d46015631,822167b95c59,9eae5358c06c,3ccbe832e719 cycle=5
+FX twoTides keyboard caps=1 frames=fee3f769a7e2,52ff41e57759,51b35a9f35bd,704c921a14d0,80e812f047e2,9c03d14edf5a,4adbd71cc0f7 cycle=0
+FX typingSpeed keyboard caps=1 frames=b54c86311320,b54c86311320,b54c86311320,b54c86311320,b54c86311320,b54c86311320,b54c86311320 cycle=0
+FX volcano keyboard caps=1 frames=b37dbec7c63d,399ccf342a0b,33f4d9075d64,45ae3d7f247d,3f33d360e2e2,0a49a2623a2d,1a5dbfc91025 cycle=0
+FX vortex keyboard caps=1 frames=e707b15169c6,74282e2dce77,5cb71258c124,580eee8e0f20,febf2b486866,ff2e93059866,9d84d27a088a cycle=2.857142857142857
+FX warp keyboard caps=1 frames=603e9fb96691,9616b5fca687,ca36f1312254,9d328a3a2198,1c275fdb8319,af3833167aef,ab142d7ff413 approx=bff7e66e3e31 cycle=0
+FX washer keyboard caps=1 frames=313b28bb77f6,65981bff224e,e86e29352b24,773ee9fc7975,29b9c33f0ff0,0930fe559c54,11c6d449082d cycle=12
+FX watercolor keyboard caps=1 frames=37eba7c6302a,645e28cc99c8,e33cc9c7f46f,7e54cca0b34f,3030548a3c42,53823f7472ab,156587a9af18 cycle=0
+FX waterfall keyboard caps=1 frames=30ee9b7c9fad,93c4901628c8,0fe6724bd572,a1147a0ff4fb,b871c3434fcc,a82681174bcd,ccf7611e5d29 cycle=0
+FX welcomeSweep keyboard caps=1 frames=ff2bc8f42517,ff2bc8f42517,945a9e668403,8e092e56fc5d,ff2bc8f42517,ff2bc8f42517,ff2bc8f42517 approx=40386910b9e9 cycle=2.08
+FX wildfire keyboard caps=1 frames=e2734f7456c0,83ee04f088fa,f0c77d65e607,89deed115ef0,11e65788bc84,019ada7fdf43,6de42b4248a9 cycle=0
+FX wipe keyboard caps=1 frames=2f39fced7a15,d08527b5cc36,293e82464c5e,91e0fb4f0301,17c9a54b0c99,d67ce22b76e9,bd4c245bde23 approx=15cfbd91f0ed cycle=5.6
+FX zigzag keyboard caps=1 frames=70346bf71bd3,24f4f41e4107,edef5d705296,db0a72bec10f,37ee7e05a9a1,0fd9e459d73a,cacd077e31df cycle=16.799999999999997
+ZONE bar leds=52 effects=162 aquarium audioBars audioPulse aurora balance ball ballPit battery bees binary bokeh breathing bricks bubbles candle candyStripes carWelcome cascade caustics cellRows chase checker chevron circuit clock clouds collide colorCycle comet confetti contour corners countdown cradle crossBeams crystal daylight diskActivity dissolve drip embers equalizer eyes fairyLights fallingBlocks fanSpeed fire fireflies fireworks flag flock flower fountain fractal frames frost fuse galaxy glitch gpuLoad gradient gradientScroll heartbeat helix highway honeycomb hueSwing hwDisco hwProgram hwWave jellyfish juggle kaleidoscope laptopReading laserFan lava levelMeter life lightSwords lightning liquid lissajous loading matrixRain melting meteor microphone mirrorBall moire morse mosaic neon netActivity ocean orbits panes pendulum petals picture pinball pinwheel pipes plaid plasma plasmaGlobe police popcorn radar radial rainGlass rainbowWave ripple rotGradient rubik sand scanner screenMirror shapes shimmer sinewave slots smoke snake snow soap soda solarFlares sorting spaceBattle sparkler spiral splatter spotlights springs stack stadium stainedGlass starlight static storm strobe sunrise supernova sweep synthwave sysload temperature timer trafficLight tunnel tvGlow twinWheels twoTides volcano vortex warp washer watercolor waterfall welcomeSweep wipe zigzag
+FX aquarium bar caps=1 frames=63d80df3e12d,27aca29f81f2,2d0e22f552f6,a62dbac63bf9,1cbe6fa316be,f3d8602476c6,112da0094afa cycle=0
+FX audioBars bar skipped (reads the system)
+FX audioPulse bar skipped (reads the system)
+FX aurora bar caps=1 frames=e7d9d7ccd960,b7e6584b1235,8874ab32b56a,8d65286ec9b4,ec568e60fbbe,d45a1d27c1d1,5df3d9ad5db9 approx=b58e0b1ae142 cycle=0
+FX balance bar caps=1 frames=78cb844d1a35,38f7de21be93,95622ff312c3,0daeef0078cb,0daeef0078cb,d2153a091e32,0daeef0078cb cycle=0
+FX ball bar caps=1 frames=b94629d794c3,d6cce0eb0146,a6df69bc3877,4f2c34e32467,65408d5da982,589914a14bd0,a662ef766603 cycle=0
+FX ballPit bar caps=1 frames=6c0a392fb712,5ccd4b21b030,7d5d04778273,4fbd95343f20,96405a1b01a8,ad57ef13fa42,912323ab0221 cycle=0
+FX battery bar skipped (reads the system)
+FX bees bar caps=1 frames=cd627c630151,bb5ef8185c12,faa091be2010,a1beed07871e,71e8b33aa6be,4dc1db173c7a,5470fbfd954b cycle=0
+FX binary bar caps=1 frames=6dc986b78f63,6dc986b78f63,cda26484f832,2792e0edb1a3,be0e74689794,60d4beefbcae,6024e109c65b cycle=0
+FX bokeh bar caps=1 frames=bc54fd686003,b1413e41f7c2,e9575f142306,dca283b8d58d,64a908a92d27,2e86f0ce1824,2348b3d77922 cycle=0
+FX breathing bar caps=3 frames=e3f18dc4a065,684c506b5ec4,d04b465e328d,1310271dec6e,a2ea86897129,80d7e636e1a9,1c879c302c80 compile=bdc75bcf311c approx=bdc75bcf311c cycle=5.12
+FX bricks bar caps=1 frames=d0cd060b4314,47c28163516d,c9597f5ca9f1,82c434449535,9527215d7d5f,8828a9eb66a2,4a44c2fa7dde cycle=0
+FX bubbles bar caps=1 frames=fb3452a91ec3,f2ac47a2c23f,3bb8d8d72e1c,f4c1d4c58346,72f08694f67d,2b9ceb331b7f,0e6a8617a1f8 cycle=0
+FX candle bar caps=1 frames=338651119673,37fd5b6053d8,73c16669093d,988236022ba6,c2f63665f879,110e9a1ffc7d,d4fbd2fc7d16 approx=eb1e10db9f4c cycle=0
+FX candyStripes bar caps=1 frames=f39bf4b3a706,4a988e21f310,24070afcb34a,245f811bdfdc,cc749b704531,d689f479e689,8c8e0528b0b2 cycle=3.80952380952381
+FX carWelcome bar caps=1 frames=eb4f61260020,6dc0aca58c85,fecd53066f9b,771dbc72d23a,c342fd06115c,eb4f61260020,c342fd06115c approx=6c8e40e28b26 cycle=4.75
+FX cascade bar caps=1 frames=eb4f61260020,b78241438646,4c36019c730b,9aca50498237,6592f5738685,d05eee150c1a,eb4f61260020 approx=3d8a7d724679 cycle=3.24
+FX caustics bar caps=1 frames=e76bb4b4d30e,99ed8fba6e01,7a140e2f4714,aa5c99cc2548,94ac071d444a,51d5481a6bf5,c349702dfab9 cycle=0
+FX cellRows bar caps=1 frames=433785299288,433785299288,c943f3608e21,0fa779a897e0,72317b4adcf1,761d2d079f16,b2bbe726aa70 cycle=0
+FX chase bar caps=1 frames=6fb18cb19742,44764265dd23,16af23eb2fa2,6fb18cb19742,88b4c75896a8,59399f19d6e3,748be34d363d approx=f03e8a8654f9 cycle=2
+FX checker bar caps=1 frames=05de17f911a5,4b72442f1c53,5a24ecab456f,cb895c08f29d,2b6d1ebf4411,c868ffe59aea,057880c86a39 approx=cbc25d9566e4 cycle=2
+FX chevron bar caps=1 frames=0ee3e33f2bb8,35f811630a60,1e8029930667,4d31e399596a,1d3d15b8b11c,264c384be1b2,046347d45b3d approx=0611b71a277f cycle=3
+FX circuit bar caps=1 frames=6aec9b778ccb,5630a43a7ad9,bd1874ea4bac,93519a6d3ae2,723cf04d64c6,fe51ccce8a67,3bbbfafd5966 cycle=0
+FX clock bar skipped (reads the system)
+FX clouds bar caps=1 frames=9f32f06ae7ce,aadcef6c95b8,5f09c4072e3f,a75972fa82d3,253b46874c47,214137414598,55c44935cb70 cycle=0
+FX collide bar caps=1 frames=45d6c9fed011,6f3fc265d5e8,1cfe08291150,63c85ab4f071,33a2e3a70291,83bedf5715c4,b8b8ce793002 approx=9255a8741371 cycle=4
+FX colorCycle bar caps=3 frames=23617f48abd7,fad3b30d2236,e4ba8f1be8b9,71c11b4d902a,0289bcd198d1,6d6bc1d34985,90576cff8c0d compile=8241897c7c8d approx=8241897c7c8d cycle=9.6
+FX comet bar caps=1 frames=6dab5b782ad4,2c5b24870e31,8f5cb7509016,2ebd86878f63,7990aa6ffe9d,4212d3a07340,693cacfc9400 approx=95fa4b5723cb cycle=4
+FX confetti bar caps=1 frames=eb4f61260020,0fa5c91f4872,03741ef7f3bc,a0ed082af102,299ae7cfc311,943c84ff92df,7e4fc2b6c035 approx=7a8ca7e1350d cycle=0
+FX contour bar caps=1 frames=d7c62cdb4b0d,16883274e998,7cc8f52c67e7,9c1656989472,8af3cb949b7b,3d4da4bb63ae,ea31006181e7 cycle=0
+FX corners bar caps=1 frames=6d03c6253295,25c6c81de329,c5df127c8b59,6fe795b0ba51,3a405e1a35d1,4b6c66733b1c,5f35e8805b23 cycle=16
+FX countdown bar caps=1 frames=18066ddf58d7,8e98f2ded4ca,d0b2a3df8bae,39f91447df5b,c9978d74d7bd,b1fef01157f6,f22ed79cfa01 cycle=305
+FX cradle bar caps=1 frames=16a8a84197bb,f452955e5d59,eb40c751e5cd,16a8a84197bb,5e874b0a5cb5,3192fc462cb4,883de6e5fb15 cycle=2
+FX crossBeams bar caps=1 frames=a5c433db42be,241b0c35d7fe,9d72cadcd901,3b6ff984cb8e,757b1a9a387f,51d8af59afd4,6f6f3ab0e0e8 cycle=0
+FX crystal bar caps=1 frames=268cd7643ae6,1da304f65bea,1b7669a1e23e,6e0ceb796a0e,8b03574a078d,b95b131666bb,29ba2e8c8201 cycle=0
+FX daylight bar skipped (reads the system)
+FX diskActivity bar skipped (reads the system)
+FX dissolve bar caps=1 frames=f0141be22ac2,eda97a52501d,fc2f89565e43,f030398daa47,8c00b00676c2,23ac8ca66d40,b50ac3b2558d approx=fb16bc4537f7 cycle=10.4
+FX drip bar caps=1 frames=2670380537b2,f32bf738499d,ea4b0ce33367,8cf26941b163,c9bb5cf64c4c,36ca868bdf23,317316f1c754 cycle=0
+FX embers bar caps=1 frames=4131ebf91793,ec8138e489ae,ae1ba55baace,d706ffd24303,6c4920ce1cbd,48d64a524761,49401d7f76d8 cycle=0
+FX equalizer bar caps=1 frames=15ee53f3cd7e,bed2a2e9e4ea,09690801e8e5,278b29786ee0,ba2da54a47b3,cbe40ba5a95a,ddeca167c03c approx=de86a97bbd15 cycle=0
+FX eyes bar caps=1 frames=eb4f61260020,eb4f61260020,eb4f61260020,5b7258cfbdcb,db82cb0c04c1,6110685c9bc2,eb4f61260020 approx=1afb6b52f7d6 cycle=0
+FX fairyLights bar caps=1 frames=44d857ec7343,1c573bad7177,c09a024132a9,580e0e7d32cc,9a180aa7f4f4,b23fffb12f5b,f8248d0b9099 cycle=0
+FX fallingBlocks bar caps=1 frames=413024086eb6,9e8372dfcb74,780429af2e6e,2c1312187978,58ce88c0f737,7fd17dbc3024,e80cf6507361 cycle=0
+FX fanSpeed bar skipped (reads the system)
+FX fire bar caps=1 frames=76c222217219,04e926d11eae,b8c91744de0e,caff45f599fb,41abfff3f536,5e1762faf116,f266b05b1bed approx=8d2a9c0574c0 cycle=0
+FX fireflies bar caps=1 frames=c1333899cf0a,c1333899cf0a,d94aa41f69c1,c9284c129b16,c1333899cf0a,139a561cc6f8,cb0b1912646a approx=8c8d6d59aeec cycle=0
+FX fireworks bar caps=1 frames=b915569d1cca,b915569d1cca,9c359551c615,f7921f0fdbf2,67b510f48fa0,10ff395ecefd,5087ffecba15 approx=2261a7f9cd18 cycle=0
+FX flag bar caps=1 frames=29d99f8b908d,1d3f6c487cb4,e8b691d61bfc,569a202483f0,3a8e8aa5009c,27315e236415,f438cd0c92f3 cycle=31.41592653589793
+FX flock bar caps=1 frames=fb4ffbd5ecca,54cf4cc671e5,0331540ead92,d7af7ad2ded0,e50d66e37de2,0de0609fcfd0,1b926bbfe0d0 cycle=0
+FX flower bar caps=1 frames=9138da3339f2,e786784042f4,fc9867e50cd3,1a11768cd058,ffd8b75de927,74a979c540db,297a865057f0 cycle=8.88888888888889
+FX fountain bar caps=1 frames=dcd1bec23c14,db38b797e079,1849e514e0ea,a42544fc8167,f4b49bdfc15d,66e42ef536df,68c1d70b0db4 cycle=0
+FX fractal bar caps=1 frames=8f55fa4051d1,23a69cb6f0d3,dda43ebe308c,903200128738,cbd94da5269e,7a82de0d6908,cf3248b86151 cycle=0
+FX frames bar caps=1 frames=eb4f61260020,eb4f61260020,eb4f61260020,eb4f61260020,eb4f61260020,eb4f61260020,eb4f61260020 cycle=0
+FX frost bar caps=1 frames=eefeeb8a88a4,eefeeb8a88a4,437f114b3082,363c61582c42,ac89b3f9d255,eb6da41d8c85,1beee7c5e6c1 cycle=0
+FX fuse bar caps=1 frames=26f3ae450bd6,4d22e85f2f36,e75acefd5352,7889fd5149a5,135e8fbc4d29,0d76084b87ea,09f442ba0794 cycle=0
+FX galaxy bar caps=1 frames=9bc9c6957663,58678abe857d,4512a7e2d25c,44474f3c577d,02e479680993,d03673f1e936,7976b994ced8 cycle=0
+FX glitch bar caps=1 frames=7b105cde0a60,08df1710e3ba,4eefd304b8ff,a3c33b42ecd4,14bfa9e7c7a8,4b2e798f4082,0ac8ed5509b8 approx=7c204f59bbc6 cycle=0
+FX gpuLoad bar skipped (reads the system)
+FX gradient bar caps=5 frames=00b89fefde49,00b89fefde49,00b89fefde49,00b89fefde49,00b89fefde49,00b89fefde49,00b89fefde49 cycle=0
+FX gradientScroll bar caps=1 frames=66be738cf7a7,69080fc52578,6be12dedcb7b,93341b3e02ba,58f025ec0858,9c84899244f1,faee3415e67e approx=7b698eb739af cycle=4
+FX heartbeat bar caps=1 frames=16e0280556a3,79cfdb1a1ab2,95076b1b350c,16e0280556a3,26089a828d5b,16e0280556a3,16e0280556a3 approx=c333c60e5385 cycle=1
+FX helix bar caps=1 frames=3d937d9e3d1e,0a7efe90585f,358246f68211,9c5c3a3a7162,c46feeee5d42,02d53a103725,55e4eded3bd4 approx=a6df10881cd9 cycle=2
+FX highway bar caps=1 frames=df9c7816012f,e7d0ac970add,64b23478d02b,14251b1d3c55,7c4a3d3d7ab0,e82973c35136,7878ae9ff29a cycle=0
+FX honeycomb bar caps=1 frames=07be86cc64e1,da9b8813000b,9db2b6d72b4a,21a3de4f0afc,9ffb5e69c313,fb1ed6a69943,efcb12b90809 cycle=0
+FX hueSwing bar caps=1 frames=b23fdc072373,66aba929b64f,f30488df15f3,969a1fd2bbe0,8d4c9bffb1ec,ee5747c3892a,e1a7e09258c3 cycle=6
+FX hwDisco bar caps=3 frames=56dc3e5e3f96,a1cf21911e85,4515ed65330b,4c0842329ec7,05b128fc1da8,f73a8a40a948,d3484bcf8b22 compile=17471cd084a0 approx=17471cd084a0 cycle=3.84
+FX hwProgram bar caps=3 frames=eb4f61260020,b94296fa2d0a,52c5e6f0cf88,a3dfc1bd69ae,d714c95a708b,853038d87980,51783a2a80af compile=dd279a62d9a5 approx=dd279a62d9a5 cycle=5.76
+FX hwWave bar caps=3 frames=828748268648,e72450c1e825,7c67e2a31d09,2a75ffb18331,fbf4d6b64382,9b400bed15a6,ba6059d176a8 compile=9598d876b1b8 approx=9598d876b1b8 cycle=8.64
+FX jellyfish bar caps=1 frames=4b6e43ba7c29,7f95819fd3ca,c98ec37d8314,8a25d48ecf2e,02d144ea9bc1,d8dfdf30220b,615a9c0aaa1f cycle=0
+FX juggle bar caps=1 frames=602f9b64b2bf,169ef6e0b20d,ed391f749388,1bbe0b623e0c,3bcb5c9f2ab5,524271c67f5c,4748ddc73fec approx=878239f266f3 cycle=0
+FX kaleidoscope bar caps=1 frames=faab57d93fb3,b7c5513d9104,d4ca948bade3,86b3f5996ac8,b67460c38b1c,8c02d53c8c75,aba54e11eb9e cycle=0
+FX laptopReading bar skipped (reads the system)
+FX laserFan bar caps=1 frames=38389514b919,1b568d68d398,e5d95dbb8006,dc4300cd9a95,e7cf4d4e6497,e9399d7c1c16,e4b95aaa347f cycle=0
+FX lava bar caps=1 frames=72197f45e540,df58750ab9c5,335060c58db4,98bc7dbb18b8,4960452c6a7b,fa39318ded91,000ca6d25457 approx=1dbc906edfe6 cycle=0
+FX levelMeter bar skipped (reads the system)
+FX life bar caps=1 frames=9fa22059b725,9fa22059b725,9fa22059b725,8a80298fac29,268481628b5e,fd0f9336879c,fb7d23769810 approx=23200d4b936a cycle=0
+FX lightSwords bar caps=1 frames=c68d24859f32,0d5bfc027835,8d5ded31533a,70f4fcc7e695,4f16ed42eed4,d26d4a7887ae,b0d8728a8f99 cycle=0
+FX lightning bar caps=1 frames=71794c1f09ae,71794c1f09ae,71794c1f09ae,c43185de1a00,71794c1f09ae,71794c1f09ae,71794c1f09ae approx=eb6456e25786 cycle=0
+FX liquid bar caps=1 frames=389a95a052e4,9c4bbd804ce5,1d29d4832225,b435f55543b3,77cd256effd2,05e4ed5ce048,df3285f25700 cycle=0
+FX lissajous bar caps=1 frames=4e692e996595,93e1b9a6fe0f,b52216c98b8b,9639ed710ce6,abbd662e8f94,37d439965c43,6ed88a5e3e9f cycle=2.2682979448301754
+FX loading bar caps=1 frames=00937b01fee7,db33d256715f,5059aa721267,5f9161d2bacc,e223c5bc1ecb,01ddc95aa111,4d014a362343 cycle=5.5
+FX matrixRain bar caps=1 frames=d7fbd673c0b7,4d377f60f102,7a37d2af7854,02a46a711cb4,cf052453dcd7,3d8733cbc5e0,0c32f1294e3e approx=134b3145d77d cycle=0
+FX melting bar caps=1 frames=4d77c70d87a2,d8c6b8b1f469,83c6fab088e3,f429b60dda65,693dce43fbf1,c16b9689d8ef,fb7b63f4f041 cycle=0
+FX meteor bar caps=1 frames=e96198cfb343,4e3084f6e0fa,d2ee530ec764,38e635792054,183fe80989b3,b915569d1cca,252bb16f1eea cycle=0
+FX microphone bar skipped (reads the system)
+FX mirrorBall bar caps=1 frames=d9215448d504,a1d62056854e,01e666dda635,33ff9fd69026,b10a7982d023,95cf5f7b889a,e2e8bd1933d9 cycle=3.8079910952603546
+FX moire bar caps=1 frames=1d1717c8f61a,eb11b06b8d74,e35616e958f8,1029d7e510ac,8b039617b801,6fe0b6067fd5,6645e00f478f cycle=0
+FX morse bar caps=1 frames=1c6b74ff87d5,f528c920ea26,24011c343574,8c1eef19a0b5,df11a8dcaadc,de8207b0ab85,5f7ba0e97c06 cycle=6.166666666666667
+FX mosaic bar caps=1 frames=1135979f9632,1135979f9632,69d2a5dd4583,1c257657b25c,58936720b973,5dd315007f27,1f873613a51a approx=4db36790e1bf cycle=0
+FX neon bar caps=1 frames=5141d448801a,40aa9d5f4551,40aa9d5f4551,26b7fd0a2d6e,26b7fd0a2d6e,fa1ab05cbd14,40aa9d5f4551 approx=73078f745108 cycle=0
+FX netActivity bar skipped (reads the system)
+FX ocean bar caps=1 frames=188cf25b4857,7fc38d1e3dbf,73b9aa62d64c,4370384d44d6,5a26ec421e1a,881562761a9b,5d66098bdd7b approx=a23f8bf89426 cycle=31.41592653589793
+FX orbits bar caps=1 frames=fd4fa1061a6f,2757d28b06bc,f951166875ad,6ea3a5e306dd,223426b3a511,159795c27acb,8e836d22de96 cycle=0
+FX panes bar caps=1 frames=c55a6ee37b7c,c927f6907db9,1b5ad181b50c,5009d72b7bdd,2961333adf3e,cd3a627b355c,bbf74f2ec55c cycle=8.333333333333334
+FX pendulum bar caps=1 frames=4bc799aaa4d8,86a7190304c0,1a5c6764615c,951b6f4a9972,155d3a15d479,5694c2d4c01a,20a433d89b0f cycle=40
+FX petals bar caps=1 frames=d7cd63bad4fa,997ad1ace1ab,f49e25b7d498,3e753ca6b3a0,652445cbfd65,9199bd423cb6,09f0de544abb cycle=0
+FX picture bar caps=5 frames=eb4f61260020,eb4f61260020,eb4f61260020,eb4f61260020,eb4f61260020,eb4f61260020,eb4f61260020 cycle=0
+FX pinball bar caps=1 frames=04aac8557dbb,65ec926d1208,6a77f28c318b,7ceaa521f0f6,7f1f85204810,1738ffbb6f38,7b603f9edf38 cycle=0
+FX pinwheel bar caps=1 frames=a124f99656ea,3123368f1efd,ee65dd476d57,8ba0502ee39a,78c822eb954c,dba55cb5b987,44eef58c316b approx=993847cc8e0f cycle=4
+FX pipes bar caps=1 frames=70d8aa34a03d,a6ac8423e75a,d1a308f60a18,bfe44becb223,40c887294268,319d36707dab,b9c993607645 cycle=0
+FX plaid bar caps=1 frames=fa7b4ad2e2fa,3df48e6ba6d5,7608efd7d4b6,1cb28473fe63,19f2bc2cddf1,3207093d0822,3425e1011cad approx=5e1479397825 cycle=40
+FX plasma bar caps=1 frames=45b092dc6e1b,6a8b30628d1d,b3848f53cce0,ef43a496dc1b,a23f31915a57,5931514d8cbd,4536ba7f3ac6 approx=7cd8b04eeecb cycle=0
+FX plasmaGlobe bar caps=1 frames=f9378eb6400d,044c87c5cfcb,39685a38d264,2e6d28609c47,e4998b5e95ff,034bc8ff7c63,7d98c7b3871c cycle=0
+FX police bar caps=1 frames=68b287dfd1b0,68b287dfd1b0,68b287dfd1b0,68b287dfd1b0,7a876b3e6048,49b762ca0f8d,49b762ca0f8d approx=6a7d2c6421fa cycle=1
+FX popcorn bar caps=1 frames=15cd4603b26d,be92d9abf2a1,6e8a5614c712,afb491cee663,1cacb5c8c128,66d281253bd4,0dff9560e4d2 cycle=0
+FX radar bar caps=1 frames=1ec7a9b22742,1ec7a9b22742,1c83ab54f077,a446539b67bb,b6b652f54725,b15a902c1dd0,2650fa0ee6ad approx=b4548d790c4d cycle=3
+FX radial bar caps=1 frames=60357af3eafd,e47fd429434e,0a0ca3ea238b,afada440be0c,aa648a7090c8,b373e9be4979,04db1f0fed49 approx=0611b71a277f cycle=3
+FX rainGlass bar caps=1 frames=9444515dc18a,aaef892d63a1,0e091dd72ee1,ff7875937b76,a375c7f5a28e,d37ee874f3f2,0486c39ae148 cycle=0
+FX rainbowWave bar caps=1 frames=0cf6ccc6e89e,2357d949e86f,ce5ce0df0246,8e28e31a0588,0a70a3633b35,b7cb4a20c2de,58ce49cc4686 approx=5d1509d7f928 cycle=4
+FX ripple bar caps=1 frames=fe9b7366d6f1,fe9b7366d6f1,f7eae0ed25b5,546aea52c3d6,fe9b7366d6f1,da8118a77ca4,bb9bb84c98cc approx=2815b7647800 cycle=0
+FX rotGradient bar caps=1 frames=a45b3882a3ce,7c3bdb5fedee,3b0a2c2f81bf,be9c87120897,40af851d9e27,8fd775693c69,c60a4249eccb cycle=12.566370614359172
+FX rubik bar caps=1 frames=5502c28f2d10,5502c28f2d10,c4667d690e6a,d389658c2d6c,f8459d7e9cbf,ac7547b9e6b5,2c6b8e8010ea cycle=0
+FX sand bar caps=1 frames=917c34b9ff5b,917c34b9ff5b,7f208d5bb12b,c68359294b57,7d28a62cd1d9,5ec593fae035,cf4aa874980c cycle=0
+FX scanner bar caps=1 frames=ff701c0c8597,c675d5f66460,4f9b6eead31d,f14366eb2997,5d8dc1643c67,bec7a02b1a83,931b167d370d approx=834deaf7ea96 cycle=4
+FX screenMirror bar skipped (reads the system)
+FX shapes bar caps=1 frames=9bfc6bfff6a7,9bfc6bfff6a7,9bfc6bfff6a7,9bfc6bfff6a7,e77819c4bda2,ff12175bf982,7a52a9a9b8b4 cycle=7.199999999999999
+FX shimmer bar caps=1 frames=dc52e4bd2e78,cf65563336ff,cd590fc18b7a,2b199ab851f9,dc52e4bd2e78,dc52e4bd2e78,e1f7ba073d4a cycle=3.1
+FX sinewave bar caps=1 frames=387b6cd4076a,3f713dbe63cc,3f713dbe63cc,5ccc3de1e797,5268b621f917,0854d2e22614,5268b621f917 approx=25e42fb4cb83 cycle=0.5
+FX slots bar caps=1 frames=61f3ee0f9fd9,c003e5a21c80,f22d1c9be060,2a7f8072ae74,249cf8b0d149,e97db0f9eb18,b6189d778c4e cycle=0
+FX smoke bar caps=1 frames=5eca2f95f145,633899b20889,8d4ad70f041d,9ab626f2096d,50bb6afd39c9,6194346c5c96,56f27c98eaf5 cycle=0
+FX snake bar caps=1 frames=3045569c8e4a,2b8db17ea12b,9b64252c555e,95186dc758a4,cb625eb4a787,d879f8fc0b81,80f32404e6ee approx=0f524f322469 cycle=0
+FX snow bar caps=1 frames=b050f0119e19,0e46a5da2525,ab7291c56e14,09cff43ff9a7,02bd85871c75,fd4e7ce76781,b60d506bb074 cycle=0
+FX soap bar caps=1 frames=855d577f2376,c4b3abe31932,9156db259382,e7e7cf52f435,8081ea659cc1,42a8088c54fa,eda7d443be70 cycle=0
+FX soda bar caps=1 frames=61892d4ab8e7,b467d21fc341,76a8dde36fab,36aede234c29,4e945d6b3085,9041d766170b,c2d5c99cdfd3 cycle=0
+FX solarFlares bar caps=1 frames=d412a1e9cff5,f010e86d73c5,ade157f2317d,6e22e7b56a8e,7f0617d24ad0,492ea002ef3d,73a62320a0cc cycle=0
+FX sorting bar caps=1 frames=2e51869cdd9a,63305f978840,ddf8e32190da,ba9247817afc,4e97d0ef9e92,6c58f4a9ac4b,4e3b73c3897c cycle=0
+FX spaceBattle bar caps=1 frames=d19955d7bafa,d2dbb304604f,7a354582d475,ebaccb65330b,96084e45dc3d,f5f7b1cc10a9,fbfb4779e7a5 cycle=0
+FX sparkler bar caps=1 frames=d04b430683b9,c56e843a79dd,42b3be8129af,1359cbe13fbb,18b61b4fcbac,22f0e898cd0a,e8fccbcaf13d cycle=0
+FX spiral bar caps=1 frames=2bfcc62cf729,583bf6e4fa7f,280d3405113f,21308b3568c0,90b02599de74,db862bfb34e6,bbc6b560e1bb approx=213431ea65c4 cycle=4
+FX splatter bar caps=1 frames=f1de3ada2f04,f1de3ada2f04,f1de3ada2f04,b5be1a0dd29a,3416c291997d,5d02426c43ad,15e686991de9 cycle=0
+FX spotlights bar caps=1 frames=b94b9a3401f9,80ffdee6be89,6759cb6e1ff7,413f6da95dff,59a7579652b9,d797aac235a4,bbf394d7bfa3 cycle=0
+FX springs bar caps=1 frames=b4f2f287f51e,bffe6086343c,c0a9e3da5338,0d9381ade815,72bfafe3e845,ac2d8d63812a,0d50228d745b cycle=0
+FX stack bar caps=1 frames=52c5d7601a6b,fd6b6604440d,d2a71ef65f83,a1ff75ec3bec,a314a2df3f64,5405a371524b,641664be588f approx=8aedb6f0de5d cycle=0
+FX stadium bar caps=1 frames=ca08fe5ef055,4f5325ebb80b,7a6159277a8e,a2c48040b107,7eef3720aa72,3788a1a86bbe,7eef3720aa72 cycle=4
+FX stainedGlass bar caps=1 frames=6bdb918d7cc3,23d0d9be4b6f,57d2dd7a63e2,2cc4fa3dea29,0b8908c01117,78d7362f2f6d,f4a5bb531477 cycle=0
+FX starlight bar caps=1 frames=9ee82a059716,0c719c223c63,e3d687f1e4ec,3420d6c587d5,e4b5978f02ed,2b485cbce552,071d2d55f01e approx=fc53d6f95c59 cycle=0
+FX static bar caps=5 frames=79f2646ed65c,79f2646ed65c,79f2646ed65c,79f2646ed65c,79f2646ed65c,79f2646ed65c,79f2646ed65c cycle=0
+FX storm bar caps=1 frames=0d885ed88290,0246e5154c63,9c8ca55579e0,13381a80ab3f,1786ce3328d7,afafdd316f74,c4610d862072 cycle=0
+FX strobe bar caps=1 frames=76514ad9d9ee,eb4f61260020,76514ad9d9ee,76514ad9d9ee,eb4f61260020,eb4f61260020,eb4f61260020 approx=29ddc98a6d25 cycle=0.25
+FX sunrise bar caps=1 frames=70b1ed27b32d,70b1ed27b32d,70b1ed27b32d,70b1ed27b32d,70b1ed27b32d,c79df79941bf,d60b750c35ec approx=7b98036a3602 cycle=24
+FX supernova bar caps=1 frames=7d00349fa605,7d00349fa605,ad825ab57714,e5c210c4feaf,36ca6e5da331,718b8a9fe85f,f92f73f88945 cycle=23.700000000000003
+FX sweep bar caps=1 frames=33a4dc887ed9,43cdda032d9a,8e2fe88692af,638e982a88f4,8232d78ec48e,0328547aaa26,71ec33ecb6c4 approx=b203d57f6c82 cycle=4
+FX synthwave bar caps=1 frames=a85ec41a7fc0,a85ec41a7fc0,e5e9d161e36e,a85ec41a7fc0,a85ec41a7fc0,bb96598f8f8c,a85ec41a7fc0 cycle=1.1111111111111112
+FX sysload bar skipped (reads the system)
+FX temperature bar skipped (reads the system)
+FX timer bar caps=1 frames=eb4f61260020,07589366355f,07589366355f,07589366355f,07589366355f,07589366355f,07589366355f approx=f9864d093ebd cycle=1808
+FX trafficLight bar caps=1 frames=905b8483c0d8,905b8483c0d8,905b8483c0d8,905b8483c0d8,905b8483c0d8,905b8483c0d8,8757e461237e cycle=13.2
+FX tunnel bar caps=1 frames=537df962dabb,b4774be17c08,92d76917fbac,9352004f00eb,4acb1410b1f1,0cd2342c55a9,c0ea7470e9d6 cycle=3.3333333333333335
+FX tvGlow bar caps=1 frames=af3988d01f42,af32a7eba387,52d3edf35bfc,b82b9264a5f8,a2b28feb3776,06a24da125e6,a33ff0bf80ca approx=4d7ae06c85ed cycle=0
+FX twinWheels bar caps=1 frames=6d863fb87306,b27772e85566,661fe5323ac9,67e9ed7339ee,b5d0e04afd4d,be15ebf93f2c,441464174e97 cycle=5
+FX twoTides bar caps=1 frames=d722b729053d,b5b089d9ce51,80467edf74f9,de07e5ab9b7f,69fb0879c7b3,0745025048e3,a44e4bc64821 cycle=0
+FX volcano bar caps=1 frames=46b1de72759a,46b1de72759a,e4d71030eb62,9273afe9ce04,0a7423ed59cf,df4b043713b2,4df8cd293b50 cycle=0
+FX vortex bar caps=1 frames=8d854990d87d,8b093979e7ca,ff962e86460e,78f7b4134902,62ea0e3f9b9d,778a5a05532e,420f66cf0b82 cycle=2.857142857142857
+FX warp bar caps=1 frames=16e790804e03,71a140b4a5ad,58cc65d8383d,441e8776201b,9f77ede8f2f6,84c5157bf292,4e6abba7440f approx=bff7e66e3e31 cycle=0
+FX washer bar caps=1 frames=5825db7efdf7,23809cab1d84,ec72378376a6,70900a856fcf,b84130aef069,f428a1e1c3e0,75fed2403dd3 cycle=12
+FX watercolor bar caps=1 frames=8f7e023d8cc1,d4cfce402c7b,1163ec779afc,9fc7ed10eb93,b19cd6870a17,79969876b254,e72bc9426a5e cycle=0
+FX waterfall bar caps=1 frames=d2c946e5f0e3,71258aba8c71,898c63235893,8263eae3db4a,ef93082e1464,daecb79457eb,b80e4a7d60eb cycle=0
+FX welcomeSweep bar caps=1 frames=eb4f61260020,4727d821e691,1b68d94b7c51,b154c0a4d76e,eb4f61260020,eb4f61260020,eb4f61260020 approx=40386910b9e9 cycle=2.08
+FX wipe bar caps=1 frames=f0141be22ac2,775be382ba75,8698ac2234e6,b27ea3cad23a,57f9b362c399,46e05202feca,b63e21678833 approx=15cfbd91f0ed cycle=5.6
+FX zigzag bar caps=1 frames=70d6380dc1ab,500abeb4d1b8,de898dad42c1,10d3dfcdefe7,3d89651dff0e,d571f68dcb02,d9427c97c32b cycle=8
+ZONE logo leds=1 effects=162 aquarium audioBars audioPulse aurora balance ball ballPit battery bees binary bokeh breathing bricks bubbles candle candyStripes carWelcome cascade caustics cellRows chase checker chevron circuit clock clouds collide colorCycle comet confetti contour corners countdown cradle crossBeams crystal daylight diskActivity dissolve drip embers equalizer eyes fairyLights fallingBlocks fanSpeed fire fireflies fireworks flag flock flower fountain fractal frames frost fuse galaxy glitch gpuLoad gradient gradientScroll heartbeat helix highway honeycomb hueSwing hwDisco hwProgram hwWave jellyfish juggle kaleidoscope laptopReading laserFan lava levelMeter life lightSwords lightning liquid lissajous loading matrixRain melting meteor microphone mirrorBall moire morse mosaic neon netActivity ocean orbits panes pendulum petals picture pinball pinwheel pipes plaid plasma plasmaGlobe police popcorn radar radial rainGlass rainbowWave ripple rotGradient rubik sand scanner screenMirror shapes shimmer sinewave slots smoke snake snow soap soda solarFlares sorting spaceBattle sparkler spiral splatter spotlights springs stack stadium stainedGlass starlight static storm strobe sunrise supernova sweep synthwave sysload temperature timer trafficLight tunnel tvGlow twinWheels twoTides volcano vortex warp washer watercolor waterfall welcomeSweep wipe zigzag
+FX aquarium logo caps=1 frames=89951f1ba534,89951f1ba534,89951f1ba534,b1f6531bbb3f,f7ef2d1be312,f8eac91be3e8,89951f1ba534 cycle=0
+FX audioBars logo skipped (reads the system)
+FX audioPulse logo skipped (reads the system)
+FX aurora logo caps=1 frames=d98d72186c45,d99e88186c54,d9af86186c62,d4ab2417d837,0cd96719ab66,1647a4188eb1,0462d4188466 approx=2b37357be145 cycle=0
+FX balance logo caps=1 frames=1cd6b31bf89c,ea24141bdc42,fa9d891be559,fa9d891be559,fa9d891be559,d72e37186a42,fa9d891be559 cycle=0
+FX ball logo caps=1 frames=f998341be47b,ee98a31c6ff2,241a641805a0,d94d12186c0f,d94d12186c0f,d94d12186c0f,3204eb192ed0 cycle=0
+FX ballPit logo caps=1 frames=b6b4c818587a,b6b4c818587a,b6b4c818587a,2fa473189ce2,c59b1717d054,c59b1717d054,c4c0b217cf99 cycle=0
+FX battery logo skipped (reads the system)
+FX bees logo caps=1 frames=f30d9f1abf1c,4045461c0ce7,a3701f1bb3d0,c7bb741bc8d6,0cddf81c7fdb,1e45dd1bf9d5,1217c81bf1ef cycle=0
+FX binary logo caps=1 frames=02d63819a559,02d63819a559,1e1ea41892e7,ab673117c16c,ac1bec17c206,ab673117c16c,04a6cb1884a0 cycle=0
+FX bokeh logo caps=1 frames=32d6ec192f81,3309ce192fac,3d29761935d3,89a1e91960b7,b4b0c3197908,82bc60195d4f,a583ee184ec7 cycle=0
+FX breathing logo caps=3 frames=2febe1189d1f,1e87d9189340,d0b7cc186738,d76e45186a78,d9a57a186c5a,a0873d18dce7,e1064219926f compile=bdc75bcf311c approx=bdc75bcf311c cycle=5.12
+FX bricks logo caps=1 frames=eaa6d21875e4,eaa6d21875e4,eaa6d21875e4,ae37941853b8,b6b83b18587d,e20aea187108,a922f918e1c3 cycle=0
+FX bubbles logo caps=1 frames=d8f47c186bc3,d8f47c186bc3,d8f47c186bc3,d8f47c186bc3,f8c8dd1a319f,d8f47c186bc3,dea86517de3f cycle=0
+FX candle logo caps=1 frames=6e93811b959e,6e93811b959e,5c88f71b8b32,809e1c1ba00b,1156121bf14b,80a1541ba00d,1f1e1a1b6830 approx=eb1e10db9f4c cycle=0
+FX candyStripes logo caps=1 frames=f998341be47b,fa7e4f1be53e,f957791be444,f957791be444,f998341be47b,f957791be444,f998341be47b cycle=3.80952380952381
+FX carWelcome logo caps=1 frames=d94d12186c0f,f8ff0d1be3f9,d94d12186c0f,d94d12186c0f,f8ff0d1be3f9,d94d12186c0f,f8ff0d1be3f9 approx=6c8e40e28b26 cycle=4.75
+FX cascade logo caps=1 frames=d94d12186c0f,d94d12186c0f,d94d12186c0f,d93f7d186c03,d8e6cd186bb8,d94d12186c0f,d94d12186c0f approx=3d8a7d724679 cycle=3.24
+FX caustics logo caps=1 frames=d16c9e1867d2,d16c9e1867d2,d85207186b3a,d16c9e1867d2,539a5418b19f,d85207186b3a,e2fbca1871d4 cycle=0
+FX cellRows logo caps=1 frames=d71c37186a32,d71c37186a32,d7cc4f186ac7,d6982e1869c2,d72a32186a3e,d72235186a36,d7346c186a47 cycle=0
+FX chase logo caps=1 frames=d94d12186c0f,d814bd186b06,d95786186c18,d94d12186c0f,d6a6371869cf,940a541baba3,36fafe19c2ee approx=f03e8a8654f9 cycle=2
+FX checker logo caps=1 frames=9a3dd118da03,2d5bd2189af1,d6a8361869cf,426e651b7c61,d6a8361869cf,af21c71a06ab,017ffa1be8bf approx=cbc25d9566e4 cycle=2
+FX chevron logo caps=1 frames=f921091be416,f921121be416,f920911be415,d94c37186c0d,dac92a18fd3a,d6c3ea1869e7,f545661b50e7 approx=0611b71a277f cycle=3
+FX circuit logo caps=1 frames=ce3cca17d534,33b6bb180dfb,e53f5d1c6a76,cb1fc11bc944,cb1c5c1bc941,cb1fc11bc944,cb1fc11bc944 cycle=0
+FX clock logo skipped (reads the system)
+FX clouds logo caps=1 frames=c79e251861f0,c77f821861d6,1dc9ed18929f,8f3b0c18d31d,27ca221898aa,ca6b861a167e,5fe5ae182741 cycle=0
+FX collide logo caps=1 frames=d94d12186c0f,d94d12186c0f,d94d12186c0f,d94d12186c0f,f259ec1c70b0,d94d12186c0f,68861e194e66 approx=b7f2256aee63 cycle=4
+FX colorCycle logo caps=3 frames=f920341be414,f9203c1be414,f920431be414,f920d51be415,f7d3fd1be2fb,d6c4081869e7,f920241be414 compile=8241897c7c8d approx=8241897c7c8d cycle=9.6
+FX comet logo caps=1 frames=d927a6186bef,d92e88186bf5,d93c0e186c00,d6a6371869cf,d938a6186bfd,d9b682186c68,d8fed5186bcc approx=95fa4b5723cb cycle=4
+FX confetti logo caps=1 frames=d94d12186c0f,2add611808eb,48f71f18ab0a,d94d12186c0f,0af6e517f7a0,d8e3df186bb5,0af6e517f7a0 approx=7a8ca7e1350d cycle=0
+FX contour logo caps=1 frames=cf68d41aaaa4,b1c30c1a08e7,d9169a186be0,d9169a186be0,d9169a186be0,004c9a17f105,78786c1c2b7a cycle=0
+FX corners logo caps=1 frames=f88e5a1be399,f888881be395,f8d2661be3d3,f86cc41be37c,fabc801be574,2c91e41c0112,5974d018243d cycle=16
+FX countdown logo caps=1 frames=c48a9217cf6b,c48db717cf6e,c48db717cf6e,b8fc4e17c80e,cf3f9e17d610,b5096917c727,dd1efa17dcf2 cycle=305
+FX cradle logo caps=1 frames=f998341be47b,97d92b1c3ec8,7086501952be,044f5d1beb21,4994081af017,9bc91b1a8d80,7086501952be cycle=2
+FX crossBeams logo caps=1 frames=a299b4196e92,1b18651ad4dd,5f32df1a6b31,c4ccef1bc659,ec38da1c6dee,8683db18ce29,c6c21f186136 cycle=0
+FX crystal logo caps=1 frames=0aa5ea17f75c,23a040180539,10fa861a3ed1,c1e73b18ef72,16aaa7188f06,2f0f41189c63,16aaa7188f06 cycle=0
+FX daylight logo skipped (reads the system)
+FX diskActivity logo skipped (reads the system)
+FX dissolve logo caps=1 frames=f920c91be415,911df91ba927,51a1351af47a,d6a6371869cf,d6a6371869cf,fa9da91be559,f920c91be415 approx=fb16bc4537f7 cycle=10.4
+FX drip logo caps=1 frames=b6776d185846,e1b9821870c3,d92e91186bf5,304e94189d73,c2bcc917cde3,b0a8b218e5b3,b67e3f18584c cycle=0
+FX embers logo caps=1 frames=1e958418934c,1e958418934c,ae011118538a,d4243f18fa09,bf49d5185d51,14addb1ad1de,6c038a19e145 cycle=0
+FX equalizer logo caps=1 frames=fb89a1187f55,eadd35187613,d94d12186c0f,d07e33186707,e00704199196,d2644a1a1ad0,b3163e1a99ef approx=de86a97bbd15 cycle=0
+FX eyes logo caps=1 frames=d94d12186c0f,d94d12186c0f,d94d12186c0f,f8b4491be3b9,f997bb1be47a,fa34631be500,f8b4491be3b9 approx=1afb6b52f7d6 cycle=0
+FX fairyLights logo caps=1 frames=c4cfdd1bc65b,99764f1badca,c5e5e31aa503,8b545e183fe4,8023981b9fa2,2984fa1b6e93,f8b4691be3ba cycle=0
+FX fallingBlocks logo caps=1 frames=fac1c719a0f0,fac1c719a0f0,fac1c719a0f0,fac1c719a0f0,dde6ec17dd9b,f47c1a1b503c,d11a8c18678c cycle=0
+FX fanSpeed logo skipped (reads the system)
+FX fire logo caps=1 frames=fad4091be587,fad76f1be58a,faf6051be5a4,faaea71be568,faa11a1be55c,fb00371be5ad,f81b5b1be337 approx=8d2a9c0574c0 cycle=0
+FX fireflies logo caps=1 frames=d0adc318672f,d0adc318672f,baf3b118ebfe,60de65182815,d0adc318672f,d0adc318672f,d0adc318672f approx=8c8d6d59aeec cycle=0
+FX fireworks logo caps=1 frames=eaa3741875e2,eaa3741875e2,9be256196b50,a94c971b266e,d187781867e8,34b1f8180ed1,ef51f817e780 approx=2261a7f9cd18 cycle=0
+FX flag logo caps=1 frames=54a4c01b86f2,3a78971b7812,aeecfc1c4b07,ad172a197507,32ef7c1a51da,0db0861b5e4a,83a0da1c3281 cycle=31.41592653589793
+FX flock logo caps=1 frames=c80fb01b36c2,ae344f1b2825,e59a931b487f,fddb171c7803,464e921c0f95,fbe1ef187fa0,9087aa1a8663 cycle=0
+FX flower logo caps=1 frames=2640e419b9a0,a44ff11a924a,e14e121ab4f0,f491131c7291,25c67619b938,374a201ae576,a504181c450f cycle=8.88888888888889
+FX fountain logo caps=1 frames=81b6ce183a2d,cdc2b617d4cd,c496081a13fd,64398618bad6,a21ec117bbfd,60bc7e1827f8,7ec1a618ca05 cycle=0
+FX fractal logo caps=1 frames=eb3c03187663,eb390f187661,d055921866e5,d183621867e4,15a0bc188e23,f1069d1bdfa8,fc3038187fe3 cycle=0
+FX frames logo caps=1 frames=d94d12186c0f,d94d12186c0f,d94d12186c0f,d94d12186c0f,d94d12186c0f,d94d12186c0f,d94d12186c0f cycle=0
+FX frost logo caps=1 frames=eac8c0187601,eac8c0187601,0b4c0d19aa15,f325d51c715d,cea33d1c5c27,218da81c8c87,8342b71c3232 cycle=0
+FX fuse logo caps=1 frames=aa14e91a94bd,07f2821c7e20,37be371c081d,ee4ad01c6fb0,979afe1c3e92,0bef7f1c7f10,1de4e61b6726 cycle=0
+FX galaxy logo caps=1 frames=e3fb231a24da,e40cb61a24e9,cb0e9218f4c5,70d4bf195301,1a0c5917ff8a,39bc641a552d,86392a18cde9 cycle=0
+FX glitch logo caps=1 frames=b5a2961a9c1a,ab3b691a95b6,92b9ad1a8841,ce700e1aa9d0,7a95b81c2d47,fd28d21c776a,c552e41aa485 approx=7c204f59bbc6 cycle=0
+FX gpuLoad logo skipped (reads the system)
+FX gradient logo caps=5 frames=f921091be416,f921091be416,f921091be416,f921091be416,f921091be416,f921091be416,f921091be416 cycle=0
+FX gradientScroll logo caps=1 frames=d79a37186a9d,c66fe91860f0,b402b917c647,a38974196f5d,1813d71b64a9,89860f19609f,28787b1c8ff2 approx=7b698eb739af cycle=4
+FX heartbeat logo caps=1 frames=413eda18a6ef,6ac8391b027d,19b78a192185,413eda18a6ef,858c6e19ef9b,413eda18a6ef,413eda18a6ef approx=c333c60e5385 cycle=1
+FX helix logo caps=1 frames=52556a1af513,e42b061a2503,d94d12186c0f,52556a1af513,d94d12186c0f,09f19217f6c2,d94d12186c0f approx=a6df10881cd9 cycle=2
+FX highway logo caps=1 frames=f998531be47b,f95dfe1be449,7c655d19ea48,eaa3761875e2,c32af51b350d,eaa3761875e2,f5338b1b50d7 cycle=0
+FX honeycomb logo caps=1 frames=b1672d1bbac5,dfecf61bd608,9b8e8d1c3f7a,514c3e19d1ee,010acb17f1a6,3db0a2181401,b286bd17c505 cycle=0
+FX hueSwing logo caps=1 frames=d6c4541869e8,d6c4181869e7,d6c4371869e8,d79437186a99,9caa181849b6,d6c4291869e8,d97a37186c36 cycle=6
+FX hwDisco logo caps=3 frames=f998341be47b,fa201c1be4ef,f95ade1be447,b13e9e1bbaa3,c35f1117ce6d,92f6d91baab9,43e7301a5b5d compile=17471cd084a0 approx=17471cd084a0 cycle=3.84
+FX hwProgram logo caps=3 frames=d94d12186c0f,15ef6f188e67,2c0f761809ef,442a991a5b96,5f17b11948d6,d9a5e0186c5b,d989f5186c42 compile=dd279a62d9a5 approx=dd279a62d9a5 cycle=5.76
+FX hwWave logo caps=3 frames=f920341be414,f9203b1be414,f9203f1be414,f920d91be415,fac9d81be57f,e17bcd18708e,f920cb1be415 compile=9598d876b1b8 approx=9598d876b1b8 cycle=8.64
+FX jellyfish logo caps=1 frames=8c2746184097,9bb6811848e8,eacd3719984a,19dc2717ff60,4cae59193e1a,ec685c1b4bd3,c2061b1b3414 cycle=0
+FX juggle logo caps=1 frames=01ca841be8fe,e301021c688e,2651be19b9ae,d7430518fcaf,578e5818229f,e5d23a190425,1154a917fa95 approx=878239f266f3 cycle=0
+FX kaleidoscope logo caps=1 frames=d87e48186b5f,ec527718774f,0f137e188b06,9af00518483e,a04d6319fef9,ae34061853b5,1d869019b4aa cycle=0
+FX laptopReading logo skipped (reads the system)
+FX laserFan logo caps=1 frames=d79d68186aa0,d7cce8186ac8,d94d12186c0f,d94d12186c0f,d94d12186c0f,b7b1831c5005,d94d12186c0f cycle=0
+FX lava logo caps=1 frames=f8eaa91be3e8,f8eaa91be3e8,f8eaa91be3e8,f8eaa91be3e8,f8eaa91be3e8,f8eaa91be3e8,f8eaa91be3e8 approx=d7e1b9e84a48 cycle=0
+FX levelMeter logo skipped (reads the system)
+FX life logo caps=1 frames=f23f961879e4,f23f961879e4,f23f961879e4,2ff9f1189d2b,652ac718bba3,ad940818532d,e1c7241870cf approx=23200d4b936a cycle=0
+FX lightSwords logo caps=1 frames=b120051a085d,a7ee0b1a0300,2bea871809d0,a2bb83196eaf,1469fb1ad1a4,a2180a17bbf7,fe35601b560a cycle=0
+FX lightning logo caps=1 frames=ae121a185398,ae121a185398,ae121a185398,8ba23c184026,ae121a185398,ae121a185398,ae121a185398 approx=eb6456e25786 cycle=0
+FX liquid logo caps=1 frames=d0f4aa18676b,d0f4aa18676b,d0f909186770,d8ba6f186b92,d11a8c18678c,d8b4ad186b8e,d1090c18677c cycle=0
+FX lissajous logo caps=1 frames=02d63819a559,99889818470d,9b5ac317b8b1,74244a18c374,8d844f18d1a7,64edf718bb70,2ece28189c2c cycle=0
+FX loading logo caps=1 frames=d0d6b5186752,d0d6b4186752,d040d71866d3,d018861866b1,d80e24186b00,d76648186a70,d75014186a5f cycle=5.5
+FX matrixRain logo caps=1 frames=d94d12186c0f,d94d12186c0f,d94d12186c0f,d94d12186c0f,d8dcd2186baf,d94d12186c0f,6ec28419e39a approx=134b3145d77d cycle=0
+FX melting logo caps=1 frames=fa26b71be4f4,fa26b71be4f4,fa26b71be4f4,fa26b71be4f4,fa26b71be4f4,d71c37186a32,cf538119884d cycle=0
+FX meteor logo caps=1 frames=eaa3741875e2,eaa3741875e2,eaa3741875e2,bf6518185d68,eaa3741875e2,eaa3741875e2,eaa3741875e2 cycle=0
+FX microphone logo skipped (reads the system)
+FX mirrorBall logo caps=1 frames=c807b818624a,c807b818624a,d94a3b1c62c0,c807b818624a,36795419c280,79ba141835d7,11550517fa96 cycle=3.8079910952603546
+FX moire logo caps=1 frames=641b5a18babd,63b20e18ba64,5b2a0a18b598,63fc5718baa2,04f49f1884e1,1d25d9189213,d36d1e186985 cycle=0
+FX morse logo caps=1 frames=25b9501adb71,fa29b71be4f6,e1efc11870f1,e1efc11870f1,fa29b71be4f6,e1efc11870f1,e1efc11870f1 cycle=6.166666666666667
+FX mosaic logo caps=1 frames=fa30e91be4fd,fa30e91be4fd,b680051c4f02,250fa61adae1,5e7f131a6a99,f9d88d1be4b2,f7bf941be2e9 approx=4db36790e1bf cycle=0
+FX neon logo caps=1 frames=ec28d81c6de1,3d470b1813a7,3d470b1813a7,b44ec71bbd3c,b44ec71bbd3c,23d7c61bfc1c,3d470b1813a7 approx=73078f745108 cycle=0
+FX netActivity logo skipped (reads the system)
+FX ocean logo caps=1 frames=b4e2e417c706,02573d17f2c0,ecb4e517e548,c00b26185df5,a9ebe618e26e,e7a9c717e372,ecb0e217e544 approx=a23f8bf89426 cycle=31.41592653589793
+FX orbits logo caps=1 frames=0b13b01acc2a,19e6951ad3d9,b74ea11b2d6e,73dc691c2a05,c020f419804c,10023f1a3dfe,6b210d1c250d cycle=0
+FX panes logo caps=1 frames=f467a11c726e,c07cce1c550a,1736c41c8631,135d821bf304,2d5cf61adf7a,d84037186b2a,321dd81b736d cycle=8.333333333333334
+FX pendulum logo caps=1 frames=cc767f1aa823,bf811e1aa208,ad951e197572,d53b3318faf6,9858d819faac,5e18a41947fe,56ef9e19445d cycle=40
+FX petals logo caps=1 frames=2fde38189d13,049f451beb66,0493541beb5b,036f361bea63,0908b01becb1,b245001bbb82,70cd9a1b9782 cycle=0
+FX picture logo caps=5 frames=d94d12186c0f,d94d12186c0f,d94d12186c0f,d94d12186c0f,d94d12186c0f,d94d12186c0f,d94d12186c0f cycle=0
+FX pinball logo caps=1 frames=e1efc91870f1,e1efc91870f1,03673e188390,2641c61adbe5,08212a19177d,1d675919b48f,5b646519d80d cycle=0
+FX pinwheel logo caps=1 frames=f921091be416,f954031be441,f80a5d1be329,a1747b196d98,d7ca37186ac6,ed88651a2a83,d6c4841869e8 approx=993847cc8e0f cycle=4
+FX pipes logo caps=1 frames=c4f77217cfc8,9a3dfa18da03,9a4eff18da12,74a98718c3e6,a3ad4b1bb404,21739a1a47e8,f3570c187ad2 cycle=0
+FX plaid logo caps=1 frames=d79a37186a9d,d79a37186a9d,d79a37186a9d,d873b7186b56,f8eaa91be3e8,d81dea186b0d,9943381bad9f approx=5e1479397825 cycle=40
+FX plasma logo caps=1 frames=a840821a0347,96ec3019f975,de1a9217ddc8,0b64131acc6d,3d85261ae84d,8ed19b18d2c3,7bff281b0c35 approx=7cd8b04eeecb cycle=0
+FX plasmaGlobe logo caps=1 frames=de8a5417de26,de8a5417de26,de8a5417de26,de8a5417de26,de8a5417de26,2f23d819beb9,aed0581b28a9 cycle=0
+FX police logo caps=1 frames=d94c37186c0d,d94c37186c0d,d94c37186c0d,d94c37186c0d,d94cf7186c0f,7a04c9183617,7a04c9183617 approx=6a7d2c6421fa cycle=1
+FX popcorn logo caps=1 frames=e58c3c1a262f,e58c3c1a262f,4c94d21b828d,c86b421b370f,c86b421b370f,4c94d21b828d,224b701c8d28 cycle=0
+FX radar logo caps=1 frames=d6c39c1869e7,d6c39c1869e7,d79dc2186aa0,d8e3c2186bb5,d8f4ae186bc4,d8f4ae186bc4,d8585c186b3f approx=b4548d790c4d cycle=3
+FX radial logo caps=1 frames=f921091be416,f921121be416,f920911be415,d94c37186c0d,dac92a18fd3a,d6c3ea1869e7,f545661b50e7 approx=0611b71a277f cycle=3
+FX rainGlass logo caps=1 frames=ead07019984c,499e4519cddc,3025c919bf94,5d32df1a697f,e00754199196,c7ec8d186233,e211cb18710e cycle=0
+FX rainbowWave logo caps=1 frames=d6c4371869e8,d6c4231869e7,d6c4841869e8,a1747b196d98,f920c51be415,c981091a15b7,f80a5d1be329 approx=5d1509d7f928 cycle=4
+FX ripple logo caps=1 frames=e1f32f1870f4,e1f32f1870f4,eb0969187638,e1f32f1870f4,e1f32f1870f4,e1f32f1870f4,e1f32f1870f4 approx=2815b7647800 cycle=0
+FX rotGradient logo caps=1 frames=f8cc131be3ce,f8cc131be3ce,f8c1e11be3c5,f822271be33d,faa7db1be562,a46708184dd6,fa717b1be534 cycle=12.566370614359172
+FX rubik logo caps=1 frames=fa26b71be4f4,fa26b71be4f4,fa26b71be4f4,f888071be394,f88f031be39a,879b561ba387,049afc1beb62 cycle=0
+FX sand logo caps=1 frames=ae07d718538f,ae07d718538f,4d078e1b82ee,0489d71beb53,0489d71beb53,03cb991beab2,b156731bbab7 cycle=0
+FX scanner logo caps=1 frames=2febe0189d1f,2febe0189d1f,2febe0189d1f,0211e21be93a,2febe0189d1f,79fa9718360e,2febe0189d1f approx=834deaf7ea96 cycle=4
+FX screenMirror logo skipped (reads the system)
+FX shapes logo caps=1 frames=f8eac91be3e8,f8eac91be3e8,f8eac91be3e8,f8eac91be3e8,3f535c181566,f9fa691be4ce,4ddba7181cd6 cycle=7.199999999999999
+FX shimmer logo caps=1 frames=d3a7d11b3e27,d3a7d11b3e27,d3a7d11b3e27,3bd6dc1c9b7f,d3a7d11b3e27,d3a7d11b3e27,f6b9d41a2fdf cycle=3.1
+FX sinewave logo caps=1 frames=d0bb6f18673b,d01ee61866b6,d01ee61866b6,d0bb6f18673b,d01ee61866b6,d891c3186b6f,d01ee61866b6 approx=25e42fb4cb83 cycle=0.5
+FX slots logo caps=1 frames=fa26b71be4f4,9804cb1c3eec,5942f71c1ac7,fa26b71be4f4,5942f71c1ac7,fa26b71be4f4,5942f71c1ac7 cycle=0
+FX smoke logo caps=1 frames=573d3418225a,81df17183a4f,2bea681809d0,15c7891ad2cd,c80b0a18624d,41e5d71b7bed,cb55a71a1745 cycle=0
+FX snake logo caps=1 frames=d6579a18698b,d6579a18698b,d6f3d9186a10,d6579a18698b,d690a11869bb,d667d4186999,d6579a18698b approx=7e132f05c6bc cycle=0
+FX snow logo caps=1 frames=e1fd501870fc,e1fd501870fc,e1fd501870fc,f998341be47b,e1fd501870fc,126ece17fb85,e1fd501870fc cycle=0
+FX soap logo caps=1 frames=2d97661c01f0,e84f541ab870,68833e194e64,da60c4198f3d,5c662a1a68d1,e0c7181bd6c2,d3fc581a1c2b cycle=0
+FX soda logo caps=1 frames=12020217fb28,ef03c317e73d,82f906183b3e,e6467b190489,96ad181b1b84,1cdac11bf8a0,974f8819f9ca cycle=0
+FX solarFlares logo caps=1 frames=d1304e1c5e53,d1304e1c5e53,4296d21b7c83,80ca2f1ba030,fa2dae1be4fa,f993f21ac233,fa15b31be4e6 cycle=0
+FX sorting logo caps=1 frames=0497961beb5f,0497961beb5f,a2d09a1bb349,2802121b6d4a,f9b2a11be491,0ae0131acbfd,0497961beb5f cycle=0
+FX spaceBattle logo caps=1 frames=9948af17b6ef,9948af17b6ef,9948af17b6ef,9948af17b6ef,ea4f391997de,8bdc67184058,749c4019e61f cycle=0
+FX sparkler logo caps=1 frames=710d1d1830ec,82c330195d55,07b736191722,8213191a7f03,8b2ef0183fc4,bf7b1b1aa203,11c9bb1a3f81 cycle=0
+FX spiral logo caps=1 frames=f921091be416,f921181be416,f920b71be415,a463b4197017,d6c46a1869e8,ed8bca1a2a86,d77237186a7c approx=213431ea65c4 cycle=4
+FX splatter logo caps=1 frames=f88e5a1be399,f88e5a1be399,f88e5a1be399,f9e2c91be4ba,049afc1beb62,02d89e19a55a,7c2bd51837eb cycle=0
+FX spotlights logo caps=1 frames=f921091be416,f921091be416,f921091be416,f921091be416,a0871f18dce7,d94d09186c0f,3d626c1813bf cycle=0
+FX springs logo caps=1 frames=63d3b818ba80,48b6f719cd17,f848091be35e,f848091be35e,5b311018b59e,47a7a41aee75,aca0831974a2 cycle=0
+FX stack logo caps=1 frames=ae0ea4185395,ae0ea4185395,ae0ea4185395,e2a0ce187188,84436e1b10c7,f998341be47b,fa90111be54e approx=8aedb6f0de5d cycle=0
+FX stadium logo caps=1 frames=f87ac91be389,f113991bdfb2,586cb01c1a11,ae047d18538d,ae047d18538d,ae047d18538d,ae047d18538d cycle=4
+FX stainedGlass logo caps=1 frames=843d2a1c3306,843d2a1c3306,e235241c67e0,4827f318aa5a,3be0cd1b7944,1f5b521b6864,7a4a391c2d06 cycle=0
+FX starlight logo caps=1 frames=ae0e9d185395,ae0e9d185395,ae0e9d185395,ae0e9d185395,ae0e9d185395,ae0e9d185395,8691b019f078 approx=fc53d6f95c59 cycle=0
+FX static logo caps=5 frames=f921091be416,f921091be416,f921091be416,f921091be416,f921091be416,f921091be416,f921091be416 cycle=0
+FX storm logo caps=1 frames=35524a180f59,0c036019aab0,5b4c3c19d7f9,ad81c31bb9ea,7a6b2a18366e,a64f0a184f73,2413b418059b cycle=0
+FX strobe logo caps=1 frames=f998341be47b,d94d12186c0f,f998341be47b,f998341be47b,d94d12186c0f,d94d12186c0f,d94d12186c0f approx=29ddc98a6d25 cycle=0.25
+FX sunrise logo caps=1 frames=ae1fc71853a4,ae1fc71853a4,ae1fc71853a4,ae1fc71853a4,ae1fc71853a4,25e4fb19b952,fca1f11ac4cc approx=7b98036a3602 cycle=24
+FX supernova logo caps=1 frames=dde06a17dd96,f80c7517ec76,607bdb1827c1,dc652a1a20dc,bf22051aa1b7,9c634b18497a,868e1819f075 cycle=23.700000000000003
+FX sweep logo caps=1 frames=d94cea186c0e,d94cea186c0e,d94cea186c0e,d94cea186c0e,b17f241a08ae,d94cea186c0e,d94747198e4e approx=b203d57f6c82 cycle=4
+FX synthwave logo caps=1 frames=51ae7518affe,51be6918b00a,529f5518b0ca,536aea18b177,50ae5a18af23,529f5518b0ca,529f5518b0ca cycle=1.1111111111111112
+FX sysload logo skipped (reads the system)
+FX temperature logo skipped (reads the system)
+FX timer logo caps=1 frames=8f122d18d2fa,8f122d18d2fa,8f122d18d2fa,8f122d18d2fa,8f122d18d2fa,8f122d18d2fa,c3fbb617cef2 approx=f9864d093ebd cycle=1808
+FX trafficLight logo caps=1 frames=f905d91be3ff,f905d91be3ff,f905d91be3ff,f905d91be3ff,f905d91be3ff,f905d91be3ff,d72d92186a41 cycle=13.2
+FX tunnel logo caps=1 frames=d94d12186c0f,d964f7186c23,d71c37186a32,d94d12186c0f,f88e5a1be399,d94d12186c0f,d94d12186c0f cycle=3.3333333333333335
+FX tvGlow logo caps=1 frames=99598b17b6fd,99598b17b6fd,b3235817c58a,8a8a051a83c1,93726d184455,2b98f3192bce,932b4c184419 approx=4d7ae06c85ed cycle=0
+FX twinWheels logo caps=1 frames=f921091be416,f921041be416,f920d01be415,7b0f9b1c2dae,d7fc37186af0,f927d51be41c,f85f531be371 cycle=5
+FX twoTides logo caps=1 frames=58b6841af80b,e11a461ab4c3,fad4341be588,fad4341be588,f8b4a91be3ba,d94d12186c0f,fad4341be588 cycle=0
+FX volcano logo caps=1 frames=eaa6de1875e5,bf49ce185d51,0b31a81acc43,fa1fbc1be4ee,f9df931be4b8,f2410c199c2a,fa45681be50e cycle=0
+FX vortex logo caps=1 frames=76a4b11b9a06,eff6f41bdec1,fcc6b21c7717,c6485a198313,808a8218392d,43a62a18a8fa,3d3dc81935e4 cycle=2.857142857142857
+FX warp logo caps=1 frames=25ae7c19b924,8d926c19f3f8,c386781a1317,a032f019fee3,15d12d19b091,603160182782,1297b0191deb approx=4d47afffed51 cycle=0
+FX washer logo caps=1 frames=7839e71956d4,1aa52419224f,d573dc18fb25,5f04201c1d36,0c11591c7f2c,21aba01c8ca0,27ec5a1b6d37 cycle=12
+FX watercolor logo caps=1 frames=181d7c1a426e,5ef6c81a6aff,e2b5e31c684d,efcfe5190a2f,82e4df195d71,181d7c1a426e,c285c718eff8 cycle=0
+FX waterfall logo caps=1 frames=1e40d7189304,c797551861eb,74538c18c39c,b166f118e655,aa5c4818e2ce,049cb219a6db,408e9018a659 cycle=0
+FX welcomeSweep logo caps=1 frames=d94d12186c0f,d94d12186c0f,d94d12186c0f,01894f1ac682,d94d12186c0f,d94d12186c0f,d94d12186c0f approx=40386910b9e9 cycle=2.08
+FX wipe logo caps=1 frames=f920c91be415,f920c91be415,f920c91be415,fb0a691be5b6,d6a6371869cf,cec1d41aaa15,2e0ab71ae00e approx=15cfbd91f0ed cycle=5.6
+FX zigzag logo caps=1 frames=f8eaa91be3e8,f8eaa91be3e8,f8eaa91be3e8,d6c4881869e8,d6c4881869e8,d8e037186bb2,d6c4881869e8 cycle=8

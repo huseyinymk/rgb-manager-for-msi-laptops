@@ -1,0 +1,102 @@
+<!--
+  RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
+  Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+
+  This file is part of RGB Manager for MSI Laptops.
+
+  RGB Manager for MSI Laptops is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, version 3.
+
+  RGB Manager for MSI Laptops is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with RGB Manager for MSI Laptops.  If not, see <https://www.gnu.org/licenses/>.
+
+  SPDX-License-Identifier: GPL-3.0-only
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>rgb-manager-for-msi-laptops</AssemblyName>
+    <RootNamespace>RgbManagerForMsiLaptops</RootNamespace>
+    <!-- the version, the app's name, its developer and the copyright: Installer's constants, and nowhere else -->
+    <InstallerSource>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)src/App/Installer.cs'))</InstallerSource>
+    <Version>$([System.Text.RegularExpressions.Regex]::Match($(InstallerSource), ' Version = .([0-9.]+).;').Groups[1].Value)</Version>
+    <Product>$([System.Text.RegularExpressions.Regex]::Match($(InstallerSource), ' AppName = .([^;]+).;').Groups[1].Value)</Product>
+    <AssemblyTitle>$(Product)</AssemblyTitle>
+    <Company>$([System.Text.RegularExpressions.Regex]::Match($(InstallerSource), ' DeveloperName = .([^;]+).;').Groups[1].Value)</Company>
+    <Copyright>Copyright © $([System.Text.RegularExpressions.Regex]::Match($(InstallerSource), ' CopyrightYears = .([^;]+).;').Groups[1].Value) $(Company)</Copyright>
+    <FileVersion>$(Version).0</FileVersion>
+    <AssemblyVersion>$(Version).0</AssemblyVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <StartupObject>RgbManagerForMsiLaptops.App.Program</StartupObject>
+    <ApplicationIcon>build/app.ico</ApplicationIcon>
+    <!-- ScreenReader.cs: Avalonia has the way to a window that draws its own controls (IRootProvider), but not among what it promises to keep: hence the exact versions below -->
+    <AvaloniaAccessUnstablePrivateApis>true</AvaloniaAccessUnstablePrivateApis>
+    <NoWarn>$(NoWarn);AVA3001</NoWarn>
+    <ApplicationManifest>$(BaseIntermediateOutputPath)app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <!--
+    What is given to users (dotnet publish with a runtime: build/build.ps1, build/linux/make-packages.cs): the app with .NET in it, in
+    one file. Measured (window check on the reference machine):
+    - all of .NET: 91 MB; what the app uses of it: 27 MB, and 49 MB with the code made ready beforehand, which brings the window
+      0.6 s earlier than without (hence both: PublishTrimmed, PublishReadyToRun)
+    - packed (EnableCompressionInSingleFile) it is 26 MB on the disk, and takes 20 MB more of the memory for as long as it runs:
+      it runs all day, so it is not packed; what is downloaded is.
+    TrimMode "partial": only .NET's own and the libraries' code that nothing calls is left out, never the app's.
+  -->
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>partial</TrimMode>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <DebugType>none</DebugType>
+    <!-- without it the trimmed libraries name the folder their symbols were written to: a path of the computer it was built on -->
+    <TrimmerRemoveSymbols>true</TrimmerRemoveSymbols>
+    <!-- Task Scheduler, the shortcuts, WMI and the sound are reached as COM objects -->
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src/**/*.cs;packages/**/*.cs" Exclude="src/Terminal/**" />
+    <EmbeddedResource Include="assets/github-icon.png" LogicalName="RgbManagerForMsiLaptops.App.github-icon.png" />
+    <EmbeddedResource Include="build/app.ico" LogicalName="RgbManagerForMsiLaptops.App.app.ico" />
+    <EmbeddedResource Include="LICENSE;THIRD-PARTY-NOTICES.md" LogicalName="RgbManagerForMsiLaptops.App.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="languages/*.json" LogicalName="RgbManagerForMsiLaptops.App.languages.%(Filename)%(Extension)" />
+    <!-- every package travels in the exe: its package.json and its data files as RgbManagerForMsiLaptops.Packages.<id>.<file>; the code in driver/ is compiled above -->
+    <EmbeddedResource Include="packages/**/*" Exclude="packages/**/driver/**" LogicalName="RgbManagerForMsiLaptops.Packages.$([System.IO.Path]::GetFileName($([System.String]::Copy('%(RecursiveDir)').TrimEnd($([System.IO.Path]::DirectorySeparatorChar))))).%(Filename)%(Extension)" />
+    <PackageReference Include="Avalonia" Version="[12.2.2]" />
+    <PackageReference Include="Avalonia.Desktop" Version="[12.2.2]" />
+    <PackageReference Include="Avalonia.Skia" Version="[12.2.2]" />
+  </ItemGroup>
+  <!-- build/app.manifest with the version of this build in it -->
+  <Target Name="WriteManifest" BeforeTargets="BeforeBuild">
+    <WriteLinesToFile File="$(ApplicationManifest)" Lines="$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)build/app.manifest').Replace('version=&quot;1.0.0.0&quot;', 'version=&quot;$(Version).0&quot;'))" Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
+  <!--
+    the one Windows file carries what an install writes beside it (src/App/InstalledParts.cs): the libraries that are no .NET
+    code, as resources named after their content (src/Ui/NativeParts.cs), and the command for the terminal (src/Terminal)
+  -->
+  <Target Name="CarryNativeParts" DependsOnTargets="ResolvePackageAssets" BeforeTargets="AssignTargetPaths" Condition="$(RuntimeIdentifier.StartsWith('win'))">
+    <ItemGroup><NativePart Include="@(NativeCopyLocalItems)" Condition="'%(Extension)' == '.dll'" /></ItemGroup>
+    <GetFileHash Files="@(NativePart)" Algorithm="SHA256" HashEncoding="hex"><Output TaskParameter="Items" ItemName="HashedPart" /></GetFileHash>
+    <ItemGroup>
+      <HashedPart><LogicalName>RgbManagerForMsiLaptops.Native.$([System.String]::Copy('%(FileHash)').Substring(0, 16).ToLowerInvariant()).%(Filename)%(Extension)</LogicalName></HashedPart>
+      <EmbeddedResource Include="@(HashedPart)" />
+    </ItemGroup>
+    <MSBuild Projects="src/Terminal/terminal-start.csproj" Targets="Restore" Properties="Configuration=$(Configuration);Step=Restore" RemoveProperties="RuntimeIdentifier;PublishDir" />
+    <MSBuild Projects="src/Terminal/terminal-start.csproj" Targets="Build" Properties="Configuration=$(Configuration)" RemoveProperties="RuntimeIdentifier;PublishDir" />
+    <ItemGroup><EmbeddedResource Include="bin/terminal-start/rmfml.exe" LogicalName="RgbManagerForMsiLaptops.Terminal.exe" /></ItemGroup>
+  </Target>
+  <Target Name="LeaveOutNativeFiles" AfterTargets="ComputeResolvedFilesToPublishList" Condition="'$(RuntimeIdentifier)' != ''">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb'" />
+      <ResolvedFileToPublish Remove="@(NativeCopyLocalItems)" Condition="$(RuntimeIdentifier.StartsWith('win'))" />
+    </ItemGroup>
+  </Target>
+</Project>

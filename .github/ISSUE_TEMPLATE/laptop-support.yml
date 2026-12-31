@@ -1,0 +1,72 @@
+# RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
+# Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+#
+# This file is part of RGB Manager for MSI Laptops.
+#
+# RGB Manager for MSI Laptops is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, version 3.
+#
+# RGB Manager for MSI Laptops is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with RGB Manager for MSI Laptops.  If not, see <https://www.gnu.org/licenses/>.
+#
+# SPDX-License-Identifier: GPL-3.0-only
+
+name: My laptop (a package, or lights the app does not know)
+description: Send in a package you made, or say which lights of your laptop the app does not find. No programming needed.
+title: "[Laptop] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The guides: [Device packages](../blob/HEAD/docs/guides/device-packages.md) (keyboard, light bar, logo) and [EC maps](../blob/HEAD/docs/guides/ec-maps.md) (temperatures, fans, switches). [The list of controllers](../blob/HEAD/docs/guides/controllers.md) says what the app knows.
+  - type: input
+    id: laptop
+    attributes:
+      label: Laptop
+      description: The model as it is on the bottom of the laptop or in Settings › Developers › Hardware information (Settings › General › Developer mode shows that tab).
+      placeholder: Crosshair 16 HX D14V
+    validations:
+      required: true
+  - type: dropdown
+    id: what
+    attributes:
+      label: What is it about?
+      options:
+        - A device package I made (keyboard, light bar, logo)
+        - An EC map I made (temperatures, fans, switches)
+        - Lights the app does not find
+        - Lights it finds, in the wrong place or color
+        - Lights it finds, and they work
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Hardware information
+      description: Paste the report here. "Open GitHub" in the app has copied it; in a terminal, rmfml report laptop shows it. (With a package or an EC map - Settings › Developers › Hardware information, its Copy button.) Look through it before you send it - everybody can read it here.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: checked
+    attributes:
+      label: How did you check it?
+      description: For a package - Settings › Hardware › Check, an effect that moved the right way, a reading that followed the laptop. Say also what you could not check.
+  - type: textarea
+    id: file
+    attributes:
+      label: The package file
+      description: Drag the file the app made (.rgbpkg) in here. GitHub takes no .rgbpkg - rename it to .zip first, which it is.
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: May it be used?
+      options:
+        - label: What I write and attach in this issue is mine to give, and I allow it, including my later comments, to be used, changed and published in every version of the app, free of charge and under any license.
+          required: true

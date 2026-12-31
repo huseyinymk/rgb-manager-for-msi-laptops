@@ -1,0 +1,22 @@
+{
+  "id": "msi-ec",
+  "type": "signalDriver",
+  "name": "MSI embedded controller (read-only)",
+  "names": { "tr": "MSI gömülü denetleyici (salt okunur)" },
+  "version": "1.4.6",
+  "author": "Hüseyin Yamakoğlu <huseyin@yamakoglu.com>",
+  "license": "GPL-3.0-only",
+  "requires": { "library": "msi-acpi", "minVersion": "1.0.0" },
+  "description": "Temperatures, fan speeds, Cooler Boost, the performance scenario and the Fn lock, READ from the embedded controller of MSI laptops through MSI's own ACPI-WMI channel (Get_EC / Get_Data; nothing is ever written). Needs administrator rights. Windows alone: on Linux the msi-ec-linux package reads the same controller. Where each value lives is an EC map package (type ecMap) that names the firmware it is for; a map may bring readings of its own beside these, numbers of two bytes and scaled ones too. The scenarios are MSI Center's User Scenarios (below: their ids, which saved trigger conditions keep, their names, and the color each one starts with where a key shows the scenario - the Key indicators effect's performance-mode key; the user can change it there). The graphics chip's temperature reads 0 while the chip is switched off to save power.",
+  "values": {
+    "scenario": [
+      { "id": "extreme", "name": "Extreme Performance", "names": { "tr": "Ekstrem Performans" }, "aliases": ["Turbo"], "color": "#ff1e1e" },
+      { "id": "balanced", "name": "Balanced", "names": { "tr": "Dengeli" }, "color": "#ffe0b0" },
+      { "id": "silent", "name": "Silent", "names": { "tr": "Sessiz" }, "color": "#1e5aff" },
+      { "id": "superBattery", "name": "Super Battery", "names": { "tr": "Süper Pil" }, "color": "#1e8c1e" }
+    ]
+  },
+  "reasons": {
+    "Reading the embedded controller needs administrator rights: Windows opens MSI's channel to the controller to administrators only.": { "tr": "Gömülü denetleyiciyi okumak yönetici hakları gerektirir: Windows, MSI'ın denetleyiciye giden kanalını yalnızca yöneticilere açar." }
+  }
+}

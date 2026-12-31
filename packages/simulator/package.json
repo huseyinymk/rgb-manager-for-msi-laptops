@@ -1,0 +1,11 @@
+{
+  "id": "simulator",
+  "type": "lightDriver",
+  "name": "Simulated lighting device (no hardware)",
+  "names": { "tr": "Benzetilmiş aydınlatma cihazı (donanımsız)" },
+  "version": "1.1.8",
+  "author": "Hüseyin Yamakoğlu <huseyin@yamakoglu.com>",
+  "license": "GPL-3.0-only",
+  "simulated": true,
+  "description": "A lighting device that exists only in memory, for tests without hardware and for developers. On purpose unlike the SteelSeries controllers: it takes frames only (no memory, no in-device programs, no key reaction) and its zone is a 20 x 6 matrix, so nothing in the app is shaped by one controller family alone. Its controller is there on a screenshot machine and in the tests; in any other run only when the settings ask for it (settings.json: \"DriverOptions\": { \"simulator\": { \"present\": true } }) - its driver then finds it itself, the smallest example of a driver without a match list."
+}

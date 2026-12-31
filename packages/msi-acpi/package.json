@@ -1,0 +1,10 @@
+{
+  "id": "msi-acpi",
+  "type": "library",
+  "name": "MSI's channel to the embedded controller - shared code",
+  "names": { "tr": "MSI'ın gömülü denetleyiciye giden kanalı - ortak kod" },
+  "version": "1.0.3",
+  "author": "Hüseyin Yamakoğlu <huseyin@yamakoglu.com>",
+  "license": "GPL-3.0-only",
+  "description": "MSI's ACPI-WMI channel to the embedded controller of its laptops (Windows, administrator rights), for the drivers that need it: msi-ec reads the sensors with it, msi-keyboard-light the level of a one-color keyboard backlight. It reads any byte (Get_EC, Get_WMI, Get_Data) and writes one: the keyboard backlight's level (Set_Data at 0xD3). msi-ec reads alone."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "msi-3-region-keyboard",
+  "type": "lightDriver",
+  "name": "SteelSeries 3-region keyboard controller (older MSI laptops)",
+  "names": { "tr": "SteelSeries 3 bölgeli klavye denetleyicisi (eski MSI laptoplar)" },
+  "version": "1.1.5",
+  "author": "Hüseyin Yamakoğlu <huseyin@yamakoglu.com>",
+  "license": "GPL-3.0-only",
+  "requires": { "library": "msi-keyboard-common", "minVersion": "1.1.0" },
+  "match": [ { "vid": "1770", "pid": "FF00", "interface": 0 } ],
+  "candidateLeds": "0x01-0x07",
+  "otherSoftware": ["SteelSeriesEngine3", "SteelSeriesEngine", "SteelSeriesEngine3Client"],
+  "description": "The keyboard of MSI's older gaming laptops with SteelSeries lighting (GE60, GE62VR and other GE and GT laptops), whose keys light in three regions: USB 1770:FF00. LED ids: 1 left, 2 middle, 3 right; 4 the lid's logo, 5 and 6 the front's left and right, 7 the touch pad, where the laptop has them. Some of these keyboards do nothing with a free color and know eight of their own: for them a device package says \"driverOptions\": { \"presetColors\": true }. Pictures only: it keeps no color, and shows its own after a restart or a sleep until it gets new ones."
+}

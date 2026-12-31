@@ -1,0 +1,35 @@
+<!--
+  RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
+  Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+
+  This file is part of RGB Manager for MSI Laptops.
+
+  RGB Manager for MSI Laptops is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, version 3.
+
+  RGB Manager for MSI Laptops is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with RGB Manager for MSI Laptops.  If not, see <https://www.gnu.org/licenses/>.
+
+  SPDX-License-Identifier: GPL-3.0-only
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    build\check.ps1: the engine and the drivers build without the app (src\App, src\Ui, src\Cli) - the layers are Core, then
+    the engine, then the drivers, which use those two alone, then the app; a driver or an engine file that leans on the app
+    stops the check. Extra: a folder of more drivers to build with them (the ones tools\new-driver.ps1 makes in the check).
+  -->
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <AssemblyName>spine</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../src/Core/**/*.cs;../src/Engine/**/*.cs;../packages/*/driver/**/*.cs" />
+    <Compile Include="$(Extra)/**/*.cs" Condition="'$(Extra)' != ''" />
+  </ItemGroup>
+</Project>

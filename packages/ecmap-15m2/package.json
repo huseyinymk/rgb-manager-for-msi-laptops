@@ -1,0 +1,15 @@
+{
+  "id": "ecmap-15m2",
+  "type": "ecMap",
+  "name": "MSI EC 15M2 (Fn lock only)",
+  "names": { "tr": "MSI EC 15M2 (yalnız Fn kilidi)" },
+  "version": "1.0.5",
+  "author": "Hüseyin Yamakoğlu <huseyin@yamakoglu.com>",
+  "license": "GPL-3.0-only",
+  "requires": { "driver": "msi-ec", "minVersion": "1.0.0" },
+  "firmware": ["15M2IMS"],
+  "description": "EC firmware family 15M2: the Fn lock alone, at the bit it has on 15M1. Its bytes are 0..254 (valid): a 0xFF, which a sleeping controller may answer, is no reading, not the Fn lock on.",
+  "signals": {
+    "fnLock": { "address": "0xD9", "bit": 1, "on": 1, "valid": [0, 254], "event": "0x22005C", "verified": false }
+  }
+}

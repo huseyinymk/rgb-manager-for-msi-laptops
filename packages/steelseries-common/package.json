@@ -1,0 +1,11 @@
+{
+  "id": "steelseries-common",
+  "type": "library",
+  "name": "SteelSeries lighting controllers - shared code",
+  "names": { "tr": "SteelSeries aydınlatma denetleyicileri - ortak kod" },
+  "version": "1.13.7",
+  "author": "Hüseyin Yamakoğlu <huseyin@yamakoglu.com>",
+  "license": "GPL-3.0-only",
+  "otherSoftware": ["SteelSeriesGG", "SteelSeriesGGClient", "SteelSeriesEngine3", "SteelSeriesEngine", "SteelSeriesEngine3Client"],
+  "description": "What the KLC and ALC drivers share: the state a controller's memory holds, the table compiler with its program slots, the stand-by hold programs and the paired memory writes, the bar controllers and their counts of lights (SsProtocol.Alcs)."
+}

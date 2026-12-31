@@ -1,0 +1,13 @@
+{
+  "id": "msi-zone-keyboard",
+  "type": "lightDriver",
+  "name": "MSI zone keyboard controller (24, 25 and 26 zones)",
+  "names": { "tr": "MSI bölgeli klavye denetleyicisi (24, 25 ve 26 bölge)" },
+  "version": "1.4.3",
+  "author": "Hüseyin Yamakoğlu <huseyin@yamakoglu.com>",
+  "license": "GPL-3.0-only",
+  "requires": { "library": "msi-keyboard-common", "minVersion": "1.1.0" },
+  "match": [ { "vid": "1462", "pid": "1603", "interface": 0, "featureReport": 64, "outputReport": 64 }, { "vid": "0DB0", "pid": "1605", "interface": 0 }, { "vid": "0DB0", "pid": "1607", "interface": 0 }, { "vid": "0DB0", "pid": "1801", "interface": 0 }, { "vid": "0DB0", "pid": "2654", "interface": 0 }, { "vid": "0DB0", "pid": "2655", "interface": 0 } ],
+  "candidateLeds": "0x01-0x1A",
+  "description": "MSI's 24-, 25- and 26-zone keyboard controllers, one LED for every zone of keys: USB 1462:1603 and 0DB0:1607 with 24 zones (also in laptops other brands sell on MSI's chassis), 0DB0:1605 with 26 (Vector A18 HX), 0DB0:1801, 2654 and 2655 with 25, the 24 of the keys and the lid's logo. A picture is written zone by zone, the zones of one color together; a memory write saves what the zones show into the controller's flash, which they show at power-on. LED id n is the controller's zone n. Each zone can play a loop of up to 8 color fades by itself (the controller's color cycle). The 4-zone controllers have a driver of their own (msi-4-zone-keyboard)."
+}

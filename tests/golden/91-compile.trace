@@ -1,0 +1,102 @@
+COMPILE Rainbow KLC cases=70 programs=361 hash=1ce8c31cb80d42f1
+COMPILE Rainbow ALC cases=80 programs=74 hash=454f67f68dd400a9
+COMPILE Rainbow triggers KLC cases=70 programs=43 hash=9bf9e7aeee88ce67
+COMPILE Rainbow triggers ALC cases=80 programs=74 hash=ce094a421beeb4ab
+COMPILE Breathing KLC cases=70 programs=70 hash=acd8792a19e28e13
+COMPILE Breathing ALC cases=80 programs=74 hash=96bc9b982bbd7a3b
+COMPILE Breathing triggers KLC cases=70 programs=43 hash=9bf9e7aeee88ce67
+COMPILE Breathing triggers ALC cases=80 programs=74 hash=67074547efb5bf9e
+COMPILE Fire KLC cases=70 programs=361 hash=d33a7930c6142a75
+COMPILE Fire ALC cases=80 programs=74 hash=286db3648517f29b
+COMPILE Fire triggers KLC cases=70 programs=43 hash=9bf9e7aeee88ce67
+COMPILE Fire triggers ALC cases=80 programs=74 hash=5fdfb01afe990ce2
+COMPILE Matrix KLC cases=70 programs=361 hash=96ccf615c20ed0d2
+COMPILE Matrix ALC cases=80 programs=56 hash=360214237c96370e
+COMPILE Matrix triggers KLC cases=70 programs=43 hash=9bf9e7aeee88ce67
+COMPILE Matrix triggers ALC cases=80 programs=56 hash=6a40bdf8c51faf3f
+COMPILE Starlight KLC cases=70 programs=55 hash=e87a67d553b367a7
+COMPILE Starlight ALC cases=80 programs=74 hash=bab318d0c8f1fe12
+COMPILE Starlight triggers KLC cases=70 programs=43 hash=9bf9e7aeee88ce67
+COMPILE Starlight triggers ALC cases=80 programs=74 hash=aab5b7c21d8d8f93
+COMPILE Comet KLC cases=70 programs=361 hash=4d0b38fbe3b68dfa
+COMPILE Comet ALC cases=80 programs=56 hash=7b8c855fe27aaf0c
+COMPILE Comet triggers KLC cases=70 programs=43 hash=9bf9e7aeee88ce67
+COMPILE Comet triggers ALC cases=80 programs=56 hash=56fb2173e9d5a157
+COMPILE Sweep KLC cases=70 programs=55 hash=79b4e4b6c7826cf4
+COMPILE Sweep ALC cases=80 programs=56 hash=fa6bf73fa27cbc33
+COMPILE Sweep triggers KLC cases=70 programs=43 hash=9bf9e7aeee88ce67
+COMPILE Sweep triggers ALC cases=80 programs=56 hash=6229986d092f857a
+COMPILE Aurora KLC cases=70 programs=361 hash=1cae54d8205f45f6
+COMPILE Aurora ALC cases=80 programs=74 hash=72ba7ef26b0e9726
+COMPILE Aurora triggers KLC cases=70 programs=43 hash=9bf9e7aeee88ce67
+COMPILE Aurora triggers ALC cases=80 programs=74 hash=6d5264ba6250db55
+COMPILE Ocean KLC cases=70 programs=361 hash=0f8b518dee28bd0f
+COMPILE Ocean ALC cases=80 programs=74 hash=93cfc15d879cc144
+COMPILE Ocean triggers KLC cases=70 programs=43 hash=9bf9e7aeee88ce67
+COMPILE Ocean triggers ALC cases=80 programs=74 hash=0dd723bc0f882665
+COMPILE Plasma KLC cases=70 programs=361 hash=0edaacbd2566dd5c
+COMPILE Plasma ALC cases=80 programs=74 hash=2da3d51122aa1802
+COMPILE Plasma triggers KLC cases=70 programs=43 hash=9bf9e7aeee88ce67
+COMPILE Plasma triggers ALC cases=80 programs=74 hash=ce094a421beeb4ab
+COMPILE Fireworks KLC cases=70 programs=55 hash=7f9a33433bc737cd
+COMPILE Fireworks ALC cases=80 programs=74 hash=db5cd3151243858f
+COMPILE Fireworks triggers KLC cases=70 programs=43 hash=9bf9e7aeee88ce67
+COMPILE Fireworks triggers ALC cases=80 programs=74 hash=8bb234bc890faaf9
+COMPILE Equalizer KLC cases=70 programs=91 hash=ef74a080882ef8ef
+COMPILE Equalizer ALC cases=80 programs=74 hash=1b6eaa7400711fcd
+COMPILE Equalizer triggers KLC cases=70 programs=43 hash=9bf9e7aeee88ce67
+COMPILE Equalizer triggers ALC cases=80 programs=74 hash=31f482e522ea17dc
+COMPILE Lava Lamp KLC cases=70 programs=361 hash=1d98e9630af04314
+COMPILE Lava Lamp ALC cases=80 programs=74 hash=177fee3e3e728cec
+COMPILE Lava Lamp triggers KLC cases=70 programs=43 hash=9bf9e7aeee88ce67
+COMPILE Lava Lamp triggers ALC cases=80 programs=74 hash=bbf1d30373c74148
+COMPILE Candle KLC cases=70 programs=355 hash=50f78e83fe9ab73a
+COMPILE Candle ALC cases=80 programs=74 hash=ff49b9507cbd5ebb
+COMPILE Candle triggers KLC cases=70 programs=43 hash=9bf9e7aeee88ce67
+COMPILE Candle triggers ALC cases=80 programs=74 hash=13ff15eaf0dfc866
+COMPILE Scanner KLC cases=70 programs=172 hash=744e8e936d5e610f
+COMPILE Scanner ALC cases=80 programs=74 hash=e81a620b96b3104b
+COMPILE Scanner triggers KLC cases=70 programs=43 hash=9bf9e7aeee88ce67
+COMPILE Scanner triggers ALC cases=80 programs=74 hash=4310a82f241f394a
+COMPILE Hyperspace KLC cases=70 programs=361 hash=6bd4858de7e32088
+COMPILE Hyperspace ALC cases=80 programs=74 hash=7581f7ee9fc1a4dd
+COMPILE Hyperspace triggers KLC cases=70 programs=43 hash=9bf9e7aeee88ce67
+COMPILE Hyperspace triggers ALC cases=80 programs=74 hash=d87808ed4490c9e9
+COMPILE Sunrise KLC cases=70 programs=55 hash=1ada4a67ecdeb699
+COMPILE Sunrise ALC cases=80 programs=74 hash=8b19dda6b4c79733
+COMPILE Sunrise triggers KLC cases=70 programs=43 hash=9bf9e7aeee88ce67
+COMPILE Sunrise triggers ALC cases=80 programs=74 hash=30152eb78c4dc315
+COMPILE Snake KLC cases=70 programs=73 hash=6eaa7ac7bb648dfe
+COMPILE Snake ALC cases=80 programs=74 hash=c3016defb3ae452a
+COMPILE Snake triggers KLC cases=70 programs=43 hash=9bf9e7aeee88ce67
+COMPILE Snake triggers ALC cases=80 programs=74 hash=e441c440ad0c2a39
+COMPILE Neon Sign KLC cases=70 programs=55 hash=0e504d7f0f09c853
+COMPILE Neon Sign ALC cases=80 programs=74 hash=e8e49824a6d471f8
+COMPILE Neon Sign triggers KLC cases=70 programs=43 hash=9bf9e7aeee88ce67
+COMPILE Neon Sign triggers ALC cases=80 programs=74 hash=e3bae63e0edf1593
+COMPILE Spiral KLC cases=70 programs=361 hash=382f8ebd7f80f393
+COMPILE Spiral ALC cases=80 programs=74 hash=36642af4ad34ff91
+COMPILE Spiral triggers KLC cases=70 programs=43 hash=9bf9e7aeee88ce67
+COMPILE Spiral triggers ALC cases=80 programs=74 hash=e7ffae2e2cbd9fc1
+COMPILE Gaming KLC cases=70 programs=108 hash=caf691998ab99a32
+COMPILE Gaming ALC cases=80 programs=44 hash=612b6e572f059aa0
+COMPILE Gaming triggers KLC cases=70 programs=43 hash=9bf9e7aeee88ce67
+COMPILE Gaming triggers ALC cases=80 programs=56 hash=ffc65695e14b847f
+COMPILE Reactive KLC cases=70 programs=36 hash=dc21bdfff493f2b7
+COMPILE Reactive ALC cases=80 programs=56 hash=84ed66207d70d55a
+COMPILE Reactive triggers KLC cases=70 programs=43 hash=9bf9e7aeee88ce67
+COMPILE Reactive triggers ALC cases=80 programs=56 hash=56fb2173e9d5a157
+COMPILE Music KLC cases=70 programs=0 hash=e1c29a8e96e0be6d
+COMPILE Music ALC cases=80 programs=74 hash=b1d4b86cc2f3570a
+COMPILE Music triggers KLC cases=70 programs=43 hash=9bf9e7aeee88ce67
+COMPILE Music triggers ALC cases=80 programs=74 hash=05d27480bf293c02
+COMPILE Static White KLC cases=70 programs=36 hash=376b0448e47c2d6f
+COMPILE Static White ALC cases=80 programs=44 hash=c69dd465bc446b6e
+COMPILE Static White triggers KLC cases=70 programs=43 hash=9bf9e7aeee88ce67
+COMPILE Static White triggers ALC cases=80 programs=56 hash=6229986d092f857a
+COMPILE Lights Off KLC cases=70 programs=0 hash=e1c29a8e96e0be6d
+COMPILE Lights Off ALC cases=80 programs=0 hash=5c4abebe08bf0265
+COMPILE Lights Off triggers KLC cases=70 programs=43 hash=9bf9e7aeee88ce67
+COMPILE Lights Off triggers ALC cases=80 programs=30 hash=e8ffc7ac49bb983d
+COMPILE slot overflow KLC cases=70 programs=1260 hash=57bd95b48cceb96e
+COMPILE slot overflow ALC cases=80 programs=404 hash=cafc4737003e017e

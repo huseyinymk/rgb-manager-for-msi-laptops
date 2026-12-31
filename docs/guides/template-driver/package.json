@@ -1,0 +1,11 @@
+{
+  "id": "template-driver",
+  "type": "lightDriver",
+  "name": "Template driver (copy me)",
+  "version": "1.0.0",
+  "author": "your-name",
+  "license": "GPL-3.0-only",
+  "match": [ { "vid": "FFFF", "pid": "FFFF", "interface": 0, "outputReport": 65 } ],
+  "candidateLeds": "0x00-0x7F",
+  "description": "The starting point of a light driver (docs/guides/light-drivers.md). Copy this folder to packages/<your-driver-id>/, change the id here and in the code, write your controller's match entry, and fill in the TODO parts. VID FFFF is no real vendor: as it is, the template matches nothing, and it sends nothing until you write its reports."
+}

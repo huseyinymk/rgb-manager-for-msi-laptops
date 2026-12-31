@@ -1,0 +1,23 @@
+{
+  "id": "54-light-bar-lid-logo",
+  "type": "device",
+  "name": "RGB Matrix Bar, 54 lights + Lid Logo",
+  "names": { "tr": "RGB Matrix Bar, 54 ışık + Kapak Logosu" },
+  "version": "1.4.2",
+  "author": "Hüseyin Yamakoğlu <huseyin@yamakoglu.com>",
+  "license": "GPL-3.0-only",
+  "requires": { "driver": "steelseries-alc", "minVersion": "1.5.0" },
+  "controllers": ["1038:114D", "1038:1153", "1038:1159", "1038:115D"],
+  "driverOptions": { "colorScale": [255, 255, 255] },
+  "generic": true,
+  "description": "The light bar along the front and the lid's logo of the Raider GE78 HX (USB 1038:114D and 1153, under other names 1159 and 115D): the logo is 0, the bar 1 to 54 from left to right. \"colorScale\" lets every channel of the controller through; the color correction makes white look white. A wave's length is read in as many units as the bar has lights. The emblem (logo.json) is MSI's dragon, a trademark of Micro-Star International Co., Ltd.: it is not covered by the project's GPL-3.0 license, it is here only to show this laptop's own lid logo, and it will be removed if its owner asks (TRADEMARKS.md at the repository's root).",
+  "zones": [
+    { "id": "bar", "type": "strip", "name": "RGB Matrix Bar", "names": { "tr": "RGB Matrix Bar" },
+      "words": { "label": "Matrix bar", "inSentence": "Matrix bar", "tr": { "label": "Matrix bar", "inSentence": "Matrix bar" } },
+      "size": [54, 1], "colorCorrection": { "r": 0.94, "g": 1, "b": 1 }, "edge": "front", "leds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54] },
+    { "id": "logo", "type": "point", "name": "RGB Lid Logo", "names": { "tr": "RGB Kapak Logosu" },
+      "words": { "label": "Lid logo", "inSentence": "lid logo", "tr": { "label": "Kapak logosu", "inSentence": "kapak logosu" } },
+      "size": [1, 1], "colorCorrection": { "r": 0.94, "g": 1, "b": 1 }, "drawing": "logo.json", "leds": [0] }
+  ],
+  "check": ["bar:1", "bar:54", "logo:0"]
+}

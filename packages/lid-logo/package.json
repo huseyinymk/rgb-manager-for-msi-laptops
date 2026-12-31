@@ -1,0 +1,20 @@
+{
+  "id": "lid-logo",
+  "type": "device",
+  "name": "RGB Lid Logo",
+  "names": { "tr": "RGB Kapak Logosu" },
+  "version": "1.3.2",
+  "author": "Hüseyin Yamakoğlu <huseyin@yamakoglu.com>",
+  "license": "GPL-3.0-only",
+  "requires": { "driver": "steelseries-alc", "minVersion": "1.5.0" },
+  "controllers": ["1038:1165", "1038:1157"],
+  "driverOptions": { "colorScale": [255, 255, 255] },
+  "generic": true,
+  "description": "The lid's logo where it is the only light of its controller: the Stealth 18 HX AI (USB 1038:1165) and the Raider GE78 HX Smart Touchpad edition (1157). \"colorScale\" lets every channel of the controller through; the color correction makes white look white. The color stays in the controller's memory (the steelseries-alc driver). The emblem (logo.json) is MSI's dragon, a trademark of Micro-Star International Co., Ltd.: it is not covered by the project's GPL-3.0 license, it is here only to show this laptop's own lid logo, and it will be removed if its owner asks (TRADEMARKS.md at the repository's root).",
+  "zones": [
+    { "id": "logo", "type": "point", "name": "RGB Lid Logo", "names": { "tr": "RGB Kapak Logosu" },
+      "words": { "label": "Lid logo", "inSentence": "lid logo", "tr": { "label": "Kapak logosu", "inSentence": "kapak logosu" } },
+      "size": [1, 1], "colorCorrection": { "r": 1, "g": 0.58, "b": 0.58 }, "colorCorrectionOn": [ { "controllers": ["1038:1157"], "r": 1, "g": 1, "b": 0.6 } ], "drawing": "logo.json", "leds": [0] }
+  ],
+  "check": ["logo:0"]
+}

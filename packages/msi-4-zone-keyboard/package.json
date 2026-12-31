@@ -1,0 +1,13 @@
+{
+  "id": "msi-4-zone-keyboard",
+  "type": "lightDriver",
+  "name": "MSI zone keyboard controller (4 zones)",
+  "names": { "tr": "MSI bölgeli klavye denetleyicisi (4 bölge)" },
+  "version": "1.3.3",
+  "author": "Hüseyin Yamakoğlu <huseyin@yamakoglu.com>",
+  "license": "GPL-3.0-only",
+  "requires": { "library": "msi-keyboard-common", "minVersion": "1.1.0" },
+  "match": [ { "vid": "1462", "pid": "1601", "interface": 0 }, { "vid": "0DB0", "pid": "1606", "interface": 0 }, { "vid": "0DB0", "pid": "1604", "interface": 0 }, { "vid": "0DB0", "pid": "1602", "interface": 0 }, { "vid": "0DB0", "pid": "1608", "interface": 0 }, { "vid": "0DB0", "pid": "2411", "interface": 0 }, { "vid": "0DB0", "pid": "2633", "interface": 0 } ],
+  "candidateLeds": "0x01-0x04",
+  "description": "MSI's 4-zone keyboard controllers: USB 1462:1601 (Katana 15 HX and others), 0DB0:1606 (Cyborg 15), 0DB0:1604 (Stealth 16 AI+), 0DB0:1602, 1608, 2411 and 2633. LED ids 1..4, zone n = the controller's zone n: about the WASD side, the letters, the arrows and the numpad, from left to right. A memory write saves what the zones show into the controller's flash, which they show at power-on - their colors, or the loop of up to 8 color fades each zone plays by itself (the controller's color cycle)."
+}

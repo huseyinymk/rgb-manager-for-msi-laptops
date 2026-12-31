@@ -1,0 +1,84 @@
+# RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
+# Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+#
+# This file is part of RGB Manager for MSI Laptops.
+#
+# RGB Manager for MSI Laptops is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, version 3.
+#
+# RGB Manager for MSI Laptops is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with RGB Manager for MSI Laptops.  If not, see <https://www.gnu.org/licenses/>.
+#
+# SPDX-License-Identifier: GPL-3.0-only
+
+name: Something is wrong
+description: The app does something it should not, or does not do something it should.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: checkboxes
+    id: before
+    attributes:
+      label: Before you send it
+      options:
+        - label: It happens with the [newest version](../releases/latest).
+          required: true
+        - label: No [other issue](../issues) is about it.
+          required: true
+        - label: It is not a security weakness. That one is [reported in private](../security/policy).
+          required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: The steps that lead to it, if you know them. A short video says more than a picture where lights move.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Settings › About.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: On Linux also the desktop, or that there is none.
+      placeholder: Windows 11, or Fedora 44 with KDE Plasma
+    validations:
+      required: true
+  - type: input
+    id: laptop
+    attributes:
+      label: Laptop
+      placeholder: Raider GE68 HX 14VIG
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: Settings › Developers (shown once Settings › General › Developer mode is on) › Diagnostics › Copy diagnostics (the version, the controllers, the settings and the last lines of the log). Look through it before you send it - everybody can read it here.
+      render: text
+  - type: textarea
+    id: log
+    attributes:
+      label: The log around that time
+      description: Settings › Developers › Diagnostics › View log. A few minutes before and after are enough.
+      render: text
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: May it be used?
+      options:
+        - label: I allow what I write and attach in this issue, including my later comments, to be used, changed and published in every version of the app, free of charge and under any license.
+          required: true

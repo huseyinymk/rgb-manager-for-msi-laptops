@@ -1,0 +1,44 @@
+# RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
+# Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+#
+# This file is part of RGB Manager for MSI Laptops.
+#
+# RGB Manager for MSI Laptops is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, version 3.
+#
+# RGB Manager for MSI Laptops is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with RGB Manager for MSI Laptops.  If not, see <https://www.gnu.org/licenses/>.
+#
+# SPDX-License-Identifier: GPL-3.0-only
+
+name: An idea
+description: Something the app should do, or do in another way.
+title: "[Idea] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What should it do?
+      description: What you want to reach with it says more than how it could be built.
+    validations:
+      required: true
+  - type: input
+    id: laptop
+    attributes:
+      label: Laptop
+      description: If it is about the lights of one laptop.
+      placeholder: Raider GE68 HX 14VIG
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: May it be used?
+      options:
+        - label: I allow what I write and attach in this issue, including my later comments, to be used, changed and published in every version of the app, free of charge and under any license.
+          required: true

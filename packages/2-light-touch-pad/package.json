@@ -1,0 +1,18 @@
+{
+  "id": "2-light-touch-pad",
+  "type": "device",
+  "name": "RGB Touch Pad, 2 lights",
+  "names": { "tr": "RGB Dokunmatik Yüzey, 2 ışık" },
+  "version": "1.1.2",
+  "author": "Hüseyin Yamakoğlu <huseyin@yamakoglu.com>",
+  "license": "GPL-3.0-only",
+  "requires": { "driver": "msi-3-region-keyboard", "minVersion": "1.0.0" },
+  "products": ["GT75*"],
+  "description": "The touch pad's lights of the GT75: the controller of the older laptops' 3-region keyboards (USB 1770:FF00) lights them, beside the per-key keyboard's own. Region 7 is the left half, 5 the right one.",
+  "zones": [
+    { "id": "touch-pad", "type": "strip", "name": "RGB Touch Pad", "names": { "tr": "RGB Dokunmatik Yüzey" },
+      "words": { "label": "Touch pad", "inSentence": "touch pad", "tr": { "label": "Dokunmatik yüzey", "inSentence": "dokunmatik yüzey" } },
+      "size": [2, 1], "look": "touchPad", "leds": [7, 5] }
+  ],
+  "check": ["touch-pad:7", "touch-pad:5"]
+}

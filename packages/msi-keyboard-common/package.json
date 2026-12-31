@@ -1,0 +1,11 @@
+{
+  "id": "msi-keyboard-common",
+  "type": "library",
+  "name": "MSI keyboard controllers - shared code",
+  "names": { "tr": "MSI klavye denetleyicileri - ortak kod" },
+  "version": "1.3.6",
+  "author": "Hüseyin Yamakoğlu <huseyin@yamakoglu.com>",
+  "license": "GPL-3.0-only",
+  "otherSoftware": ["Keyboard Lighting Manager"],
+  "description": "What the drivers of MSI's own keyboard controllers and of the 3-region keyboard share: the writer that brings a picture to a controller which takes its colors in groups of lights, the memory write, and the controller that comes and goes. Each driver has the commands of its controllers. A controller with a wave of its own gets a program's wave as it is (PlaysWaves), and a protocol says how many color fades its effect report holds (LoopSteps)."
+}

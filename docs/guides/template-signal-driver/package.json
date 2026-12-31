@@ -1,0 +1,12 @@
+{
+  "id": "template-signal-driver",
+  "type": "signalDriver",
+  "name": "Template signal driver (copy me)",
+  "version": "1.0.0",
+  "author": "your-name",
+  "license": "GPL-3.0-only",
+  "description": "The starting point of a signal driver (docs/guides/signal-drivers.md). Copy this folder to packages/<your-driver-id>/, change the id here and in the code, name the signals your source gives, and write where their readings come from in ReadNow. As it is, the template reads nothing: every signal it names stays without a reading.",
+  "readings": {
+    "vrmTemp": { "kind": "number", "name": "Voltage regulator temperature", "unit": "°C", "min": 30, "max": 110 }
+  }
+}

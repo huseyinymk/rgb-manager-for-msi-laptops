@@ -1,0 +1,13 @@
+{
+  "id": "msi-one-color-keyboard",
+  "type": "lightDriver",
+  "name": "MSI one-color keyboard controller",
+  "names": { "tr": "MSI tek renkli klavye denetleyicisi" },
+  "version": "1.1.4",
+  "author": "Hüseyin Yamakoğlu <huseyin@yamakoglu.com>",
+  "license": "GPL-3.0-only",
+  "requires": { "library": "msi-keyboard-common", "minVersion": "1.3.0" },
+  "match": [ { "vid": "1462", "pid": "1562", "interface": 0 }, { "vid": "1462", "pid": "1563", "interface": 0 }, { "vid": "1462", "pid": "1564", "interface": 0 } ],
+  "candidateLeds": "0x01-0x01",
+  "description": "MSI's keyboard controllers that give the whole keyboard one color: USB 1462:1562, 1462:1563 and 1462:1564 (GL66, Delta 15 and laptops other brands sell on MSI's chassis, such as the GameGaraj Slayer XL). The controller keeps every setting by itself, so it gets no animations - a picture after picture could wear its memory out -: a lighting that stands still, written when it changes. LED id 1 = the keyboard. The keyboard has effects of its own - breathing, flashing, double flashing, color cycles and its rainbow, at three speeds -: an \"H\" effect of the app plays as the nearest of them, written once into its memory. A loop of 6 s or more is played slow, of 3 s or more medium, a shorter one fast."
+}

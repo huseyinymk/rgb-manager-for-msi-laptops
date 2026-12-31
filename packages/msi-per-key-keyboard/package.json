@@ -1,0 +1,14 @@
+{
+  "id": "msi-per-key-keyboard",
+  "type": "lightDriver",
+  "name": "MSI per-key keyboard controller",
+  "names": { "tr": "MSI tuş başına klavye denetleyicisi" },
+  "version": "1.1.4",
+  "author": "Hüseyin Yamakoğlu <huseyin@yamakoglu.com>",
+  "license": "GPL-3.0-only",
+  "requires": { "library": "msi-keyboard-common", "minVersion": "1.3.0" },
+  "match": [ { "vid": "1462", "pid": "1565", "interface": 0 } ],
+  "candidateLeds": "0x04-0xF1",
+  "ledIds": "usage",
+  "description": "MSI's own per-key keyboard controller, USB 1462:1565 (Creator A16 AI+). The LED id of a key is its USB code. The controller takes one color at a time, about 14 ms each: an animation is shown in a few shades and not smoothly, a lighting that stands still in all of its colors. A memory write saves it into the controller's flash, which it shows at power-on. The app's \"H\" effects play on the keyboard by itself - a color cycle, and a wave with its center, length, axis (horizontal, vertical or circular) and direction; 5 color fades at most."
+}

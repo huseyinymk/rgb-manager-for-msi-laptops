@@ -1,0 +1,26 @@
+{
+  "id": "26-light-bar",
+  "type": "device",
+  "name": "RGB Light Bar, 24 lights + Side Light + Back Light",
+  "names": { "tr": "RGB Işık Çubuğu, 24 ışık + Yan Işık + Arka Işık" },
+  "version": "1.2.2",
+  "author": "Hüseyin Yamakoğlu <huseyin@yamakoglu.com>",
+  "license": "GPL-3.0-only",
+  "requires": { "driver": "steelseries-alc", "minVersion": "1.5.0" },
+  "controllers": ["1038:1130"],
+  "driverOptions": { "colorScale": [255, 255, 255] },
+  "generic": true,
+  "description": "The lights of the GT76 (USB 1038:1130): the bar along the front, 24 lights from left to right (0 to 23), one at the side (24) and one that is both rear corners (25). \"colorScale\" lets every channel of the controller through; the color correction makes white look white. A wave's length is read in as many units as the bar has lights.",
+  "zones": [
+    { "id": "bar", "type": "strip", "name": "RGB Light Bar", "names": { "tr": "RGB Işık Çubuğu" },
+      "words": { "label": "Light bar", "inSentence": "light bar", "tr": { "label": "Işık çubuğu", "inSentence": "ışık çubuğu" } },
+      "size": [24, 1], "colorCorrection": { "r": 1, "g": 1, "b": 0.6 }, "edge": "front", "look": "smooth", "leds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23] },
+    { "id": "side", "type": "point", "name": "RGB Side Light", "names": { "tr": "RGB Yan Işık" },
+      "words": { "label": "Side light", "inSentence": "side light", "tr": { "label": "Yan ışık", "inSentence": "yan ışık" } },
+      "size": [1, 1], "colorCorrection": { "r": 1, "g": 1, "b": 0.6 }, "leds": [24] },
+    { "id": "back", "type": "point", "name": "RGB Back Light", "names": { "tr": "RGB Arka Işık" },
+      "words": { "label": "Back light", "inSentence": "back light", "tr": { "label": "Arka ışık", "inSentence": "arka ışık" } },
+      "size": [1, 1], "colorCorrection": { "r": 1, "g": 1, "b": 0.6 }, "leds": [25] }
+  ],
+  "check": ["bar:0", "bar:23", "side:24", "back:25"]
+}

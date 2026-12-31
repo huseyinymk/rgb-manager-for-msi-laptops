@@ -1,0 +1,153 @@
+# The test hooks: the members of the app that are there, or open, for the self-tests (tools\loop-selftest.cs,
+# tools\effect-selftest.cs, tools\golden-trace.cs) - of the four kinds below -, each with why a self-test needs it. They
+# stay, named on this one list; any other member only a self-test uses
+# is dead code of the app.
+#
+# A member is a test hook when a self-test uses it and
+# - no code of the app uses it, or
+# - the app never sets it while a self-test does (a seam: the self-tests' clock, the gauges' readings), or never reads
+#   it while a self-test does (a get half only a self-test calls), or
+# - it is public or internal, and the app's code of its own type alone uses it: it is open for a self-test only.
+# The loop self-test holds this list against the IL of the app and of the self-tests (TestHookTests): a test hook that
+# is not here fails, and so does a line whose member is no test hook any more (gone, renamed, used by no self-test, or
+# used by the app itself). A virtual member is judged where it is first declared, an interface's where the interface
+# declares it: an override's or an implementation's calls name that one. The effect self-test counts a self-test's use
+# of an effect's member only when it is here.
+#
+# A line: "Type::Member - why a self-test needs it". The type without its namespace (a nested one after the type around
+# it: "Outer.Inner"); a method or a constructor (".ctor") with its parameters' types as the self-tests write them:
+# "RenderLoop::TestStep(Double)", "EcMap::Parse(String, String&)", "List<String>", "IDictionary<String,String>".
+
+# the render loop and its compositors
+RenderLoop::TestClock - the golden traces and the loop self-test run the loop on a virtual clock: a frame at the moment they choose, no waiting
+RenderLoop::TestUtcNow - the golden traces and the loop self-test put the devices' commit times and a re-apply's moment on that virtual clock too
+RenderLoop::TestStep(Double) - the golden traces and the loop self-test step the loop one pass at a time, on their own thread, at a virtual time
+RenderLoop::TestKicked - the golden traces see when a change asks for a frame at once, where the real thread's wait would end
+RenderLoop::TestLeave(StopMode) - the golden traces and the loop self-test end a loop they stepped without a thread the way Stop ends a running one (what it leaves on the devices)
+RenderLoop::ModeChanged - the golden traces write every change of a zone's mode (software, hardware, off) into the trace, and the loop self-test records the modes a keyboard goes through
+RenderLoop::SetActiveGroups(ICollection<String>) - the loop self-test and the golden traces switch triggers on and off (the app's call also says whether the change is urgent)
+RenderLoop::Input - the loop self-test presses keys by LED index on the first keyboard zone's key bus (the window hands its presses to KeyStroke, which fills every zone's bus)
+RenderLoop::InputOf(String) - the loop self-test checks that every keyboard zone has a key bus of its own, and a zone that is no keyboard none
+RenderLoop::InputZone - the loop self-test checks which zone the first key bus belongs to: the first keyboard zone, whatever its package calls it ("kb")
+RenderLoop::GetCompositor(String) - the loop self-test looks into a zone's compositor while the loop runs: which layers are active, whether an entrance plays, how often a layer wants a new frame
+RenderLoop::IsRunning - the loop self-test checks that the render thread still runs after an effect's BurstFps threw
+Compositor::IndexOf(Int32) - the loop self-test finds the LEDs 0x17F and 0x7F of a 24 x 16 matrix, to see a paint map reach LED ids past one byte
+Compositor::RestartGroup(String) - the effect self-test restarts a trigger's layers and sees them render on (the app's call also says whether their entrances play again)
+DeckScenes::Zone - the loop self-test checks the deck's geometry: the keyboard's LEDs, then the front bar's a row below the last key row, from the keyboard's outermost key center on the left to the one on the right
+
+# the effects
+EffectState::TestSeed - the golden traces and the loop self-test's deck tests (DeckScenes): the random effects draw the same numbers on every run
+ClockEffect::TestNow - the clock at a chosen time of day, not the time the test runs at (the loop self-test's clock checks, the effect self-test's comparison of frame rates)
+BatteryGaugeEffect::TestPercent - the battery gauge at a chosen charge, or at one Windows does not know: a test cannot charge or drain the battery
+BatteryGaugeEffect::TestCharging - the battery gauge charging or not, whatever the power supply does
+SystemLoadEffect::TestCpu - the load gauge at a chosen processor load
+SystemLoadEffect::TestMemory - the load gauge at a chosen memory load
+MicrophoneEffect::TestLoudness - the microphone's gauge at a chosen loudness: the self-tests open no microphone
+
+# the machine's readings
+AudioCapture::TestBeat() - the loop self-test counts one bass onset without playing a sound, to see two readers of the audio levels each get the beat once
+AudioCapture::TestHeld - the self-tests read no sound of the machine they run on: the audio effects get silence (and the onsets TestBeat counts), and no loopback stream is opened
+ScreenSampler::FramesCaptured - the loop self-test counts the screen captures to see the sampler keep its own pace while the loop asks every frame
+ScreenSampler::TestGrid - the self-tests read no screen: the sampler's thread takes a fixed picture as each pass's frame, so the loop self-test still counts its pace while nothing of the screen is captured
+SystemLevels::TestSet(Double, Boolean, Double) - the self-tests fix the volume, its mute and the screen's brightness the gauges see
+SystemIndicators::TestSet(Boolean, Boolean, Boolean, Boolean, Int32) - the self-tests fix the mute, microphone mute, touchpad and discrete GPU states the lock-key effect reads: no Core Audio, registry or device-list read of the machine
+SignalDrivers::TestLoad - the loop self-test's window checks build the app with the msi-ec driver on a fake embedded controller: no page reads this machine's controller through MSI's WMI channel
+SystemStats::TestSet(Double, Double, Double, Double) - the self-tests fix the GPU load, the network's speeds and the disk's activity the gauges see
+SystemStats::MetersAsked - the loop self-test checks that the costly meters (GPU, network, disk) are sampled only while something asks for them
+SystemStats::TestCounterGate - the loop self-test holds the performance counters' thread as a counter read of seconds would, and sees the CPU load sampled on meanwhile
+
+# key input and the keyboard's layout
+InputState::.ctor(Int32) - the loop self-test gives a compositor a key bus of the keyboard's LEDs alone (no LED-less keys) and presses reactive typing's keys on it by hand
+InputState::KeyEvent(Int32, Boolean) - the loop self-test presses and releases a key by its LED index, without a place on the keyboard (the window's presses come with their place)
+KeyboardLayout::LedIndexFromScan(Int32, Boolean) - the self-tests check that every scan code maps to a LED of the keyboard or to none, and that every key of the generic keyboard but Fn has one
+KeyboardLayout::LedIndexOfUsage(Int32) - the self-tests find the LED of a key by its HID usage code: where its press lands on each keyboard's bus, a zone keyboard's key leading to its zone's LED (the app goes from the key's index: KeyIndexOfUsage)
+KeyboardLayout::VirtualKeyFromScan(Int32, Boolean) - the self-tests find the reference keyboard's space bar (scan code 0x39) among its keys without a LED, to press it and to check where it lies
+KeyboardDrawingData::.ctor() - the loop self-test makes an empty drawing the size of a window of a keyboard's drawing to compare their pixels (the app gets a drawing from KeyboardDrawingData.Parse alone)
+
+# devices and their recognition
+DeviceManager::Build(IList<HidInfo>, MachineIdentity, ICollection<String>, IDictionary<String,String>, PackageStore, DriverHost) - the loop self-test builds the zones of made-up machines from made-up HID interfaces alone: the reference machine, a keyboard controller alone, a controller seen before and missing, a second keyboard controller (the app's call also hands over the controllers a screenshot machine pictures)
+DeviceManager::FromKey(String, PackageStore) - the loop self-test makes a controller known by its device key alone (the reference keyboard's) to see which package the recognition keeps for it
+ZoneInfo::SetCurrent(IEnumerable<ZoneInfo>) - the self-tests and the golden traces make made-up machines' zones the machine's (the reference machine's, a keyboard alone, a bar of 20 LEDs, a strip) with every device taking frames (the app's call also names the zones whose device takes none)
+Recognition::FindControllers(IList<HidInfo>, PackageStore) - the loop self-test finds the controllers among made-up HID interfaces (a mouse, the keyboard and bar controllers, one of them twice) without notes (the app's calls keep the notes)
+DriverHost::.ctor() - the loop self-test makes driver hosts without the settings' options: hosts that open no hardware for made-up machines, one with a fake SteelSeries hub, and hosts whose disposal it checks
+DriverHost::Put(String, Object) - the loop self-test hands the SteelSeries drivers its fake hub in place of a real one, and sees the host dispose an object put on it in its turn, the newest first
+DriverHost::DriverOptions - the loop self-test gives a host the simulator's driver option by hand, with it and without it (the app's host copies the settings' options when it is made)
+SteelSeriesShared::HubName - the loop self-test puts its fake hub on a driver host under the name the SteelSeries drivers share their hub by
+SteelSeriesHub::.ctor(IHidLink, IHidLink, Func<List<String>>, Action<String>) - the loop self-test runs the real writer over recording links in place of the controllers: the packets, their order and pace, the repeats it skips, the busy flag, the rescan it puts off, the raw console's guard
+SteelSeriesHub::Packets(PhysicalDevice, HardwareState) - the golden traces write each state's packets with the writer's own code (a copy of it stood there), and the loop self-test takes a table packet from it for the raw console's guard
+SsProtocol::EmptySlotId - the golden traces leave a keyboard frame's empty slots out of the trace, and the loop self-test checks that FillFrame with a count of -1 empties every slot
+MsiKeyboardDevice::.ctor(FoundController, DriverHost, MsiKeyboardProtocol, IHidLink) - the loop self-test runs the MSI keyboards' real writer over a recording link in place of the controller: each protocol's reports byte for byte, the lights of a color together, only what changed, the keep-alive whole, the memory with its save
+SimulatedDevice::.ctor() - the loop self-test drives simulated devices that are there: beside the reference machine's controllers, in made-up zones, with frames that time out or stay
+SimulatedDevice::MatrixZone(String, Int32, Int32) - the loop self-test's matrix zones of any size (64 x 64, 24 x 16 for LED ids past one byte, 20 x 6, 4 x 2)
+SimulatedDevice::Frames - the loop self-test counts the frames a simulated device took (lights off: one black frame, then none)
+SimulatedDevice::LastFrame - the loop self-test reads the colors a simulated device was sent last
+SimulatedDevice::LastLedIds - the loop self-test reads which LED ids came with a picture by LED id (RenderLoop.SetDeviceFrame)
+SimulatedDevice::Compiles - the loop self-test checks that the engine never asks a device without a memory to compile a state for it
+
+# the embedded controller (the msi-ec driver, the EC dump tool's draft)
+MsiEcDriver::.ctor(IEcReader, List<EcMap>) - the loop self-test drives the msi-ec driver on a fake EC, with the maps built into the exe or its own (the app's driver reads MSI's WMI channel with the package store's maps)
+MsiEcDriver::Maps - the loop self-test checks that the EC maps built into the exe are read and name only the scenarios the package declares
+MsiEcDriver::MapErrors - the loop self-test checks that no EC map built into the exe fails to read
+MsiEcDriver::TestSampleNow() - one sampling pass on the test's own thread: the loop self-test changes the fake EC's bytes and samples by hand
+MsiEcDriver::TestManual - the loop self-test turns the driver's background sampler off, so the readings change only when it samples (the sampler raced the test's changes of the fake EC's bytes once)
+MsiEcDriver::ConfigureFnLock(Int32, Int32, Int32) - the loop self-test gives the driver a Fn lock register as the settings would, on a firmware its maps know and on one they do not
+MsiEcDriver::AdminReason - the loop self-test compares the sentence a refused EC reading gives with the driver's own, in English and through its package's Turkish
+EcMap::Parse(String, String&) - the loop self-test reads the EC map the EC dump tool's draft writes, from its text, as the msi-ec driver reads a map package
+EcMapEntry::Clone() - the loop self-test sets a copy of an entry on an EC map draft: the same signal again replaces its entry
+EcMapEntry::Address - the loop self-test checks the address of an entry suggested from dumps
+EcMapEntry::Bit - the loop self-test checks the bit of an entry suggested from dumps (-1 for a number)
+EcMapEntry::On - the loop self-test checks the value an entry's bit has when the thing is on (0 for a bit that clears)
+EcMapEntry::Unit - the loop self-test checks the unit a temperature's entry is suggested with (degrees Celsius)
+EcMapEntry::UnitOf(String) - the loop self-test checks the unit of a fan's number (per cent)
+EcMapEntry::Values - the loop self-test checks the values a scenario's entry takes from dumps named after them
+MemoryDump::.ctor() - the loop self-test makes dumps without a name, copies of named ones, to see that no byte of unnamed states is called restless
+
+# packages, programs and triggers
+PackageJson::Parse(String) - the loop self-test reads JSON texts: one after a byte order mark, a list written and read back, broken texts, a number out of range, nesting to the limit
+PackageJson::MaxDepth - the loop self-test nests objects to the limit and one more, and sees the second refused
+PackageValidator::Validate(Package, IDictionary<String,Package>, List<String>, List<String>) - the loop self-test holds made-up packages against the rules one at a time (the app goes through ValidateAll and ValidateAmong)
+PackageValidator::PrintLayouts - the loop self-test compares the checker's print layouts with the app's (KeyLayouts.Ids): the checker keeps a copy to stand alone
+PackageValidator::KeyOverlapTolerance - the loop self-test places keys that touch, or meet by less than this, and sees them taken
+PackageImport::Files - the loop self-test checks which files an import would write: the package's own, never a driver's code next to it
+PackageImport::ReplacedFolder - the loop self-test looks for the copy an import replaced in the folder such copies are kept in
+LedMap::ToManifest() - the loop self-test reads what the LED mapping tool would write into package.json (a strip's segments, a keyboard's keys and keys without a light)
+LedMap::CheckLeds() - the loop self-test checks the LEDs the mapping tool lights to check a package (a keyboard's corner keys, a strip's ends, a point's LED)
+DeviceProgram::ReachTicks(Int32, Int32, Int32, Int32, Int32, Int32) - the effect self-test checks the ticks a color change needs (black to white two, to 128 one) and sums them over a program
+TransitionKinds::All - the effect self-test checks the words of every entrance and exit animation's name and description
+TransitionKinds::DirOut - the loop self-test gives a layer a wave entrance from the middle outwards and checks the direction's name
+TriggerEngine::StateHolds(TriggerCondition, TriggerSnapshot) - the self-tests ask whether a condition holds in a made-up snapshot, for a trigger that is not active
+TriggerEngine::StateHolds(TriggerCondition, TriggerSnapshot, Boolean) - the loop self-test checks that an active trigger's condition holds on a little below its mark (temperatures, fans)
+TriggerEngine::ZoneFor(String) - the loop self-test asks for the zone of a design's zone id with no machine: a stand-in of its shape
+SignalBus::Register(ISignalDriver, Boolean) - the loop self-test puts its fake signal drivers before the others, so the triggers and the pages see their readings first
+SignalBus::Unregister(ISignalDriver) - the loop self-test takes its fake signal drivers off the bus again (the app never takes one off)
+SignalValue::.ctor(String, String, IDictionary<String,String>, IList<String>, String) - the loop self-test declares a scenario's value with a color and a Turkish name (the app reads such values from packages)
+
+# the store and the app
+AppStore::ParseProfile(String) - the loop self-test reads profiles from their text: the sample profiles, hand-written ones, a profile written back
+AppStore::LightingJson(DeviceDesign) - the loop self-test compares a zone's lighting before and after a save
+AppStore::ParseSettings(String) - the loop self-test reads settings from their text: files of earlier formats, broken ones
+AppStore::ParseSettings(String, List<String>&) - the loop self-test reads a settings file of an older copy and checks what was left out of it
+AppStore::AppFolderName - the loop self-test checks that the data folder is named after the app (the engine cannot see Installer.AppName)
+RgbAppContext::AutostartValueName - the loop self-test checks that the Run value is named after the app: Windows keeps the name
+DropDown::TestPopupWidth - the loop self-test reads by reflection the width a list opens with: as wide as its longest item
+NumberBox::Value - the loop self-test types a frame's duration into a box by setting its value, then presses the arrows (the app reads a box's value)
+MappingCanvas::Zone - the loop self-test reads back the zone it gave a mapping canvas, to find the A key's slot on it (the app only sets it)
+LedViewBase::TestKey(Keys) - the loop self-test presses the arrows, Space and the menu key on a zone view the way the focused view gets them
+LedViewBase::TestKeyCursorId - the loop self-test reads by reflection which LED the keyboard's cursor of a zone view stands on
+
+# the window toolkit
+Application::Start(IPlatform) - the self-tests run the interface on a platform whose windows are pictures in memory (MemoryPlatform), on the thread each test runs on
+MemoryPlatform::Screen - the loop self-test opens the tray icon's menu on screens of several sizes, to see it stay on them
+IWindowHost::Location - the loop self-test checks where the tray icon's menu opened
+Control::TabStop - the loop self-test checks which of the pictures of a zone Tab stops at
+Form::CursorOverride - the loop self-test checks that the explain mode has its pointer over the whole window, and gives it back
+MemoryHost::Cursor - the loop self-test reads the pointer a window in memory shows, to see a split container's up-and-down pointer stay on its bar
+HoverBox::Of(Control) - the loop self-test reads the box that says the whole of a text cut short
+Font::Size - the loop self-test checks that a dialog's texts are as large as the pages' at every scale
+Bitmap::GetPixel(Int32, Int32) - the loop self-test looks at single pixels of what a control drew
+Bitmap::SetPixel(Int32, Int32, Color) - the loop self-test changes one pixel of a picture to see the next frame show it
+
+# the controls worked with the mouse (EveryControlTest), and the zones the tools test with
+SliderControl::Minimum - the loop self-test drags every slider to another value and has to know where its track begins
+SliderControl::Maximum - the loop self-test drags every slider to another value and has to know where its track ends
+ZoneInfo::OfPackage(String, String) - the self-tests and the golden traces take the reference machine's zones from its built-in packages

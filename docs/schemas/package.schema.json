@@ -1,0 +1,362 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RGB Manager for MSI Laptops - package.json",
+  "description": "A package of the app: a light driver, a signal driver or a library (code, part of the exe), a device package (the lights of one controller) or an EC map (where an embedded controller keeps its readings). The app's own checker (PackageValidator) is the authority: every rule here is one of its rules, so a package it takes this schema takes as well; this schema is for editors and describes the rules an editor can check - not the ones that need the package's files or the other packages (a picture's size, a drawing's content, the driver a package requires, LED ids a driver can address), nor a few the checker adds (a key code once per zone, a range's first id not above its last). A field neither of them knows is refused. See docs/guides/.",
+  "type": "object",
+  "required": ["id", "type", "name", "version"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string", "description": "This schema, for an editor that checks the file as you type." },
+    "id": { "$ref": "#/definitions/id", "description": "Small letters, digits and dashes; the name of the package's folder (never a name Windows keeps for a device: con, nul, com1…). Named after the part, not the laptop (\"matrix-bar-logo-1st-version\")." },
+    "type": { "enum": ["lightDriver", "signalDriver", "library", "device", "ecMap"] },
+    "name": { "type": "string", "minLength": 1, "description": "The name the app shows, in English." },
+    "names": { "type": "object", "patternProperties": { "^[a-z]{2,3}(-[a-z]{2,4})?$": { "type": "string", "minLength": 1 } }, "additionalProperties": false, "description": "Translations of the name by language code: { \"tr\": \"…\" }." },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$", "description": "1.0.0 - a newer version replaces an older one with the same id." },
+    "author": { "type": "string" },
+    "license": { "type": "string", "description": "The license it is passed on under, by its SPDX name (\"GPL-3.0-only\"). A package made from one of the app's keeps the app's." },
+    "description": { "type": "string" },
+    "formerly": { "type": "array", "items": { "$ref": "#/definitions/id" }, "description": "The ids the package had before it was renamed (not its own)." },
+    "requires": {
+      "type": "object",
+      "properties": {
+        "driver": { "$ref": "#/definitions/id", "description": "The driver this data package is for (a light driver for a device package, a signal driver for an EC map)." },
+        "library": { "$ref": "#/definitions/id", "description": "A library package the code of this package uses." },
+        "minVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" }
+      },
+      "additionalProperties": false
+    },
+
+    "match": {
+      "type": "array",
+      "description": "lightDriver: the HID interfaces that are the driver's. Recognition reads them without opening them for writing; the driver's Matches may still leave one. A driver that finds its own controllers (IControllerFinder: the embedded controller, a serial port, the network) or a simulated one has no list.",
+      "items": {
+        "type": "object",
+        "required": ["vid", "pid"],
+        "properties": {
+          "vid": { "type": "string", "pattern": "^[0-9a-fA-F]{4}$" },
+          "pid": { "type": "string", "pattern": "^[0-9a-fA-F]{4}$" },
+          "interface": { "type": "integer", "minimum": 0, "description": "mi_NN; left out = any interface." },
+          "featureReport": { "type": "integer", "minimum": 0, "description": "The feature report length with the report id byte, as Windows reports it." },
+          "outputReport": { "type": "integer", "minimum": 0, "description": "The output report length with the report id byte." },
+          "tested": { "type": "boolean", "description": "true once somebody lit this controller with the app on a laptop and it was right: the app's first steps ask for no report of one that works then." }
+        },
+        "additionalProperties": false
+      }
+    },
+    "candidateLeds": { "type": "string", "pattern": "^\\s*(0x[0-9a-fA-F]{1,4}|[0-9]{1,4}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])\\s*-\\s*(0x[0-9a-fA-F]{1,4}|[0-9]{1,4}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])\\s*$", "description": "lightDriver: the LED ids the driver can address (\"0x00-0xFF\"), within 0x0000..0xFFFF, the first not above the last; device packages must stay within them. Without it a package may use 0..0xFFFF; the LED mapping tool tries 0x00-0xFF when it is missing or holds more than 4096 ids (the most its finder tries in one range), and any other range as it is - one that ends at 0xFFFF too." },
+    "notBeside": { "enum": ["keyboard", "strip", "matrix", "point"], "description": "lightDriver: its controllers are left out where another controller of the laptop lights a zone of this type (a keyboard light of the embedded controller, on a laptop whose RGB keyboard has a controller of its own)." },
+    "kernelLights": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[A-Za-z0-9_:-]{1,64}$" }, "description": "lightDriver: the lights of the Linux kernel it sets, by their names in /sys/class/leds; the udev rule of the app opens them to the users." },
+    "simulated": { "type": "boolean", "description": "lightDriver: a device that exists only in memory (the simulator)." },
+
+    "boards": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "device: board codes of the laptops that have this part (\"MS-1A2B\")." },
+    "products": { "type": "array", "items": { "type": "string", "minLength": 1, "pattern": "[^*?\\s]" }, "description": "device: product names; a trailing * matches the rest (\"Prima 16*\"). A pattern names a product: \"*\" alone fits every laptop (a package for any laptop is \"generic\")." },
+    "families": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "device: product families (\"PR\")." },
+    "controllers": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[0-9A-Fa-f]{4}:[0-9A-Fa-f]{4}$" }, "description": "device: which of its driver's controllers the package is for, by their USB ids (\"1234:56AB\", vendor:product); without it every one. For a driver of several controllers that have other numbers of lights." },
+    "generic": { "type": "boolean", "description": "device: a standard layout, offered when no package names the laptop (names no board, product or family); a generic keyboard is also the LED mapping tool's starting layout for a new keyboard zone." },
+    "ledIds": { "enum": ["usage"], "description": "lightDriver: a key's LED id is the key's HID usage code (the LED mapping tool fills a new key's code from its LED)." },
+    "otherSoftware": { "type": "array", "minItems": 1, "maxItems": 32, "items": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^(?!.*\\.[eE][xX][eE]$)[^\\\\/:*?\"<>|]+$" }, "description": "lightDriver, signalDriver, library: process names (without .exe - a name that ends in it is refused: Windows' process names never do) of other programs known to write to the same controllers (a signal driver's: to use the same source); the app names the running ones in its log and diagnostics, and lets the start-up of a light driver's (or its library's) pass before its start-up animation." },
+    "values": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "#/definitions/enumeratedSignalName" },
+      "additionalProperties": { "type": "array", "minItems": 1, "maxItems": 32, "items": { "$ref": "#/definitions/signalValue" } },
+      "description": "signalDriver: the values of its enumerated signals (the performance mode, scenario), in the order of its readings - a reading is the index of its value. The trigger conditions offer them; an EC map's values name them by id."
+    },
+    "readings": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "#/definitions/readingId" },
+      "additionalProperties": { "$ref": "#/definitions/reading" },
+      "description": "signalDriver, ecMap: the readings the package brings beside the standard signals, at most 64, by an id of their own (not a standard signal's): { \"vrmTemp\": { \"kind\": \"number\", \"name\": \"Voltage regulator temperature\", \"unit\": \"°C\", \"min\": 30, \"max\": 110 } }. The trigger conditions, the Laptop reading effect and a keyboard's keys (\"indicator\", \"fn\") offer them by what is said here. Two packages that declare one id agree on its kind and unit."
+    },
+    "reasons": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "minLength": 1, "maxLength": 400 },
+      "additionalProperties": { "type": "object", "minProperties": 1, "patternProperties": { "^[a-z]{2,3}(-[a-z]{2,4})?$": { "type": "string", "minLength": 1, "maxLength": 400 } }, "additionalProperties": false },
+      "description": "signalDriver, lightDriver: its own translations of the reasons its driver gives for a dimmed reading (Access), or for lights that need administrator rights (INeedsRights) - the English sentence exactly as the driver gives it, then its text by language code: { \"…\": { \"tr\": \"…\" } }. The app's language pack keeps no driver's sentence."
+    },
+    "status": { "const": "design", "description": "device: a design only - no LED ids and no driver yet." },
+    "check": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*:(0x[0-9a-fA-F]+|[0-9]+)$" }, "description": "device: the LEDs the Hardware tab lights to ask \"is this your part?\" - zone:led, a zone of this package and one of its LEDs." },
+    "driverOptions": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 32,
+      "propertyNames": { "pattern": "^[a-z][A-Za-z0-9]{0,39}$" },
+      "additionalProperties": {
+        "oneOf": [ { "type": "number" }, { "type": "boolean" }, { "type": "string", "maxLength": 200 }, { "type": "array", "maxItems": 64, "items": { "type": "number" } } ]
+      },
+      "description": "device: values for the controller's driver that are this part's own - which ones there are is in the driver's description (steelseries-klc and steelseries-alc: \"colorScale\": [255, 255, 255], how much of each channel the controller lets through, 64..255; steelseries-klc: \"lightKey\": true, the keyboard tells its light key)."
+    },
+    "zones": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/zone" } },
+
+    "firmware": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1, "pattern": "^\\S(.*\\S)?$" }, "description": "ecMap: the texts the EC firmware version starts with on the machines the map fits (\"1A2BIMS\"), without spaces around them." },
+    "signals": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "anyOf": [ { "$ref": "#/definitions/signalName" }, { "$ref": "#/definitions/readingId" } ] },
+      "additionalProperties": { "$ref": "#/definitions/ecSignal" },
+      "description": "ecMap: where each reading lives, under its standard signal name - or the id of a reading the map declares (\"readings\"; every one of them has its entry here)."
+    }
+  },
+
+  "allOf": [
+    { "if": { "properties": { "type": { "const": "device" } } }, "then": { "required": ["zones"] } },
+    { "if": { "properties": { "type": { "const": "device" } }, "required": ["type"], "not": { "required": ["status"] } }, "then": { "required": ["requires"] } },
+    { "if": { "properties": { "generic": { "const": true } }, "required": ["generic"] }, "then": { "not": { "anyOf": [ { "required": ["boards"] }, { "required": ["products"] }, { "required": ["families"] } ] } } },
+    { "if": { "properties": { "type": { "const": "ecMap" } } }, "then": { "required": ["requires", "firmware", "signals"] } },
+    { "if": { "anyOf": [ { "required": ["match"] }, { "required": ["candidateLeds"] }, { "required": ["simulated"] }, { "required": ["ledIds"] }, { "required": ["notBeside"] }, { "required": ["kernelLights"] } ] }, "then": { "properties": { "type": { "const": "lightDriver" } } } },
+    { "if": { "anyOf": [ { "required": ["boards"] }, { "required": ["products"] }, { "required": ["families"] }, { "required": ["controllers"] }, { "required": ["generic"] }, { "required": ["status"] }, { "required": ["check"] }, { "required": ["driverOptions"] }, { "required": ["zones"] } ] }, "then": { "properties": { "type": { "const": "device" } } } },
+    { "if": { "anyOf": [ { "required": ["firmware"] }, { "required": ["signals"] } ] }, "then": { "properties": { "type": { "const": "ecMap" } } } },
+    { "if": { "required": ["values"] }, "then": { "properties": { "type": { "const": "signalDriver" } } } },
+    { "if": { "required": ["reasons"] }, "then": { "properties": { "type": { "enum": ["signalDriver", "lightDriver"] } } } },
+    { "if": { "required": ["readings"] }, "then": { "properties": { "type": { "enum": ["signalDriver", "ecMap"] } } } },
+    { "if": { "required": ["otherSoftware"] }, "then": { "properties": { "type": { "enum": ["lightDriver", "signalDriver", "library"] } } } }
+  ],
+
+  "definitions": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 60 },
+    "number": { "type": "number" },
+    "ledId": {
+      "oneOf": [ { "type": "integer", "minimum": 0, "maximum": 65535 }, { "type": "string", "pattern": "^0x[0-9a-fA-F]{1,4}$" } ],
+      "description": "A LED id of the controller: 41 or \"0x29\"."
+    },
+    "byteValue": {
+      "oneOf": [ { "type": "integer", "minimum": 0, "maximum": 255 }, { "type": "string", "pattern": "^0x[0-9a-fA-F]{1,2}$" } ]
+    },
+    "keyCode": {
+      "oneOf": [ { "type": "integer", "minimum": 1, "maximum": 255 }, { "type": "string", "pattern": "^0x[0-9a-fA-F]{1,2}$" } ],
+      "description": "The physical key: its USB HID usage code (0x04 = A, 0x29 = Esc)."
+    },
+    "indicator": { "enum": ["fnLock", "mute", "micMute", "capsLock", "numLock", "scrollLock", "touchpadOff", "power"] },
+    "fnFunction": {
+      "enum": ["touchpad", "performanceMode"],
+      "description": "What a key switches together with Fn, where an effect shows it: touchpad = the key is lit while the touchpad is off, performanceMode = the key shows the performance mode's color. One key of a zone per function."
+    },
+    "yesNoSignalName": {
+      "enum": ["coolerBoost", "fnLock", "charging", "onAc", "mute", "micMute", "touchpadOff", "capsLock", "numLock", "scrollLock", "micInUse", "cameraInUse", "dgpuActive"],
+      "description": "The standard signals that read 1 (on) or 0 (off)."
+    },
+    "hexColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "indicatorColor": {
+      "type": "object",
+      "properties": {
+        "color": { "$ref": "#/definitions/hexColor", "description": "The indicator LED's color while the state it shows is on (default: white)." },
+        "signal": { "anyOf": [ { "$ref": "#/definitions/yesNoSignalName" }, { "$ref": "#/definitions/readingId" } ], "description": "A yes / no signal that changes the color while it is on (a standard one, or a reading a package brings)." },
+        "signalColor": { "$ref": "#/definitions/hexColor", "description": "The color while that signal is on." }
+      },
+      "dependencies": { "signal": ["signalColor"], "signalColor": ["signal"] },
+      "additionalProperties": false,
+      "description": "The colors of the key's indicator LED: a power LED that glows white, amber while the discrete GPU is on = { \"color\": \"#f4f4f4\", \"signal\": \"dgpuActive\", \"signalColor\": \"#ff9a1e\" }. Only with \"indicator\"."
+    },
+    "signalName": {
+      "enum": ["cpuTemp", "gpuTemp", "cpuFan", "gpuFan", "coolerBoost", "scenario", "fnLock",
+               "cpuLoad", "memoryLoad", "gpuLoad", "diskActivity", "networkDown", "networkUp", "battery", "charging", "onAc",
+               "volume", "screenBrightness", "mute", "micMute", "touchpadOff", "capsLock", "numLock", "scrollLock",
+               "micInUse", "cameraInUse", "dgpuActive"]
+    },
+    "enumeratedSignalName": {
+      "enum": ["scenario"],
+      "description": "The standard signals whose reading is one of the values their driver declares (\"values\"); every other signal reads as a number or yes / no."
+    },
+    "signalValue": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]{0,39}$", "description": "What readings and saved trigger conditions keep (\"extreme\"); never change it once shipped." },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80, "description": "The name people see, in English (\"Extreme Performance\")." },
+        "names": { "type": "object", "patternProperties": { "^[a-z]{2,3}(-[a-z]{2,4})?$": { "type": "string", "minLength": 1, "maxLength": 80 } }, "additionalProperties": false, "description": "Translations of the name by language code: { \"tr\": \"…\" }." },
+        "aliases": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "type": "string", "minLength": 1, "maxLength": 80 }, "description": "Other names people use for it (the EC dump tool reads a dump named so as this value)." },
+        "color": { "$ref": "#/definitions/hexColor", "description": "The color that stands for it where a key shows the value (the Key indicators effect's performance-mode key starts with it; the user can change it)." }
+      },
+      "additionalProperties": false
+    },
+    "readingId": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]{0,39}$", "description": "The id of a reading a package brings (\"vrmTemp\"): a small letter, then letters and digits. What profiles keep; never change it once shipped." },
+    "reading": {
+      "type": "object",
+      "required": ["kind", "name"],
+      "properties": {
+        "kind": { "enum": ["number", "yesNo", "choice"], "description": "A number in a unit, yes / no (1 / 0), or one of named values (the index of its value)." },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80, "description": "The name people see, in English, as a sentence starts (\"Voltage regulator temperature\")." },
+        "names": { "type": "object", "patternProperties": { "^[a-z]{2,3}(-[a-z]{2,4})?$": { "type": "string", "minLength": 1, "maxLength": 80 } }, "additionalProperties": false, "description": "Translations of the name by language code: { \"tr\": \"…\" }." },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 12, "description": "A number's unit (\"°C\", \"rpm\")." },
+        "min": { "type": "number", "minimum": -1000000, "description": "A number's lowest value: the low end of a gauge and of a condition's mark." },
+        "max": { "type": "number", "maximum": 1000000, "description": "A number's highest value." },
+        "step": { "type": "number", "minimum": 0.001, "description": "What a condition's mark moves by (default 1; 0.1 where the range is less than 10)." },
+        "margin": { "type": "number", "minimum": 0, "description": "How far past its mark a reading comes back before a condition lets go, so that it does not flicker around the mark (default: a 25th of the range)." },
+        "values": { "type": "array", "minItems": 1, "maxItems": 32, "items": { "$ref": "#/definitions/signalValue" }, "description": "A choice's values, in the order of its readings." }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        { "if": { "properties": { "kind": { "const": "number" } } }, "then": { "required": ["min", "max"] } },
+        { "if": { "properties": { "kind": { "const": "choice" } } }, "then": { "required": ["values"] } },
+        { "if": { "anyOf": [ { "required": ["unit"] }, { "required": ["min"] }, { "required": ["max"] }, { "required": ["step"] }, { "required": ["margin"] } ] }, "then": { "properties": { "kind": { "const": "number" } } } },
+        { "if": { "required": ["values"] }, "then": { "properties": { "kind": { "const": "choice" } } } }
+      ]
+    },
+    "size": { "type": "array", "items": { "type": "number", "exclusiveMinimum": 0, "maximum": 4096 }, "minItems": 2, "maxItems": 2, "description": "[width, height] in the zone's own units (a keyboard: 1..64 x 1..16 key units)." },
+    "rect": { "type": "array", "items": { "type": "integer" }, "minItems": 4, "maxItems": 4, "description": "[x, y, width, height] in whole pixels of the zone's image." },
+    "key": {
+      "type": "object",
+      "description": "A key of a keyboard zone. x, y, w, h: its cell in key units - the cap and its share of the gap to the next caps, at least 0.05 across and down; its center is the LED's place. The keys of one zone (keys and virtualKeys) may touch but not cover each other: by more than 0.01 key units both across and down the package is refused. A key code belongs to one key of a zone.",
+      "required": ["x", "y", "w", "h"],
+      "additionalProperties": false,
+      "properties": {
+        "led": { "$ref": "#/definitions/ledId" },
+        "key": { "$ref": "#/definitions/keyCode" },
+        "label": { "type": "string", "description": "The legend of a key that types no character (\"Esc\", \"F1\"), in English." },
+        "x": { "type": "number" }, "y": { "type": "number" }, "w": { "type": "number", "minimum": 0.05 }, "h": { "type": "number", "minimum": 0.05 },
+        "row": { "type": "integer", "minimum": 0, "maximum": 15, "description": "The key's row: 0 .. the zone's \"rows\" - 1." },
+        "group": { "type": "string", "description": "main, fkeys, arrows, numpad, nav…: the selection presets." },
+        "indicator": { "anyOf": [ { "$ref": "#/definitions/indicator" }, { "$ref": "#/definitions/yesNoSignalName" }, { "$ref": "#/definitions/readingId" } ], "description": "The key has a small LED of its own that shows this state: one of the names, another standard yes / no signal, or a yes / no reading a package brings." },
+        "indicatorColor": { "$ref": "#/definitions/indicatorColor" },
+        "fn": { "anyOf": [ { "$ref": "#/definitions/fnFunction" }, { "$ref": "#/definitions/yesNoSignalName" }, { "$ref": "#/definitions/readingId" } ], "description": "What the key switches together with Fn: touchpad, performanceMode, a standard yes / no signal (coolerBoost: the key is lit while it is on), or a yes / no reading or a choice a package brings. One key of a zone each." },
+        "photo": { "$ref": "#/definitions/rect" }
+      }
+    },
+    "virtualKey": {
+      "type": "object",
+      "description": "A key without a LED that has a place (a space bar whose light is not its own). Like a key, it may touch the zone's other keys but not cover them, and its key code is no other key's.",
+      "required": ["key", "x", "y", "w", "h"],
+      "additionalProperties": false,
+      "properties": {
+        "key": { "$ref": "#/definitions/keyCode" },
+        "label": { "type": "string", "description": "Its legend, as a key's: for a key that types no character (\"≣\", the menu key), in English." },
+        "x": { "type": "number" }, "y": { "type": "number" }, "w": { "type": "number", "minimum": 0.05 }, "h": { "type": "number", "minimum": 0.05 },
+        "row": { "type": "integer", "minimum": 0, "maximum": 15, "description": "The key's row: 0 .. the zone's \"rows\" - 1." },
+        "photo": { "$ref": "#/definitions/rect" }
+      }
+    },
+    "stripLed": {
+      "oneOf": [
+        { "$ref": "#/definitions/ledId" },
+        { "type": "object", "required": ["led"], "additionalProperties": false, "properties": { "led": { "$ref": "#/definitions/ledId" }, "x": { "type": "number" }, "y": { "type": "number" }, "row": { "type": "integer", "minimum": 0, "maximum": 255, "description": "matrix: the LED's grid row, 0 .. \"rows\" - 1 (default: the row its y falls in); a strip's or a point's LED has none." } } }
+      ]
+    },
+    "zone": {
+      "type": "object",
+      "required": ["id", "type", "size"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 40, "description": "keyboard, bar and logo are the standard ids (profiles find their designs by them): keyboard is a keyboard, bar a strip or a matrix, logo a point." },
+        "type": { "enum": ["keyboard", "strip", "matrix", "point"] },
+        "name": { "type": "string", "description": "The zone's name: the start page's card, and every place a word of \"words\" is missing." },
+        "names": { "type": "object", "patternProperties": { "^[a-z]{2,3}(-[a-z]{2,4})?$": { "type": "string", "minLength": 1, "maxLength": 80 } }, "additionalProperties": false, "description": "Translations of the zone's name by language code: { \"tr\": \"…\" }." },
+        "words": {
+          "type": "object",
+          "properties": {
+            "label": { "type": "string", "minLength": 1, "maxLength": 80, "description": "A row or a menu entry (\"Matrix bar\")." },
+            "inSentence": { "type": "string", "minLength": 1, "maxLength": 80, "description": "Inside a sentence (\"lid logo\")." }
+          },
+          "patternProperties": {
+            "^[a-z]{2,3}(-[a-z]{2,4})?$": {
+              "type": "object",
+              "properties": { "label": { "type": "string", "minLength": 1, "maxLength": 80 }, "inSentence": { "type": "string", "minLength": 1, "maxLength": 80 } },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false,
+          "description": "The words the pages use for the zone, and the same by language code ({ \"tr\": { \"label\": \"…\" } }). A missing word is the zone's name; a keyboard without a label is \"Keyboard\" (\"keyboard\" in a sentence)."
+        },
+        "size": { "$ref": "#/definitions/size" },
+        "image": { "type": "string", "pattern": "^[^\\\\/:*?\"<>|]+\\.[pP][nN][gG]$", "description": "A PNG beside package.json, at most 4 MB. A keyboard shows it as it is where it has no drawing (a drawing comes first; a keyboard with neither is drawn from its keys); a point without a drawing is drawn as a laptop lid with the picture as its emblem. A point with neither is drawn as a round lamp - and so is one whose picture cannot be read or of which the lights rule leaves nothing once the outside is taken away (a white logo on a transparent background without lights: light - all of it is the outside)." },
+        "lights": { "enum": ["colorful", "light"], "description": "A point with a picture: which of the picture's pixels light up in the LED's color. colorful (the default): the saturated ones - a colored emblem on a gray rim and a black inside. Near-white and transparent pixels reached from the picture's edge are the outside (enclosed ones the unlit inside); gray that touches the outside is the rim, gray enclosed by it lights; dark pixels are the unlit inside - a white logo never lights this way. light: the bright ones - a white or light logo; transparent pixels are outside, dark ones the unlit inside." },
+        "drawing": { "type": "string", "pattern": "^[^\\\\/:*?\"<>|]+\\.[jJ][sS][oO][nN]$", "description": "The look as vectors, a JSON file beside package.json, at most 4 MB, drawn by the app at every size. A keyboard: the plate, the caps, the keyboard's own lettering and icons, the indicator dots - instead of the plain keys; every key of the zone is in it. A point: its lid logo, the shapes seen without light and the parts the LED lights, drawn on a laptop lid. The formats: docs/guides/device-packages.md, \"A keyboard's drawing\" and \"A lid logo's drawing\"." },
+        "print": { "enum": ["en-US", "en-GB", "tr-Q", "tr-F", "de-DE", "fr-FR"], "description": "A keyboard: the layout its keys are printed in. The app can then show the keyboard's own print where Windows types another layout (Settings, Key legends)." },
+        "imageSize": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "minItems": 2, "maxItems": 2, "description": "The size of the zone's image, [width, height] in whole pixels - its PNG's own; only with image." },
+        "colorCorrection": {
+          "type": "object",
+          "properties": { "r": { "type": "number", "minimum": 0, "maximum": 1 }, "g": { "type": "number", "minimum": 0, "maximum": 1 }, "b": { "type": "number", "minimum": 0, "maximum": 1 } },
+          "additionalProperties": false
+        },
+        "colorCorrectionOn": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "products": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "\\S" } },
+              "controllers": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[0-9A-Fa-f]{4}:[0-9A-Fa-f]{4}$" } },
+              "r": { "type": "number", "minimum": 0, "maximum": 1 }, "g": { "type": "number", "minimum": 0, "maximum": 1 }, "b": { "type": "number", "minimum": 0, "maximum": 1 }
+            },
+            "anyOf": [ { "required": ["products"] }, { "required": ["controllers"] } ],
+            "additionalProperties": false
+          },
+          "description": "The color correction on some of the package's laptops, by product name (products, as the package's own) or controller (controllers): the first entry that names the laptop comes before colorCorrection."
+        },
+        "products": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "\\S" }, "description": "A light that only some of the package's laptops have: their product names. On the others the zone is left out." },
+        "keys": { "type": "array", "minItems": 1, "maxItems": 4096, "items": { "$ref": "#/definitions/key" } },
+        "virtualKeys": { "type": "array", "items": { "$ref": "#/definitions/virtualKey" } },
+        "snapRows": { "type": "boolean", "description": "Effects place each LED at its row's center - where most of the row's keys sit (the median of their centers) - so a numpad with shorter rows stays in step with the main rows." },
+        "lightZones": { "type": "integer", "minimum": 1, "maximum": 4096, "description": "A keyboard that lights its keys in zones - one LED colors every key of its zone (MSI's 3-, 4-, 24- and 26-zone keyboards; 1: one color for the whole keyboard): how many zones. The keys of a zone share its LED id, and the keyboard has at most this many ids; the LED mapping tool finds them zone by zone (docs/guides/device-packages.md, section 7)." },
+        "leds": { "type": "array", "maxItems": 4096, "items": { "oneOf": [ { "$ref": "#/definitions/stripLed" }, { "type": "null" } ] }, "description": "strip, matrix (row by row, null = no LED in that cell) and point (one)." },
+        "segments": { "type": "integer", "minimum": 1, "maximum": 8, "description": "strip: the squares the view shows per LED, stacked in the LED's column (the RGB Matrix Bar: 3); without it, one." },
+        "squareSize": { "type": "number", "minimum": 0.3, "maximum": 0.95, "description": "strip: the side of those squares, as a share of the step from one square to the next (the RGB Matrix Bar: 0.625); without it, 0.78." },
+        "look": { "enum": ["smooth", "touchPad"], "description": "Lights behind one frosted surface, where nobody sees a single LED: their colors run into each other. smooth: a strip that shines unbroken from end to end. touchPad: a lit touch pad - a strip (its lights one below the other where the zone is higher than wide) or a point without a logo. Without it: a strip's squares, a point's lamp." },
+        "slats": { "type": "array", "minItems": 1, "maxItems": 400, "items": { "type": "number", "minimum": 0, "maximum": 1 }, "description": "strip with look smooth: the thin lit lines that stand above it on the deck, from the left, each one's height as a share of the tallest." },
+        "edge": { "enum": ["front"], "description": "strip: the edge of the laptop it runs along. front: along the front edge, below the keyboard as the laptop is seen from above - an animated effect that the keyboard and the strip both play with the same settings is one picture across them, the strip a row below the keyboard." },
+        "lid": { "type": "object", "additionalProperties": false, "required": ["x", "y", "height"], "properties": { "x": { "type": "number", "minimum": 0, "maximum": 1 }, "y": { "type": "number", "minimum": 0, "maximum": 1 }, "height": { "type": "number", "minimum": 0.05, "maximum": 0.6 } }, "description": "A point with a drawing or a picture: where the logo's center sits on the lid, seen from behind, and how high it is, as shares of the lid. Without it: in the middle, above the center." },
+        "dimmest": { "type": "integer", "minimum": 1, "maximum": 64, "description": "The lowest level of a color, of 255, that lights the zone's LEDs at all: the brightness ends there, so that the lights go out at 0% and not before." },
+        "fixedColor": { "type": "string", "pattern": "^#(?!000000$)[0-9a-fA-F]{6}$", "description": "The one color the zone's lights have by themselves, for a keyboard without RGB: only its brightness changes, and the app offers no layers and no effects for it." },
+        "rows": { "type": "integer", "minimum": 1, "maximum": 256, "description": "matrix: its grid rows; keyboard: its key rows, 1..16 (default: as many as its keys use)." },
+        "columns": { "type": "integer", "minimum": 1, "maximum": 256, "description": "matrix: at most 256 x 256 cells and 4096 in all." }
+      },
+      "allOf": [
+        { "if": { "properties": { "type": { "const": "keyboard" } } }, "then": { "required": ["keys"], "properties": { "rows": { "maximum": 16 } } } },
+        { "if": { "properties": { "type": { "const": "matrix" } } }, "then": { "required": ["rows", "columns"] } },
+        { "if": { "properties": { "type": { "const": "point" } } }, "then": { "properties": { "leds": { "maxItems": 1 } } } },
+        { "if": { "anyOf": [ { "required": ["keys"] }, { "required": ["virtualKeys"] }, { "required": ["snapRows"] }, { "required": ["lightZones"] } ] }, "then": { "properties": { "type": { "const": "keyboard" } } } },
+        { "if": { "required": ["leds"] }, "then": { "properties": { "type": { "enum": ["strip", "matrix", "point"] } } } },
+        { "if": { "required": ["columns"] }, "then": { "properties": { "type": { "const": "matrix" } } } },
+        { "if": { "required": ["rows"] }, "then": { "properties": { "type": { "enum": ["matrix", "keyboard"] } } } },
+        { "if": { "properties": { "id": { "const": "keyboard" } }, "required": ["id"] }, "then": { "properties": { "type": { "const": "keyboard" } } } },
+        { "if": { "properties": { "id": { "const": "bar" } }, "required": ["id"] }, "then": { "properties": { "type": { "enum": ["strip", "matrix"] } } } },
+        { "if": { "properties": { "id": { "const": "logo" } }, "required": ["id"] }, "then": { "properties": { "type": { "const": "point" } } } },
+        { "if": { "required": ["lights"] }, "then": { "required": ["image"], "properties": { "type": { "const": "point" } } } },
+        { "if": { "required": ["imageSize"] }, "then": { "required": ["image"] } },
+        { "if": { "required": ["print"] }, "then": { "properties": { "type": { "const": "keyboard" } } } },
+        { "if": { "required": ["drawing"] }, "then": { "properties": { "type": { "enum": ["keyboard", "point"] } } } },
+        { "if": { "required": ["segments"] }, "then": { "properties": { "type": { "const": "strip" } } } },
+        { "if": { "required": ["squareSize"] }, "then": { "properties": { "type": { "const": "strip" } } } },
+        { "if": { "required": ["edge"] }, "then": { "properties": { "type": { "const": "strip" } } } },
+        { "if": { "required": ["look"] }, "then": { "properties": { "type": { "enum": ["strip", "point"] } } } },
+        { "if": { "required": ["look"], "properties": { "type": { "const": "point" } } }, "then": { "not": { "anyOf": [ { "required": ["image"] }, { "required": ["drawing"] } ] }, "properties": { "look": { "const": "touchPad" } } } },
+        { "if": { "required": ["slats"] }, "then": { "required": ["look"], "properties": { "type": { "const": "strip" }, "look": { "const": "smooth" } } } }
+      ]
+    },
+    "ecSignal": {
+      "type": "object",
+      "required": ["address"],
+      "additionalProperties": false,
+      "properties": {
+        "address": { "$ref": "#/definitions/byteValue", "description": "The byte in EC RAM, 0x00..0xFF." },
+        "bit": { "type": "integer", "minimum": 0, "maximum": 7, "description": "A yes / no signal (coolerBoost, fnLock, ...): this bit of the byte. A number has none." },
+        "on": { "type": "integer", "enum": [0, 1], "description": "The bit's value when the signal is on (default 1); only with bit." },
+        "high": { "$ref": "#/definitions/byteValue", "description": "A number of two bytes: the address of its upper byte - the number is that byte * 256 + the one at address." },
+        "factor": { "type": "number", "minimum": -1000000, "maximum": 1000000, "not": { "const": 0 }, "description": "A number's reading is the number times this (a byte in tenths of a volt: 0.1)." },
+        "inverse": { "type": "boolean", "description": "The reading is factor divided by the number, in place of times it (a fan's turns a minute from the time one turn takes); the number 0 is no reading then." },
+        "offset": { "type": "number", "minimum": -1000000, "maximum": 1000000, "description": "Added last (a byte that counts from 40 °C: 40)." },
+        "unit": { "type": "string" },
+        "valid": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 65535 }, "minItems": 2, "maxItems": 2, "description": "[min, max], the first not above the second: a byte - with high, a number of two - outside is no reading. Before factor and offset." },
+        "max": { "type": "number", "minimum": -1000000, "maximum": 1000000, "description": "The reading is capped there (a fan speed in per cent); a whole number 0..255 for a byte that is the reading as it is." },
+        "with": { "$ref": "#/definitions/byteValue", "description": "The second byte an enumerated signal compares (its address)." },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["value", "name"],
+            "additionalProperties": false,
+            "properties": { "value": { "$ref": "#/definitions/byteValue" }, "with": { "$ref": "#/definitions/byteValue", "description": "The byte at the signal's with address that goes with this value (only when the signal has a with address)." }, "name": { "type": "string", "description": "The id of a value the map's driver declares for the signal (its package.json \"values\": msi-ec's extreme, balanced, silent, superBattery), or that the reading's own entry of \"readings\" has." } }
+          },
+          "description": "An enumerated signal (the performance mode, scenario) or a reading of the kind \"choice\": the first entry whose value (and second byte) matches gives the value."
+        },
+        "event": { "type": "string", "pattern": "^0x[0-9a-fA-F]{1,8}$", "description": "fnLock only: the MSI_Event code that says the Fn lock changed (it is read again 150 ms later), 32 bits at most. The msi-ec driver acts on no other signal's event." },
+        "verified": { "type": "boolean", "description": "Checked on a machine of this firmware." }
+      },
+      "dependencies": { "on": ["bit"], "inverse": ["factor"] },
+      "allOf": [
+        { "if": { "not": { "required": ["high"] } }, "then": { "properties": { "valid": { "items": { "maximum": 255 } } } } },
+        { "if": { "not": { "anyOf": [ { "required": ["high"] }, { "required": ["factor"] }, { "required": ["offset"] }, { "required": ["inverse"] } ] } }, "then": { "properties": { "max": { "type": "integer", "minimum": 0, "maximum": 255 } } } }
+      ]
+    }
+  }
+}

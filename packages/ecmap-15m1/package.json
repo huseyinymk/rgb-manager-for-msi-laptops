@@ -1,0 +1,30 @@
+{
+  "id": "ecmap-15m1",
+  "type": "ecMap",
+  "name": "MSI EC 15M1 (Raider GE68 HX)",
+  "names": { "tr": "MSI EC 15M1 (Raider GE68 HX)" },
+  "version": "1.0.6",
+  "author": "Hüseyin Yamakoğlu <huseyin@yamakoglu.com>",
+  "license": "GPL-3.0-only",
+  "requires": { "driver": "msi-ec", "minVersion": "1.0.0" },
+  "firmware": ["15M1"],
+  "description": "EC firmware family 15M1 (Raider GE68 HX). 0x68 = CPU temperature, 0x71 = the CPU fan's speed, the same for the GPU at 0x80 and 0x89; 0x98 bit 7 = Cooler Boost; 0xD2 and 0xD4 = the performance scenario (shift mode and fan mode); 0xD9 bit 1 = Fn lock, and MSI_Event 0x22005C follows every Fn+Esc. The firmware text is 15M1, wider than the family 15M1IMS, on purpose: the sensors are read on every 15M1 firmware, and the Fn lock with them. The two yes / no signals take the bytes 0..254 (valid): a 0xFF, which a sleeping controller may answer, is no reading.",
+  "signals": {
+    "cpuTemp": { "address": "0x68", "unit": "°C", "valid": [1, 120], "verified": true },
+    "gpuTemp": { "address": "0x80", "unit": "°C", "valid": [0, 120], "verified": true },
+    "cpuFan": { "address": "0x71", "unit": "%", "max": 100, "verified": true },
+    "gpuFan": { "address": "0x89", "unit": "%", "max": 100, "verified": true },
+    "coolerBoost": { "address": "0x98", "bit": 7, "valid": [0, 254], "verified": true },
+    "scenario": {
+      "address": "0xD2", "with": "0xD4", "verified": false,
+      "values": [
+        { "value": "0xC4", "name": "extreme" },
+        { "value": "0xC2", "name": "superBattery" },
+        { "value": "0xC1", "with": "0x1D", "name": "silent" },
+        { "value": "0xC1", "name": "balanced" },
+        { "value": "0xC0", "name": "balanced" }
+      ]
+    },
+    "fnLock": { "address": "0xD9", "bit": 1, "on": 1, "valid": [0, 254], "event": "0x22005C", "verified": true }
+  }
+}

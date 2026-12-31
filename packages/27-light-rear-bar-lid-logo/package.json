@@ -1,0 +1,26 @@
+{
+  "id": "27-light-rear-bar-lid-logo",
+  "type": "device",
+  "name": "RGB Rear Light Bar, 27 lights + Vent Light + Lid Logo",
+  "names": { "tr": "RGB Arka Işık Çubuğu, 27 ışık + Izgara Işığı + Kapak Logosu" },
+  "version": "1.2.2",
+  "author": "Hüseyin Yamakoğlu <huseyin@yamakoglu.com>",
+  "license": "GPL-3.0-only",
+  "requires": { "driver": "steelseries-alc", "minVersion": "1.5.0" },
+  "controllers": ["1038:1146", "1038:114F"],
+  "driverOptions": { "colorScale": [255, 255, 255] },
+  "generic": true,
+  "description": "The lights at the back of the Titan GT77 (USB 1038:1146 and 114F): the bar along the rear edge, 27 lights drawn as seen from behind, 26 the left one and 0 the right one, the light in the middle of the vent above it (27) and the lid's logo (28). \"colorScale\" lets every channel of the controller through; the color correction makes white look white. A wave's length is read in as many units as the bar has lights. The emblem (logo.json) is MSI's dragon, a trademark of Micro-Star International Co., Ltd.: it is not covered by the project's GPL-3.0 license, it is here only to show this laptop's own lid logo, and it will be removed if its owner asks (TRADEMARKS.md at the repository's root).",
+  "zones": [
+    { "id": "rear-bar", "type": "strip", "name": "RGB Rear Light Bar", "names": { "tr": "RGB Arka Işık Çubuğu" },
+      "words": { "label": "Rear light bar", "inSentence": "rear light bar", "tr": { "label": "Arka ışık çubuğu", "inSentence": "arka ışık çubuğu" } },
+      "size": [27, 1], "colorCorrection": { "r": 1, "g": 1, "b": 0.6 }, "leds": [26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0] },
+    { "id": "vent", "type": "point", "name": "RGB Vent Light", "names": { "tr": "RGB Izgara Işığı" },
+      "words": { "label": "Vent light", "inSentence": "vent light", "tr": { "label": "Izgara ışığı", "inSentence": "ızgara ışığı" } },
+      "size": [1, 1], "colorCorrection": { "r": 1, "g": 1, "b": 0.6 }, "leds": [27] },
+    { "id": "logo", "type": "point", "name": "RGB Lid Logo", "names": { "tr": "RGB Kapak Logosu" },
+      "words": { "label": "Lid logo", "inSentence": "lid logo", "tr": { "label": "Kapak logosu", "inSentence": "kapak logosu" } },
+      "size": [1, 1], "colorCorrection": { "r": 1, "g": 1, "b": 0.6 }, "drawing": "logo.json", "leds": [28] }
+  ],
+  "check": ["rear-bar:0", "rear-bar:26", "vent:27", "logo:28"]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "msi-keyboard-light",
+  "type": "lightDriver",
+  "name": "MSI keyboard light without RGB",
+  "names": { "tr": "MSI RGB'siz klavye ışığı" },
+  "version": "1.0.3",
+  "author": "Hüseyin Yamakoğlu <huseyin@yamakoglu.com>",
+  "license": "GPL-3.0-only",
+  "requires": { "library": "msi-acpi", "minVersion": "1.0.0" },
+  "candidateLeds": "0x01-0x01",
+  "notBeside": "keyboard",
+  "kernelLights": ["msiacpi::kbd_backlight"],
+  "reasons": {
+    "The light of this keyboard needs administrator rights: Windows opens MSI's channel to it to administrators only.": { "tr": "Bu klavyenin ışığı yönetici hakları gerektirir: Windows, MSI'ın ona giden kanalını yalnızca yöneticilere açar." }
+  },
+  "description": "The keyboards of MSI laptops that shine in one color of their own - white, red or blue -: the laptop's embedded controller drives the light, and its brightness has three levels and off. Windows: the byte 0xD3 of the controller (Set_Data of MSI's ACPI-WMI channel, administrator rights), on the boards that have it there and with version 2 of the channel or later; nothing else is written. The older boards that keep it at 0xF3 are not lit on Windows yet. Linux: the light the kernel shows (/sys/class/leds/msiacpi::kbd_backlight), old boards and new ones. Left out where the laptop has an RGB keyboard. LED id 1 = the keyboard."
+}

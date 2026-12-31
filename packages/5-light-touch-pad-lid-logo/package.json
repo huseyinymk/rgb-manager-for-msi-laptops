@@ -1,0 +1,23 @@
+{
+  "id": "5-light-touch-pad-lid-logo",
+  "type": "device",
+  "name": "RGB Touch Pad, 5 lights + Lid Logo",
+  "names": { "tr": "RGB Dokunmatik Yüzey, 5 ışık + Kapak Logosu" },
+  "version": "1.4.3",
+  "author": "Hüseyin Yamakoğlu <huseyin@yamakoglu.com>",
+  "license": "GPL-3.0-only",
+  "requires": { "driver": "steelseries-alc", "minVersion": "1.5.0" },
+  "controllers": ["1038:115B", "1038:1169"],
+  "driverOptions": { "colorScale": [255, 255, 255] },
+  "generic": true,
+  "description": "The lights of the touch pad and the lid's logo of the Titan 18 HX (USB 1038:115B) and its Dragon Edition (1169): the touch pad's five are 0 to 4, one below the other, 0 the farthest from you, and the logo is 5. \"colorScale\" lets every channel of the controller through; these lights need no color correction. The lighting stays in the controller's memory and can play from it (the steelseries-alc driver). The emblem (logo.json) is MSI's dragon, a trademark of Micro-Star International Co., Ltd.: it is not covered by the project's GPL-3.0 license, it is here only to show this laptop's own lid logo, and it will be removed if its owner asks (TRADEMARKS.md at the repository's root).",
+  "zones": [
+    { "id": "touch-pad", "type": "strip", "name": "RGB Touch Pad", "names": { "tr": "RGB Dokunmatik Yüzey" },
+      "words": { "label": "Touch pad", "inSentence": "touch pad", "tr": { "label": "Dokunmatik yüzey", "inSentence": "dokunmatik yüzey" } },
+      "size": [1, 5], "look": "touchPad", "leds": [{ "led": 0, "x": 0.5, "y": 0.5 }, { "led": 1, "x": 0.5, "y": 1.5 }, { "led": 2, "x": 0.5, "y": 2.5 }, { "led": 3, "x": 0.5, "y": 3.5 }, { "led": 4, "x": 0.5, "y": 4.5 }] },
+    { "id": "logo", "type": "point", "name": "RGB Lid Logo", "names": { "tr": "RGB Kapak Logosu" },
+      "words": { "label": "Lid logo", "inSentence": "lid logo", "tr": { "label": "Kapak logosu", "inSentence": "kapak logosu" } },
+      "size": [1, 1], "drawing": "logo.json", "lid": { "x": 0.5, "y": 0.299, "height": 0.178 }, "leds": [5] }
+  ],
+  "check": ["touch-pad:0", "touch-pad:4", "logo:5"]
+}

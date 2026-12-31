@@ -1,0 +1,2 @@
+# Keep every file byte for byte as it is: the sources are LF, the language packs (languages/*.json) are CRLF on purpose.
+* -text

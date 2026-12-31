@@ -1,0 +1,40 @@
+<!--
+  RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
+  Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+
+  This file is part of RGB Manager for MSI Laptops.
+
+  RGB Manager for MSI Laptops is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, version 3.
+
+  RGB Manager for MSI Laptops is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with RGB Manager for MSI Laptops.  If not, see <https://www.gnu.org/licenses/>.
+
+  SPDX-License-Identifier: GPL-3.0-only
+-->
+<Project>
+  <!-- what every project of the repository has in common: the app, its self-tests, the guides' example drivers -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <!-- no file a library has for the .NET Framework alone: SkiaSharp's bring the native files of every system with them (a build from nothing made three files, not the one exe) -->
+    <DisableImplicitAssetTargetFallback>true</DisableImplicitAssetTargetFallback>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NoWarn>CS8981;CS1701;CS1702;CS0419;CS1591;CA1416;SYSLIB0003;SYSLIB0014;SYSLIB0054</NoWarn>
+    <!-- code nothing uses stops the build: a variable or a private member never used, code that can never run;
+         so does a member that hides one it inherits (CS0108) -->
+    <WarningsAsErrors>CS0067;CS0108;CS0162;CS0168;CS0169;CS0219;CS0414;CS0649</WarningsAsErrors>
+    <!-- several projects stand in one folder: each has an obj and a bin of its own -->
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)obj/$(MSBuildProjectName)/</BaseIntermediateOutputPath>
+    <OutputPath>$(MSBuildThisFileDirectory)bin/$(MSBuildProjectName)/</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+</Project>

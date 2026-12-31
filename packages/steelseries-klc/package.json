@@ -1,0 +1,14 @@
+{
+  "id": "steelseries-klc",
+  "type": "lightDriver",
+  "name": "SteelSeries KLC (per-key keyboard controller)",
+  "names": { "tr": "SteelSeries KLC (tuş başına klavye denetleyicisi)" },
+  "version": "1.5.6",
+  "author": "Hüseyin Yamakoğlu <huseyin@yamakoglu.com>",
+  "license": "GPL-3.0-only",
+  "requires": { "library": "steelseries-common", "minVersion": "1.8.0" },
+  "match": [ { "vid": "1038", "pid": "1122", "interface": 0, "featureReport": 525, "outputReport": 65, "tested": true }, { "vid": "1038", "pid": "113A", "interface": 0, "featureReport": 525, "outputReport": 65 }, { "vid": "1038", "pid": "1167", "interface": 0, "featureReport": 525, "outputReport": 65 } ],
+  "candidateLeds": "0x00-0xFF",
+  "ledIds": "usage",
+  "description": "The per-key RGB keyboard of MSI laptops with a SteelSeries keyboard: USB 1038:1122 (Raider GE68 HX and others), 1038:113A (GE76 Raider, Raider GE68HX 13V, laptops other brands sell on MSI's chassis) and 1038:1167 (Raider 16 Max HX), whose light bar and lid logo are LEDs of the same controller, 0x8C to 0x91 (package steelseries-per-key-rgb-keyboard-15th-version). Volatile frames, a color table of 113 key ids in the controller's memory and of any light beside them that the laptop's package names (the Titan GT77's Cherry logo, 0xE8), 18 in-device programs, in-device key reaction."
+}

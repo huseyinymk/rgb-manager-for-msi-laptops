@@ -1,0 +1,31 @@
+{
+  "id": "msi-ec-linux",
+  "type": "signalDriver",
+  "name": "MSI embedded controller on Linux (read-only)",
+  "names": { "tr": "Linux'ta MSI gömülü denetleyici (salt okunur)" },
+  "version": "1.0.6",
+  "author": "Hüseyin Yamakoğlu <huseyin@yamakoglu.com>",
+  "license": "GPL-3.0-only",
+  "description": "Temperatures, fan speeds, Cooler Boost, the power mode, the fan mode, Super Battery and the webcam's switch of MSI laptops, READ from the files of the msi-ec kernel driver (/sys/devices/platform/msi-ec; github.com/BeardOverflow/msi-ec), which a Linux computer has once that driver is installed and knows the laptop's firmware. Nothing is ever written. Linux alone: on Windows the msi-ec package reads the same controller. The power mode is the controller's shift mode, named as the kernel driver names it.",
+  "values": {
+    "scenario": [
+      { "id": "eco", "name": "Eco", "names": { "tr": "Eko" }, "color": "#1e8c1e" },
+      { "id": "comfort", "name": "Comfort", "names": { "tr": "Konfor" }, "color": "#ffe0b0" },
+      { "id": "sport", "name": "Sport", "names": { "tr": "Spor" }, "color": "#ff9a1e" },
+      { "id": "turbo", "name": "Turbo", "names": { "tr": "Turbo" }, "color": "#ff1e1e" }
+    ]
+  },
+  "readings": {
+    "fanMode": { "kind": "choice", "name": "Fan mode", "names": { "tr": "Fan modu" }, "values": [
+      { "id": "auto", "name": "Auto", "names": { "tr": "Otomatik" } },
+      { "id": "silent", "name": "Silent", "names": { "tr": "Sessiz" } },
+      { "id": "basic", "name": "Basic", "names": { "tr": "Temel" } },
+      { "id": "advanced", "name": "Advanced", "names": { "tr": "Gelişmiş" } }
+    ] },
+    "superBattery": { "kind": "yesNo", "name": "Super Battery", "names": { "tr": "Süper Pil" } },
+    "webcamOn": { "kind": "yesNo", "name": "Webcam switched on", "names": { "tr": "Web kamerası açık" } }
+  },
+  "reasons": {
+    "The msi-ec kernel driver is not loaded: it gives these readings once it is installed and knows this laptop (github.com/BeardOverflow/msi-ec).": { "tr": "msi-ec çekirdek sürücüsü yüklü değil: kurulup bu laptopu tanıdığında bu okumaları verir (github.com/BeardOverflow/msi-ec)." }
+  }
+}

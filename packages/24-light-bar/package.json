@@ -1,0 +1,20 @@
+{
+  "id": "24-light-bar",
+  "type": "device",
+  "name": "RGB Lid Lights, 24 lights",
+  "names": { "tr": "RGB Kapak Işıkları, 24 ışık" },
+  "version": "1.1.3",
+  "author": "Hüseyin Yamakoğlu <huseyin@yamakoglu.com>",
+  "license": "GPL-3.0-only",
+  "requires": { "driver": "steelseries-alc", "minVersion": "1.5.0" },
+  "controllers": ["1038:1124"],
+  "driverOptions": { "colorScale": [255, 255, 255] },
+  "generic": true,
+  "description": "The lights of the lid's back of the GE63 and GE73 Raider (USB 1038:1124): 24 in two lines like wings, drawn as seen from behind - 0 to 7 up the left diagonal, 8 to 11 along the top to the left, 12 to 23 the same on the right. \"colorScale\" lets every channel of the controller through; the color correction makes white look white.",
+  "zones": [
+    { "id": "lid", "type": "strip", "name": "RGB Lid Lights", "names": { "tr": "RGB Kapak Işıkları" },
+      "words": { "label": "Lid lights", "inSentence": "lid lights", "tr": { "label": "Kapak ışıkları", "inSentence": "kapak ışıkları" } },
+      "size": [20, 9], "colorCorrection": { "r": 1, "g": 1, "b": 0.6 }, "leds": [{ "led": 0, "x": 2.5, "y": 8.5 }, { "led": 1, "x": 3.5, "y": 7.5 }, { "led": 2, "x": 4.5, "y": 6.5 }, { "led": 3, "x": 5.5, "y": 5.5 }, { "led": 4, "x": 6.5, "y": 4.5 }, { "led": 5, "x": 7.5, "y": 3.5 }, { "led": 6, "x": 8.5, "y": 2.5 }, { "led": 7, "x": 9.5, "y": 1.5 }, { "led": 8, "x": 7.5, "y": 0.5 }, { "led": 9, "x": 4.5, "y": 0.5 }, { "led": 10, "x": 1.5, "y": 0.5 }, { "led": 11, "x": 0.5, "y": 0.5 }, { "led": 12, "x": 17.5, "y": 8.5 }, { "led": 13, "x": 16.5, "y": 7.5 }, { "led": 14, "x": 15.5, "y": 6.5 }, { "led": 15, "x": 14.5, "y": 5.5 }, { "led": 16, "x": 13.5, "y": 4.5 }, { "led": 17, "x": 12.5, "y": 3.5 }, { "led": 18, "x": 11.5, "y": 2.5 }, { "led": 19, "x": 10.5, "y": 1.5 }, { "led": 20, "x": 12.5, "y": 0.5 }, { "led": 21, "x": 15.5, "y": 0.5 }, { "led": 22, "x": 18.5, "y": 0.5 }, { "led": 23, "x": 19.5, "y": 0.5 }] }
+  ],
+  "check": ["lid:0", "lid:7", "lid:12", "lid:23"]
+}
