@@ -1,5 +1,5 @@
 // RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of RGB Manager for MSI Laptops.
 //
@@ -30,8 +30,7 @@ namespace RgbManagerForMsiLaptops.App
     /// Which program is in front and which one asks for attention, as a desktop on an X display tells
     /// it (the freedesktop rules every window manager keeps: _NET_ACTIVE_WINDOW, _NET_WM_STATE_DEMANDS_ATTENTION). On Wayland
     /// the desktop tells it of the programs that run through XWayland alone - most games do -; another one in front is told
-    /// as a program without a name, so that a rule's profile goes when its game does. Run in Ubuntu under WSL alone, on a
-    /// Linux laptop not yet.
+    /// as a program without a name, so that a rule's profile goes when its game does.
     /// </summary>
     [SupportedOSPlatform("linux")]
     sealed class X11Desktop : IDisposable

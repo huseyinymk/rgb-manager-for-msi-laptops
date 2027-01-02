@@ -131,7 +131,7 @@ möchten, lesen Sie [die Anleitungen](../../docs/guides/README.md).
 
 ## Lizenz
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 Freie Software unter der Lizenz [GPL-3.0-only](../../LICENSE), ohne jede Gewährleistung. Lizenzen der Bibliotheken:
 [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)

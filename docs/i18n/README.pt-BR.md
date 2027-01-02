@@ -130,7 +130,7 @@ Para adicionar um notebook, escrever um driver, melhorar uma tradução ou compi
 
 ## Licença
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 Software livre sob a licença [GPL-3.0-only](../../LICENSE), sem nenhuma garantia. Licenças das bibliotecas:
 [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)

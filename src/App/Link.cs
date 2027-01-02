@@ -1,5 +1,5 @@
 // RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of RGB Manager for MSI Laptops.
 //
@@ -63,9 +63,30 @@ namespace RgbManagerForMsiLaptops.App
             moved = null;
             if (said == null || Same(said, known)) return known;
             if (Same(said, _own)) return _own;   // back where it was
+            if (Followed(s, said)) return said;
             moved = said;
             return known;
         }
+
+        /// <summary>An address in the repository that the user confirmed for another link of the same one: that question is asked once.</summary>
+        bool Followed(AppSettings s, string said)
+        {
+            string own = Repository(_own), to = Repository(said), confirmed;
+            if (s == null || own == null || to == null) return false;
+            foreach (Link l in All)
+                if (Same(Repository(l._own) ?? "", own) && s.MovedLinks.TryGetValue(l.Name, out confirmed) && Same(Repository(confirmed) ?? "", to)) return true;
+            return false;
+        }
+
+        /// <summary>"user/repository" of a page on GitHub or of what programs ask there; null: the address is of no repository, or has an encoded character, behind which a way out of it could be.</summary>
+        static string Repository(string address)
+        {
+            Match m = InRepository.Match(address);
+            return m.Success ? m.Groups[1].Value : null;
+        }
+
+        /// <summary>The address on the developer's own server, which leads to wherever this one is.</summary>
+        public string Lasting { get { return Server + Name; } }
 
         /// <summary>The address the server names; null: it did not answer, or named none that Address takes.</summary>
         string Ask()
@@ -84,6 +105,7 @@ namespace RgbManagerForMsiLaptops.App
             catch (Exception ex) when (ex is HttpRequestException || ex is TaskCanceledException || ex is InvalidOperationException || ex is IOException) { return null; }
         }
 
+        static readonly Regex InRepository = new Regex("^https://(?:github[.]com|api[.]github[.]com/repos)/([A-Za-z0-9-]+/[A-Za-z0-9._-]+)(?:[/?#][^%]*)?$", RegexOptions.CultureInvariant);
         static readonly Regex Plain = new Regex("^https://[A-Za-z0-9.-]+(:[0-9]+)?([/?#]|$)", RegexOptions.CultureInvariant), Quiet = new Regex("^[A-Za-z0-9._~:/?#&=%+,@-]+$", RegexOptions.CultureInvariant);
 
         /// <summary>An address the app would go to: encrypted, and one that reads as what it is - no name before the host, no letters of another script that look like ours -, short enough to be shown whole, and with nothing in it that a terminal would run ("rmfml links" shows it in a command). null: it is none.</summary>

@@ -1,5 +1,5 @@
 // RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of RGB Manager for MSI Laptops.
 //
@@ -97,15 +97,16 @@ namespace RgbManagerForMsiLaptops.Core
         /// <summary>The /sys folder of the USB interface a hidraw device belongs to, or null (Bluetooth, I2C).</summary>
         static string UsbInterface(string name)
         {
-            // /sys/class/hidraw/hidraw3/device -> …/1-7/1-7:1.0/0003:1038:1122.0001
-            FileSystemInfo target = new DirectoryInfo(Class + "/" + name + "/device").ResolveLinkTarget(true);
-            string parent = target != null ? Path.GetDirectoryName(target.FullName) : null;
+            // /sys/class/hidraw/hidraw3 -> …/1-7/1-7:1.0/0003:1038:1122.0001/hidraw/hidraw3. Not by the "device" in it: that link
+            // goes up ("../../../…"), and .NET takes the ".." off the path it was asked by, which is not where the folder is.
+            FileSystemInfo target = new DirectoryInfo(Class + "/" + name).ResolveLinkTarget(true);
+            string parent = target != null ? Path.GetFullPath(target.FullName + "/../../..") : null;
             return parent != null && File.Exists(parent + "/bInterfaceNumber") ? parent : null;
         }
 
         static List<HidDescriptor> Descriptor(string name)
         {
-            try { return HidDescriptor.Read(File.ReadAllBytes(Class + "/" + name + "/device/report_descriptor")); }
+            try { return HidDescriptor.Read(Libc.Bytes(Class + "/" + name + "/device/report_descriptor")); }
             catch (Exception) { return new List<HidDescriptor>(); }
         }
 
@@ -162,11 +163,25 @@ namespace RgbManagerForMsiLaptops.Core
 
         // ------------------------------------------------------------------ the reports
 
-        public override HidHandle Open(string path, out int error)
+        /// <summary>
+        /// The device file of a path, opened: a number below 0 for none. The kernel gives the number of a device that went to
+        /// the next one that comes, so the file is the path's only while the ids behind it are: two controllers that came back
+        /// from a sleep in another order would get each other's reports. An open file keeps its number, so it is looked at then.
+        /// </summary>
+        static int OpenFile(string path, int how, out int error)
         {
             string name;
-            int fd = Libc.open(FileOf(path, out name), Libc.O_RDWR | Libc.O_CLOEXEC);
+            int fd = Libc.open(FileOf(path, out name), how | Libc.O_CLOEXEC), at = path.IndexOf('#'), end = path.IndexOf("&col", StringComparison.Ordinal);
             error = fd < 0 ? Marshal.GetLastPInvokeError() : 0;
+            if (fd < 0 || at < 0 || Marks(name) == path.Substring(at, (end < 0 ? path.Length : end) - at)) return fd;
+            Libc.close(fd);
+            error = Libc.ENODEV;
+            return -1;
+        }
+
+        public override HidHandle Open(string path, out int error)
+        {
+            int fd = OpenFile(path, Libc.O_RDWR, out error);
             return fd < 0 ? null : new Handle(fd, CollectionOf(path));
         }
 
@@ -228,9 +243,7 @@ namespace RgbManagerForMsiLaptops.Core
 
         public override IDisposable Listen(string path, int length, Action<byte[]> report, Action ended, out int error)
         {
-            string name;
-            int fd = Libc.open(FileOf(path, out name), Libc.O_RDONLY | Libc.O_NONBLOCK | Libc.O_CLOEXEC);
-            error = fd < 0 ? Marshal.GetLastPInvokeError() : 0;
+            int fd = OpenFile(path, Libc.O_RDONLY | Libc.O_NONBLOCK, out error);
             if (fd < 0) return null;
             HidDescriptor c = CollectionOf(path);
             return new Input(fd, c != null && c.Numbered, length, report, ended);

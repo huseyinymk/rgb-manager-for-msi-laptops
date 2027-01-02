@@ -121,7 +121,7 @@ rmfml brightness 40
 
 ## ライセンス
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 [GPL-3.0-only](../../LICENSE) ライセンスの自由ソフトウェアです。いかなる保証もありません。ライブラリのライセンス：[THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)
 

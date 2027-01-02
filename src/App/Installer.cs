@@ -1,5 +1,5 @@
 // RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of RGB Manager for MSI Laptops.
 //
@@ -82,7 +82,7 @@ namespace RgbManagerForMsiLaptops.App
         /// The version of this build: the exe's file version (build.ps1 reads it from here), the Apps entry and About
         /// show it, and an installed copy offers a build with a higher one as "Update to X" (AvailableUpdateVersion).
         /// </summary>
-        public const string Version = "1.0.0";
+        public const string Version = "1.0.1";
         /// <summary>
         /// The day this exe was built - its file's time - as the About card and the installer window
         /// write it: dd.MM.yyyy; "" when it cannot be read.
@@ -101,7 +101,7 @@ namespace RgbManagerForMsiLaptops.App
         /// released versions - a new one is added, the old ones stay.
         /// </summary>
         public const string DeveloperName = "Hüseyin Yamakoğlu";
-        const string CopyrightYears = "2026";
+        const string CopyrightYears = "2026, 2027";
         public const string Copyright = "Copyright © " + CopyrightYears + " " + DeveloperName;
         /// <summary>The license, in the line under the copyright; its whole text, the disclaimer of warranty in it, is behind the About card's "License".</summary>
         public static string Licensed { get { return L.T("Licensed under the GNU GPL 3.0"); } }

@@ -1,5 +1,5 @@
 // RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of RGB Manager for MSI Laptops.
 //
@@ -190,6 +190,8 @@ namespace RgbManagerForMsiLaptops.App
         public event Action AnimationsChanged;
         /// <summary>Raised after a settings change made by the app itself (hotkey / command / schedule), so the pages refresh.</summary>
         public event Action SettingsChanged;
+        /// <summary>What the system refused of the hotkeys, in words for the user ("" for nothing): SystemWatch's.</summary>
+        public Func<string> HotkeyNote = () => "";
 
         /// <summary>Marshals an action to the UI thread (set by MainForm; one that comes before the window's handle waits for it). Null before the window is made: the action runs inline.</summary>
         public Action<Action> UiInvoke;
@@ -203,7 +205,7 @@ namespace RgbManagerForMsiLaptops.App
             ShortcutGuideEffect.KeyOfLetter = KeyLayouts.KeyOfLetter; ShortcutGuideEffect.Layout = KeyLayouts.InFront;
             _store.NameOrder = L.Compare;   // the lists of profiles and animations in the language's order, as the effect list
             if (UiTest.Enabled) { if (!UiTest.InTerminal) _store.Settings.SetupDone = true; _store.Settings.LivePreview = true; }   // --ui-shots: fresh temporary data, straight to the pages
-            _store.Log("---- application start ---- (" + (DevRun.Enabled ? "development run (--dev)" : Installer.RunningInstalled ? "installed copy" : "test copy") + ", v" + Installer.Version + ", data: " + _store.DataDir + ", language: " + (L.Code.Length == 0 ? "en" : L.Code) + ")");
+            _store.Log("---- application start ---- (" + (DevRun.Enabled ? "development run (--dev)" : Updates.Installed ? "installed copy" : "test copy") + ", v" + Installer.Version + ", data: " + _store.DataDir + ", language: " + (L.Code.Length == 0 ? "en" : L.Code) + ")");
 
             // no effect plug-ins any more: until then every *.dll in the data folder's plugins folder was loaded
             // here as effects - a second, undocumented way of bringing code into the app beside the drivers, which come
@@ -926,7 +928,7 @@ namespace RgbManagerForMsiLaptops.App
         public bool SessionEnding { get { lock (_lock) return _sessionEnding; } }
 
         /// <summary>The words of a refusal while the session ends, for the log and the command's "ERR" reply (English, as both are).</summary>
-        const string SessionEndingText = "Windows is ending the session";
+        static readonly string SessionEndingText = OperatingSystem.IsWindows() ? "Windows is ending the session" : "the computer is shutting down";
 
         /// <summary>
         /// Applies the next / previous profile in list order (hotkeys, tray, command line). false
@@ -2720,7 +2722,7 @@ namespace RgbManagerForMsiLaptops.App
                 // the labels of the set handed over here, not of the newest one.
                 // A set without the shutdown triggers at the end of a Windows session leaves the lights dark
                 // (RenderLoop.BeginSessionEnd): the line says so - "Triggers: none" read as the normal lighting being back
-                _store.Log("Triggers: " + (names.Count == 0 ? "none" : string.Join(", ", names.ToArray())) + (_loop.SessionEndDark ? " - Windows is ending the session: the lights stay dark" : ""));
+                _store.Log("Triggers: " + (names.Count == 0 ? "none" : string.Join(", ", names.ToArray())) + (_loop.SessionEndDark ? " - " + SessionEndingText + ": the lights stay dark" : ""));
                 if (enterOff) StartScreenOffHeartbeat();
                 else if (leaveOff) StopScreenOffHeartbeat();
                 return 2;
@@ -3398,7 +3400,7 @@ namespace RgbManagerForMsiLaptops.App
         /// </summary>
         public double BeginShutdownTriggers(string query)
         {
-            string head = "Session: Windows asks to end the session (" + query + "): ";
+            string head = "Session: " + (OperatingSystem.IsWindows() ? "Windows asks to end the session" : "the computer is shutting down") + " (" + query + "): ";
             try
             {
                 int count; bool again = false; double left = 0;
@@ -4265,7 +4267,7 @@ namespace RgbManagerForMsiLaptops.App
         public string DiagnosticsText()
         {
             var sb = new StringBuilder();
-            sb.AppendLine(Installer.AppName + " " + Installer.Version + (DevRun.Enabled ? " (development run, --dev)" : Installer.RunningInstalled ? " (installed)" : " (not the installed copy)") + ", language " + (L.Code.Length == 0 ? "en" : L.Code));
+            sb.AppendLine(Installer.AppName + " " + Installer.Version + (DevRun.Enabled ? " (development run, --dev)" : Updates.Installed ? " (installed)" : " (not the installed copy)") + ", language " + (L.Code.Length == 0 ? "en" : L.Code));
             sb.AppendLine(System.Runtime.InteropServices.RuntimeInformation.OSDescription + ", .NET " + Environment.Version + ", " + (Environment.Is64BitProcess ? "x64" : "x86"));
             sb.AppendLine("Data: " + _store.DataDir);
             int battery; bool onAc; string trig;
@@ -4283,7 +4285,7 @@ namespace RgbManagerForMsiLaptops.App
                           + (string.IsNullOrEmpty(PageTransition.LastReport) ? "" : "; last transition - " + PageTransition.LastReport));
             sb.AppendLine(SamplersText());
             AppSettings s = Settings;
-            sb.AppendLine("Automation: rules " + (s.AppRulesEnabled ? "on" : "off") + " (" + s.AppRules.Count + "), schedule " + (s.ScheduleEnabled ? "on" : "off") + " (" + s.Schedule.Count + "), shuffle " + s.ShuffleMinutes + " min, language setting " + (string.IsNullOrEmpty(s.Language) ? "Windows'" : s.Language));   // "" follows Windows (L.Resolve)
+            sb.AppendLine("Automation: rules " + (s.AppRulesEnabled ? "on" : "off") + " (" + s.AppRules.Count + "), schedule " + (s.ScheduleEnabled ? "on" : "off") + " (" + s.Schedule.Count + "), shuffle " + s.ShuffleMinutes + " min, language setting " + (string.IsNullOrEmpty(s.Language) ? "the system's" : s.Language));   // "" follows the system (L.Resolve)
             sb.AppendLine(EffectsText());
             string others = OtherLightingSoftware.Running();
             // what the packages say of those programs, as the start's log line: they drive the same controllers
@@ -4416,7 +4418,7 @@ namespace RgbManagerForMsiLaptops.App
             try { if (_rescanTimer != null) _rescanTimer.Dispose(); } catch { }
             long session;
             lock (_lock) session = _sessionEnd != null ? _sessionEnd.ElapsedMilliseconds : -1;
-            _store.Log("Shutdown (" + mode + ")" + (session >= 0 ? ", " + session + " ms after WM_ENDSESSION" : ""));
+            _store.Log("Shutdown (" + mode + ")" + (session >= 0 ? ", " + session + " ms after the session's end" : ""));
             var sw = System.Diagnostics.Stopwatch.StartNew();
             try { _loop.Stop(mode); } catch (Exception ex) { _store.Log("Loop stop: " + ex.Message); }
             try { if (_watch != null) _watch.Dispose(); } catch { }

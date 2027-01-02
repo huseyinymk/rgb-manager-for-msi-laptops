@@ -129,7 +129,7 @@ Noutbuk əlavə etmək, drayver yazmaq, tərcüməni yaxşılaşdırmaq və ya t
 
 ## Lisenziya
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 [GPL-3.0-only](../../LICENSE) lisenziyası ilə yayılan azad proqramdır, heç bir zəmanət verilmir. Kitabxanaların
 lisenziyaları: [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)

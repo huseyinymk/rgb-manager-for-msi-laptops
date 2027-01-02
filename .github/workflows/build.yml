@@ -1,5 +1,5 @@
 # RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
-# Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+# Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 #
 # This file is part of RGB Manager for MSI Laptops.
 #
@@ -100,8 +100,11 @@ jobs:
           v="${GITHUB_REF_NAME#v}"
           [ "$(dpkg-deb -f rgb-manager-for-msi-laptops_debian_amd64.deb Version)" = "$v" ]
           ls rgb-manager-for-msi-laptops_windows.exe rgb-manager-for-msi-laptops_arch_x86_64.pkg.tar.gz rgb-manager-for-msi-laptops_linux_x64.tar.gz
-          # its part of the changelog, whose links are the repository's files; nothing written there: no release
+          # its part of the changelog, whose links are the repository's files; nothing written there: no release. GitHub
+          # shows each line end of a release's text, so a wrapped line is joined to the one before it
           awk -v h="## [$v]" 'index($0, h) == 1 { on = 1; next } /^## |^\[[^]]*\]: / { on = 0 } on' ../CHANGELOG.md \
+            | awk '{ more = text && /[^ ]/ && !/^(#| *- )/; if (more) sub(/^ */, " "); else if (NR > 1) print ""
+                     printf "%s", $0; text = /[^ ]/ && !/^#/ } END { print "" }' \
             | sed "s#](docs/#]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/docs/#g" > ../notes.md
           grep -q '[^[:space:]]' ../notes.md
           gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "RGB Manager for MSI Laptops $v" --notes-file ../notes.md rgb-manager-for-msi-laptops_*

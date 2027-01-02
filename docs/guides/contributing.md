@@ -48,10 +48,12 @@ same license ([License](#license)). The rest of this page is for you: how the co
    It runs every check and self-test first and makes no exe while one fails. A fault you find gets a test that fails
    with it, before it is fixed: the next build then knows it too. While you work, run the one you need by itself
    (`build\check.ps1 -All`, `tools\loop-selftest.ps1 <a section>`, `tools\effect-selftest.ps1`,
-   `tools\golden-trace.ps1 compare`), or build with `-NoTests`.
-   A change of the Linux side: `build\build.ps1 -Linux` makes the three packages beside the exe (on Linux: `dotnet run
-   --project build/linux`), and `bash tools/linux-try.sh <the package>` as root in a virtual machine or WSL tries one as
-   a new account without a desktop: the `.deb` on a Debian, `.pkg.tar.gz` on an Arch, `_linux_x64.tar.gz` on any.
+   `tools\golden-trace.ps1 compare`), or build with `-NoTests`. A change of the Linux side: `build\build.ps1 -Linux`
+   makes the three packages beside the exe (on Linux: `dotnet run --project build/linux`), and `bash
+   tools/linux-try.sh <the package>` as root in a virtual machine or WSL tries one as a new account without a desktop:
+   the `.deb` on a Debian, `.pkg.tar.gz` on an Arch, `_linux_x64.tar.gz` on any. With the package installed, `python3
+   tools/linux-usb-try.py` plugs made-up controllers into the kernel (it needs the module `vhci_hcd`) and looks
+   whether the app finds them, lights them and hears their keys.
 
    The build checks every package with the app's own rules and stops with a plain sentence when one is broken. It
    also refuses a driver's namespace or a laptop model in `src/` (MODULAR): the engine and the app know no particular
@@ -230,9 +232,9 @@ case); its `_name` is the language's own name, which the list in Settings shows.
 
 ## License
 
-Copyright (C) 2026 Hüseyin Yamakoğlu. The project is open source under the GNU General Public License, version 3 only
-(`GPL-3.0-only`, [LICENSE](../../LICENSE)): you may use, change and pass on the app; whoever passes on a changed version
-gives its whole source code with it, under the same license. The libraries in the app keep their own licenses
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu. The project is open source under the GNU General Public License, version 3
+only (`GPL-3.0-only`, [LICENSE](../../LICENSE)): you may use, change and pass on the app; whoever passes on a changed
+version gives its whole source code with it, under the same license. The libraries in the app keep their own licenses
 ([THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)).
 
 The license does not cover other makers' trademarks: MSI's dragon emblem in

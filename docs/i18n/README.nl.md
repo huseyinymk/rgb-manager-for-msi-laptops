@@ -129,7 +129,7 @@ Wil je een laptop toevoegen, een stuurprogramma schrijven, een vertaling verbete
 
 ## Licentie
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 Vrije software onder de licentie [GPL-3.0-only](../../LICENSE), zonder enige garantie. Licenties van de bibliotheken:
 [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)

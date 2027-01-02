@@ -1,5 +1,5 @@
 // RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of RGB Manager for MSI Laptops.
 //
@@ -141,7 +141,7 @@ namespace RgbManagerForMsiLaptops.Ui
         IWindowHost _host;
         string _title = "";
         Size _minimum;
-        bool _closed, _framed, _resizable = true;
+        bool _closed, _framed, _opening, _resizable = true;
         Control _captured, _under, _pressed, _focused;
         Control _clicked; long _clickedAt; Point _clickedPlace;
         MouseButtons _buttons;
@@ -169,7 +169,17 @@ namespace RgbManagerForMsiLaptops.Ui
             OnLoad(EventArgs.Empty);
             FrameWanted();
         }
-        public void Show() { Open(); base.Visible = true; _host.Show(); OnShown(EventArgs.Empty); FrameWanted(); }
+        public void Show()
+        {
+            // asked once more while the system is still making the window (it hands over messages meanwhile): the first call shows it
+            if (_opening) return;
+            _opening = true;
+            try { Open(); } finally { _opening = false; }
+            base.Visible = true;
+            _host.Show();
+            OnShown(EventArgs.Empty);
+            FrameWanted();
+        }
         /// <summary>The window goes off the screen and stays what it is. What its pictures take of the memory is given back.</summary>
         public new void Hide()
         {

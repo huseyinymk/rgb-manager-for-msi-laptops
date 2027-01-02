@@ -1,5 +1,5 @@
 // RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of RGB Manager for MSI Laptops.
 //
@@ -211,6 +211,10 @@ namespace RgbManagerForMsiLaptops.App
 
         static string Clip(string s, int max) { return s == null ? "" : (s.Length > max ? s.Substring(0, max) : s); }
 
+        /// <summary>
+        /// Explorer's messages come in the middle of whatever this thread waits for, the making of the app's own window included:
+        /// what a click opens takes its turn after that (Application.Post).
+        /// </summary>
         bool Got(uint msg, IntPtr l)
         {
             if (msg == CallbackMessage)
@@ -219,17 +223,17 @@ namespace RgbManagerForMsiLaptops.App
                 {
                     case WM_LBUTTONUP:
                         if (_doubleClicked) _doubleClicked = false;   // (the click that ends a double click is not a second one)
-                        else RaiseActivated();
+                        else Ui.Application.Post(RaiseActivated);
                         break;
                     case WM_LBUTTONDBLCLK:
                         _doubleClicked = true;
-                        RaiseActivated();
+                        Ui.Application.Post(RaiseActivated);
                         break;
                     case WM_RBUTTONUP:
-                        ShowMenu();
+                        Ui.Application.Post(ShowMenu);
                         break;
                     case NIN_BALLOONUSERCLICK:
-                        if (_balloonClicked != null) _balloonClicked();
+                        if (_balloonClicked != null) Ui.Application.Post(_balloonClicked);
                         break;
                 }
                 return true;

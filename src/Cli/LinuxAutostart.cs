@@ -1,5 +1,5 @@
 // RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of RGB Manager for MSI Laptops.
 //
@@ -82,12 +82,18 @@ namespace RgbManagerForMsiLaptops.App
             if (on && !Desktop) return Do("systemctl", "--user", "--no-ask-password", "enable", Service) && Do("loginctl", "--no-ask-password", "enable-linger");
             try
             {
-                if (!on) { if (File.Exists(EntryPath)) File.Delete(EntryPath); return !ServiceIsOn || Do("systemctl", "--user", "--no-ask-password", "disable", Service); }
+                if (!on) { if (File.Exists(EntryPath)) Write(false); return !ServiceIsOn || Do("systemctl", "--user", "--no-ask-password", "disable", Service); }
                 Directory.CreateDirectory(Path.GetDirectoryName(EntryPath));
-                File.WriteAllText(EntryPath, "[Desktop Entry]\nType=Application\nName=" + Installer.AppName + "\nExec=" + Command + " start\nIcon=" + Installer.FileName + "\nTerminal=false\nX-GNOME-Autostart-enabled=true\n");
+                Write(true);
                 return true;
             }
             catch (Exception) { return false; }
+        }
+
+        /// <summary>The entry, on or off: off, it stays in the desktop's own list of startup apps and can be switched on there. GNOME has a word of its own for that.</summary>
+        static void Write(bool on)
+        {
+            File.WriteAllText(EntryPath, "[Desktop Entry]\nType=Application\nName=" + Installer.AppName + "\nExec=" + Command + " start\nIcon=" + Installer.FileName + "\nTerminal=false\n" + (on ? "" : "Hidden=true\n") + "X-GNOME-Autostart-enabled=" + (on ? "true" : "false") + "\n");
         }
     }
 }

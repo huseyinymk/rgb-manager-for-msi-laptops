@@ -132,7 +132,7 @@ rmfml brightness 40
 
 ## உரிமம்
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 [GPL-3.0-only](../../LICENSE) உரிமத்தின் கீழ் கட்டற்ற மென்பொருள்; எந்த உத்தரவாதமும் இல்லை. நூலகங்களின் உரிமங்கள்:
 [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)

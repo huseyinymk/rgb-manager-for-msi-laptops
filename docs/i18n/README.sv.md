@@ -129,7 +129,7 @@ Vill du lägga till en dator, skriva en drivrutin, förbättra en översättning
 
 ## Licens
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 Fri programvara under licensen [GPL-3.0-only](../../LICENSE), helt utan garanti. Bibliotekens licenser:
 [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)

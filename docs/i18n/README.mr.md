@@ -127,7 +127,7 @@ rmfml brightness 40
 
 ## परवाना
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 [GPL-3.0-only](../../LICENSE) परवान्याअंतर्गत मुक्त सॉफ्टवेअर, कोणत्याही हमीशिवाय. लायब्ररींचे परवाने:
 [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)

@@ -126,7 +126,7 @@ rmfml brightness 40
 
 ## 라이선스
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 [GPL-3.0-only](../../LICENSE) 라이선스를 따르는 자유 소프트웨어이며, 어떤 보증도 없습니다. 라이브러리 라이선스:
 [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)

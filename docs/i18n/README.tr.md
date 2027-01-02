@@ -131,7 +131,7 @@ Yeni bir laptop eklemek, sürücü yazmak, çeviriyi iyileştirmek ya da uygulam
 
 ## Lisans
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 [GPL-3.0-only](../../LICENSE) lisanslı özgür bir yazılımdır, hiçbir garanti verilmez. Kullanılan kütüphanelerin
 lisansları: [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)

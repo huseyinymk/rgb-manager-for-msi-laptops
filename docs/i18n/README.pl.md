@@ -130,7 +130,7 @@ Aby dodać laptopa, napisać sterownik, poprawić tłumaczenie albo samodzielnie
 
 ## Licencja
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 Wolne oprogramowanie na licencji [GPL-3.0-only](../../LICENSE), bez żadnej gwarancji. Licencje bibliotek:
 [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)

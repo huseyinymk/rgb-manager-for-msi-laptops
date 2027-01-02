@@ -1,5 +1,5 @@
 // RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of RGB Manager for MSI Laptops.
 //
@@ -546,7 +546,7 @@ namespace RgbManagerForMsiLaptops.App
             // the lights
             s = NewSection(L.T("Lighting")); s.OfLights = true;
             Explain.Set(s.Card, L.T("Lighting"), L.T("What the lights do by themselves."));
-            // what the controllers keep while the app is not running: written at Windows shutdown / log-off.
+            // what the controllers keep while the app is not running: written at a shutdown, and at a sign-out on Windows.
             // The text names the controllers it concerns - the ones that keep their memory
             // while the app is not running (LightCaps.PersistentTable, the device contract's "also while the app is not
             // running") -; it said that "the controllers" play it by themselves, which a laptop whose devices keep nothing
@@ -563,7 +563,7 @@ namespace RgbManagerForMsiLaptops.App
             };
             _powerOn.SetSelectedIndexSilent(Math.Max(0, Math.Min(2, st.PowerOnLighting)));
             _powerOn.SelectedIndexChanged += delegate { App.Settings.PowerOnLighting = Math.Max(0, Math.Min(2, _powerOn.SelectedIndex)); Save(); };
-            Row(s, L.T("Lights before the app runs"), _powerOn, !OperatingSystem.IsWindows() ? L.T("What the lights show from power-on until the app runs. On Linux it is not written at a shutdown yet.") : L.T("What the lights show from power-on until the app runs."));
+            Row(s, L.T("Lights before the app runs"), _powerOn, L.T("What the lights show from power-on until the app runs."));
             // the main brightness bound to the screen's (RgbAppContext.ConfigureScreenFollow)
             _masterScreen = Toggle(s, L.T("The main brightness follows the screen brightness"), st.MasterFollowsScreen, delegate
             {
@@ -988,7 +988,7 @@ namespace RgbManagerForMsiLaptops.App
                 string error;
                 if (!App.DeleteProfile(n, out error))
                 {
-                    if (error == null && App.SessionEnding) error = L.T("Windows is ending the session.");
+                    if (error == null && App.SessionEnding) error = OperatingSystem.IsWindows() ? L.T("Windows is ending the session.") : L.T("The computer is shutting down.");
                     Dialogs.Message(FindForm(), L.T("Delete profile"), error != null ? L.F("\"{0}\" could not be deleted: {1}", n, error) : L.F("\"{0}\" could not be deleted.", n));
                 }
             });

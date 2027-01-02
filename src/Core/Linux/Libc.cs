@@ -1,5 +1,5 @@
 // RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of RGB Manager for MSI Laptops.
 //
@@ -36,6 +36,7 @@ namespace RgbManagerForMsiLaptops.Core
 
         [DllImport("libc", SetLastError = true)] public static extern int open(string path, int flags);
         [DllImport("libc", SetLastError = true)] public static extern int close(int fd);
+        [DllImport("libc")] public static extern uint getuid();
         [DllImport("libc", SetLastError = true)] public static extern nint read(int fd, byte[] buffer, nuint count);
         [DllImport("libc", SetLastError = true)] public static extern nint write(int fd, byte[] buffer, nuint count);
         [DllImport("libc", SetLastError = true)] public static extern int ioctl(int fd, nuint request, byte[] data);
@@ -96,6 +97,16 @@ namespace RgbManagerForMsiLaptops.Core
         {
             try { return File.ReadAllText(file).Trim(); }
             catch (Exception) { return null; }
+        }
+
+        /// <summary>
+        /// A file's bytes up to where it ends. File.ReadAllBytes goes by the file's size, and a binary file of /sys says 4096
+        /// whatever is in it: that read fails with "end of file".
+        /// </summary>
+        public static byte[] Bytes(string file)
+        {
+            using (FileStream f = File.OpenRead(file))
+            using (var all = new MemoryStream()) { f.CopyTo(all); return all.ToArray(); }
         }
 
         /// <summary>A small file's whole number, or the fallback.</summary>

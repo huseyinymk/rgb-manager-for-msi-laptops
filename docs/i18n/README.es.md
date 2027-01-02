@@ -129,7 +129,7 @@ Para añadir un portátil, escribir un driver, mejorar una traducción o compila
 
 ## Licencia
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 Software libre con licencia [GPL-3.0-only](../../LICENSE), sin ninguna garantía. Licencias de las bibliotecas:
 [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)

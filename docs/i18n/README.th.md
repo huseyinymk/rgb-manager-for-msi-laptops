@@ -121,7 +121,7 @@ rmfml brightness 40
 
 ## สัญญาอนุญาต
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 ซอฟต์แวร์เสรีภายใต้สัญญาอนุญาต [GPL-3.0-only](../../LICENSE) โดยไม่มีการรับประกันใด ๆ สัญญาอนุญาตของไลบรารี: [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)
 

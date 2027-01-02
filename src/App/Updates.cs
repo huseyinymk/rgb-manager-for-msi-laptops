@@ -1,5 +1,5 @@
 // RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of RGB Manager for MSI Laptops.
 //
@@ -41,7 +41,7 @@ namespace RgbManagerForMsiLaptops.App
     /// </summary>
     public static class Updates
     {
-        public enum From { Build, Download, Winget, Store, Deb, Pacman, Archive }
+        public enum From { Build, Download, Winget, Store, Deb, Pacman, Archive, Loose }
 
         /// <summary>The repository the versions are published in, under the developer's GitHub account (Installer.DeveloperUrl). Its name is settled when the app is first published.</summary>
         const string Repository = Installer.DeveloperAccount + "/" + Installer.FileName;
@@ -72,7 +72,7 @@ namespace RgbManagerForMsiLaptops.App
                 if (!OperatingSystem.IsWindows()) return LinuxOrigin(AppContext.BaseDirectory, System.IO.Directory.Exists("/usr/share/licenses/" + Installer.FileName));
                 try { int n = 0; if (GetCurrentPackageFullName(ref n, null) != 15700) return From.Store; }   // APPMODEL_ERROR_NO_PACKAGE: no package of the Store's
                 catch (EntryPointNotFoundException) { }
-                if (!Installer.RunningInstalled) return From.Build;   // a development run, the shots
+                if (!Installer.RunningInstalled) return NotInstalled(RgbAppContext.ExePath);
                 switch (Installer.InstalledFrom)
                 {
                     case Installer.FromWinget: return From.Winget;
@@ -86,11 +86,17 @@ namespace RgbManagerForMsiLaptops.App
         static From LinuxOrigin(string folder, bool licenses)
         {
             if (folder.StartsWith("/usr/lib/", StringComparison.Ordinal)) return licenses ? From.Pacman : From.Deb;
-            return folder.EndsWith("/.local/lib/" + Installer.FileName + "/", StringComparison.Ordinal) ? From.Archive : From.Build;
+            return folder.EndsWith("/.local/lib/" + Installer.FileName + "/", StringComparison.Ordinal) ? From.Archive : NotInstalled(folder);
         }
 
-        /// <summary>Whether this copy looks for new versions on GitHub: the Store and a build have their own ways.</summary>
-        public static bool Looks(From origin) { return origin != From.Store && origin != From.Build; }
+        /// <summary>A copy that runs where it is: a build of the source code, or a downloaded file nobody installed yet.</summary>
+        static From NotInstalled(string exe) { return Installer.IsBuild(exe) ? From.Build : From.Loose; }
+
+        /// <summary>The running copy is an installed one: on Windows the one in the recorded folder, on Linux one in a folder that a package or install.sh makes.</summary>
+        public static bool Installed { get { return OperatingSystem.IsWindows() ? Installer.RunningInstalled : Looks(Origin); } }
+
+        /// <summary>Whether this copy looks for new versions on GitHub: the Store and a build have their own ways, and what is not installed has nothing to update.</summary>
+        public static bool Looks(From origin) { return origin != From.Store && origin != From.Build && origin != From.Loose; }
 
         /// <summary>Where it came from, in a sentence.</summary>
         public static string OriginText(From origin)
@@ -101,6 +107,7 @@ namespace RgbManagerForMsiLaptops.App
                 case From.Winget: return L.T("Installed with winget.");
                 case From.Deb: case From.Pacman: return L.T("Installed with the Linux package.");
                 case From.Download: case From.Archive: return L.T("Installed from a downloaded file.");
+                case From.Loose: return L.T("Not installed yet.");
                 default: return L.T("A build of the source code.");
             }
         }
@@ -115,6 +122,7 @@ namespace RgbManagerForMsiLaptops.App
                 case From.Deb: return NewFile(".deb", origin);
                 case From.Pacman: return NewFile(".pkg.tar.gz", origin);
                 case From.Archive: return NewFile(".tar.gz", origin);
+                case From.Loose: return L.T("Open the download page") + ": " + Link.Releases.Lasting;
                 default: return L.T("Settings › About offers \"Update to\" a newer build of the folder it was installed from.");
             }
         }

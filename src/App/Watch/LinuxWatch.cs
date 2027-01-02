@@ -1,5 +1,5 @@
 // RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of RGB Manager for MSI Laptops.
 //
@@ -24,6 +24,7 @@ using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Text;
 using System.Threading;
+using System.Threading.Tasks;
 using RgbManagerForMsiLaptops.Core;
 
 namespace RgbManagerForMsiLaptops.App
@@ -33,9 +34,9 @@ namespace RgbManagerForMsiLaptops.App
     /// devices and of the charger (a netlink socket), a clock that was set and a computer that woke up (a timer that such a
     /// change cancels), the keyboards (EvdevKeys) and the desktop (X11Desktop). The display and the lid have no news of their
     /// own that a program may hear without a service in between: they are read once a second, and only while a trigger asks
-    /// about the screen. The session's end is the stop signal, which the one who runs the app takes (HeadlessApp, the window).
+    /// about the screen. The lock screen and a shutdown come over D-Bus (LinuxSession); a sign-out is the stop signal, which
+    /// the one who runs the app takes (HeadlessApp, the window).
     /// Hotkeys are the desktop's here: its own settings give a key to a command ("rmfml toggle").
-    /// Run in Ubuntu under WSL alone, on a Linux laptop not yet; the lock screen is not heard (logind tells it over D-Bus).
     /// </summary>
     [SupportedOSPlatform("linux")]
     sealed class LinuxWatch : SystemWatch
@@ -47,6 +48,7 @@ namespace RgbManagerForMsiLaptops.App
         readonly byte[] _buffer = new byte[8192];
         readonly EvdevKeys _keys;
         X11Desktop _desktop;
+        LinuxSession _session;
         double _asleep;
         bool _leave, _keysOn;
         bool? _displayOn, _lidClosed;
@@ -75,7 +77,30 @@ namespace RgbManagerForMsiLaptops.App
             return -1;
         }
 
-        protected override void Begin() { _thread.Start(); }
+        protected override void Begin()
+        {
+            _thread.Start();
+            if (!Quiet) _ = ListenToSession();
+        }
+
+        // ---- the lock screen and the shutdown
+
+        async Task ListenToSession()
+        {
+            try
+            {
+                LinuxSession s = await LinuxSession.Listen(locked => Post(delegate { SessionLocked(locked); }), () => Post(ShutsDown));
+                Post(delegate { _session = s; });
+            }
+            catch (Exception ex) { App.Store.Log("Session: a locked screen and a shutdown are not heard here (" + ex.Message + ")"); }
+        }
+
+        /// <summary>The computer waits until this thread has ended: its last work lets the shutdown go on.</summary>
+        void ShutsDown()
+        {
+            OnAppNow(delegate { SessionAsks(true, "PrepareForShutdown"); });
+            OnAppNow(delegate { SessionEnd("the computer shuts down"); });
+        }
 
         protected override void Wake() { Libc.write(_wake, BitConverter.GetBytes(1UL), 8); }
 
@@ -115,6 +140,7 @@ namespace RgbManagerForMsiLaptops.App
             }
             _keys.Dispose();
             if (_desktop != null) _desktop.Dispose();
+            if (_session != null) _session.Dispose();
             foreach (int fd in new[] { _wake, _news, _clock }) if (fd >= 0) Libc.close(fd);
         }
 
@@ -248,7 +274,7 @@ namespace RgbManagerForMsiLaptops.App
             base.Dispose();
             if (!_thread.IsAlive) return;
             Post(delegate { _leave = true; });
-            _thread.Join(1000);
+            if (!Answering) _thread.Join(1000);   // (at a shutdown that thread waits for this one)
         }
     }
 }

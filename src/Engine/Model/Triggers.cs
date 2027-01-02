@@ -1,5 +1,5 @@
 // RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of RGB Manager for MSI Laptops.
 //
@@ -519,7 +519,7 @@ namespace RgbManagerForMsiLaptops.Engine
         }
 
         /// <summary>
-        /// The most seconds a Windows shutdown waits for the layers of the shutdown triggers
+        /// The most seconds a shutdown waits for the layers of the shutdown triggers
         /// (RgbAppContext.BeginShutdownTriggers): Windows ends an app about five seconds after WM_ENDSESSION, and the rest
         /// is for writing what the devices keep until the app runs again. The condition's explanation (Description) says
         /// the number; the loop self-test holds the two together.
@@ -546,12 +546,12 @@ namespace RgbManagerForMsiLaptops.Engine
                 // device plays by itself, which nothing asks - the streamed ones play as well.
                 // A sign-out fires it too, as it always did (the app sees the end of the session alike); and the lights stay
                 // dark once the layers are over (RenderLoop.BeginSessionEnd): the normal lighting came back for a moment
-                case Shutdown: return !OperatingSystem.IsWindows() ? "On Linux this does not fire yet." : "While Windows shuts down or restarts; the layers play for 2.5 seconds at the most.";
+                case Shutdown: return !OperatingSystem.IsWindows() ? "While the computer shuts down or restarts; the layers play for 2.5 seconds at the most." : "While Windows shuts down or restarts; the layers play for 2.5 seconds at the most.";
                 case Unplugged: return "When the charger is pulled out.";
                 case Plugged: return "When the charger is plugged in.";
                 case BrightnessUp: return "When the main brightness is turned up.";
                 case BrightnessDown: return "When the main brightness is turned down.";
-                case Unlocked: return !OperatingSystem.IsWindows() ? "On Linux this does not fire yet." : "When you sign back in.";
+                case Unlocked: return "When you sign back in.";
                 case ScreenOn: return "When the screen comes back on.";
                 case NetworkConnected: return "When a network connection comes up.";
                 case ProgramStarted: return "When this program starts.";
@@ -567,7 +567,7 @@ namespace RgbManagerForMsiLaptops.Engine
                 case NetworkOn: return "While any network is connected.";
                 case NetworkOff: return "While no network is connected.";
                 case ScreenOff: return "While the screen is off. The laptop then stays awake: on battery only if the switch allows it.";
-                case Locked: return !OperatingSystem.IsWindows() ? "On Linux this does not fire yet." : "While Windows is locked (Win+L).";
+                case Locked: return !OperatingSystem.IsWindows() ? "While the screen is locked." : "While Windows is locked (Win+L).";
                 case Idle: return "After this many minutes without a key or the mouse.";
                 case TimeBetween: return "Between these hours; past midnight works too.";
                 case CpuAbove: return "While the processor load is at or above this.";

@@ -1,6 +1,6 @@
 #!/bin/sh
 # RGB Manager for MSI Laptops - puts the app into the user's own folder, on a Linux there is no package for
-# Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+# Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 #
 # This file is part of RGB Manager for MSI Laptops.
 #
@@ -41,7 +41,7 @@ if [ -e /usr/lib/rgb-manager-for-msi-laptops ]; then echo "A package of the app 
 if [ "${1:-}" = --remove ]; then
     if [ -x "$command" ]; then "$command" settings autostart off >/dev/null || true; "$command" stop >/dev/null || true; fi
     rm -rf "$app"
-    rm -f "$command" "$short" "$menu" "$icon" "$service"
+    rm -f "$command" "$short" "$menu" "$icon" "$service" "${XDG_CONFIG_HOME:-$HOME/.config}/autostart/rgb-manager-for-msi-laptops.desktop"
     if [ -e "$rule" ]; then sudo rm "$rule"; fi
     echo "Removed. Your profiles and settings are still here: $data/RGB Manager for MSI Laptops"
     exit 0

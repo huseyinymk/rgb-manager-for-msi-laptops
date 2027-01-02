@@ -1,5 +1,5 @@
 // RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of RGB Manager for MSI Laptops.
 //
@@ -77,13 +77,15 @@ namespace RgbManagerForMsiLaptops.App
         /// <summary>UI shots: the pointer "comes over" / "leaves" the card of the zone with this id.</summary>
         public void TestHoverCard(string zoneId, bool on) { foreach (DeviceCard dc in _cards) if (dc.Zone.Id == zoneId) dc.Card.TestHover(on); }
 
+        const double BarWeight = 2.1;
+
         /// <summary>How much of the page a zone's card takes: a keyboard the most, a matrix, a single light, a strip less.</summary>
         static double WeightOf(ZoneInfo zone)
         {
             if (DevicePackages.Look(zone) == PackageValidator.LookTouchPad) return 2.9;
             switch (zone.Type)
             {
-                case ZoneType.Strip: return 2.1;
+                case ZoneType.Strip: return BarWeight;
                 case ZoneType.Point: return 2.9;
                 case ZoneType.Matrix: return 3.2;
                 default: return 4.5;
@@ -128,6 +130,7 @@ namespace RgbManagerForMsiLaptops.App
             // no LED numbers under a strip on the small card (ShowLabels is the strip view's alone; a keyboard draws
             // its legends as part of its picture whatever it says)
             dc.View.ShowLabels = false;
+            dc.View.Tight = true;
             dc.View.BackColor = Theme.Panel;
             dc.View.Cursor = CursorShape.Hand;
             dc.View.Click += delegate { Select(zoneId); };
@@ -177,11 +180,15 @@ namespace RgbManagerForMsiLaptops.App
             if (w < 50 || h < 50) return;
             double total = 0;
             foreach (DeviceCard dc in shown) total += dc.Weight;
+            // a bar is as wide as its height lets it be: below this height of its card it is too small to be read, so there the others share what is left
+            int least = Theme.S(120);
+            bool low = h * BarWeight / total < least;
+            if (low) foreach (DeviceCard dc in shown) if (dc.Weight == BarWeight) { h -= least; total -= BarWeight; }
             int y = pad;
             for (int i = 0; i < shown.Count; i++)
             {
                 DeviceCard dc = shown[i];
-                int ch = i == shown.Count - 1 ? (pad + ClientSize.Height - pad) - y - pad : (int)(h * dc.Weight / total);
+                int ch = i == shown.Count - 1 ? (pad + ClientSize.Height - pad) - y - pad : low && dc.Weight == BarWeight ? least : (int)(h * dc.Weight / total);
                 if (ch < Theme.S(80)) ch = Theme.S(80);
                 dc.Card.SetBounds(pad, y, w, ch);
                 LayoutCard(dc);

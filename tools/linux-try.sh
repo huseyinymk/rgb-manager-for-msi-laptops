@@ -1,6 +1,6 @@
 #!/bin/bash
 # RGB Manager for MSI Laptops - the Linux package tried as an ordinary account without a desktop has it
-# Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+# Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 #
 # This file is part of RGB Manager for MSI Laptops.
 #
@@ -21,8 +21,8 @@
 # As root, on a Linux with systemd (a virtual machine, or WSL):  bash tools/linux-try.sh rgb-manager-for-msi-laptops_debian_amd64.deb
 # (or the package for Arch on an Arch, or the archive on any). It needs python3, sudo for the archive, and what the package names.
 # It installs the package, makes the account "rgbtry" anew and works as it: no desktop, no ~/.local/share, another account's app running.
-# A laptop's lights are not needed, and none are tried. Everything the first version of this script found was wrong on
-# every Linux and had never been seen, because it had only been tried as root.
+# A laptop's lights are not needed, and none are tried: tools/linux-usb-try.py does that. An ordinary account, because what
+# is wrong for one is not seen as root.
 set -u
 failed=0
 ok() { if [ "$1" = 0 ]; then echo "ok    $2"; else echo "FAIL  $2"; failed=1; fi; }
@@ -65,6 +65,9 @@ echo "$said" | grep -q '"format": 1'; ok $? "the setup shows the report where no
 echo "$said" | grep -qF 'https://github.com/huseyinymk/rgb-manager-for-msi-laptops/issues/new?template=laptop-support.yml'; ok $? "and the address where support is asked for"
 [ -f "$data/settings.json" ]; ok $? "the settings are in the account's own folder, not in /tmp"
 as "rmfml status" | grep -q "rmfml setup"; ok $? "the status says what to do without lights"
+said=$(as "rmfml report; rmfml log 400"); echo "$said" | head -1 | grep -qF " (installed), "; ok $? "the report says that this copy is installed"
+echo "$said" | grep -qE -- "---- application start ---- \(installed copy, "; ok $? "and so does the log"
+echo "$said" | grep -q "language setting" && ! echo "$said" | grep -q "language setting Windows"; ok $? "the report names no Windows here"
 as "timeout 5 rmfml run" 2>&1 | grep -q "runs already"; ok $? "a second terminal starts no second copy"
 as "rmfml settings autostart on" >/dev/null 2>&1; as "systemctl --user is-enabled --quiet rgb-manager-for-msi-laptops"; ok $? "\"settings autostart on\" turns the service on"
 as "rmfml settings autostart" | grep -q " on "; ok $? "and the app says so"
@@ -84,6 +87,7 @@ as "script -qec 'rmfml stop; sleep 2; exec rmfml start' /dev/null" >/dev/null 2>
 if [ -S /tmp/.X11-unix/X0 ]; then
     as "rmfml stop" >/dev/null 2>&1; sleep 2
     as "export DISPLAY=:0; timeout 30 sh -c 'rmfml start | cat'" | grep -q "Lights"; ok $((PIPESTATUS[0] + PIPESTATUS[1])) "a start whose output is read ends with the command, with a desktop too"
+    as "export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$id/bus DISPLAY=:0; rmfml stop; sleep 2; rmfml start; sleep 2; busctl --user list --no-pager" 2>/dev/null | grep -q "org.kde.StatusNotifierItem-"; ok $? "its icon is given to the desktop's panel"
     as "rmfml stop" >/dev/null 2>&1; sleep 2
 else echo "      not met here: no desktop, a start with the window is not tried"; fi
 # a terminal that goes away in the middle of the setup: the app stops it (a check's lights stayed on)

@@ -1,5 +1,5 @@
 // RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of RGB Manager for MSI Laptops.
 //
@@ -163,6 +163,8 @@ namespace RgbManagerForMsiLaptops.App
             }
             _out.Table(new List<string[]> { new[] { _out.Bold(item.Key), item.Get(), L.T(item.Label) } });
             if (args.Count == 1) _out.Line("  " + _out.Dim(item.Takes));
+            string note = item.Key.StartsWith("hotkey.", StringComparison.Ordinal) ? _app.HotkeyNote() : "";
+            if (note.Length > 0) _out.Line(note.Replace("\r\n", "\n"));
         }
     }
 }

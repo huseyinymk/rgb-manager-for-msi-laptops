@@ -1,5 +1,5 @@
 ﻿# RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
-# Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+# Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 #
 # This file is part of RGB Manager for MSI Laptops.
 #

@@ -127,7 +127,7 @@ rmfml brightness 40
 
 ## লাইসেন্স
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 [GPL-3.0-only](../../LICENSE) লাইসেন্সের অধীনে মুক্ত সফটওয়্যার, কোনো ওয়ারেন্টি ছাড়া। লাইব্রেরিগুলির লাইসেন্স:
 [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)

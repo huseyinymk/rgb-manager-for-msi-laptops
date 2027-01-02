@@ -1,5 +1,5 @@
 // RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of RGB Manager for MSI Laptops.
 //
@@ -30,8 +30,7 @@ namespace RgbManagerForMsiLaptops.App
     /// The keyboards of Linux, for the effects and triggers that react to keys: /dev/input/event*, which
     /// the kernel lets only those read whom the computer's owner allowed (the group "input", as a rule) - a program that may
     /// read them hears every key typed. The app asks for nothing it does not need: they are open only while something reacts to
-    /// keys, and which key it was goes to the lights and nowhere else. The app has run in Ubuntu under WSL alone: a real
-    /// keyboard was never read this way yet.
+    /// keys, and which key it was goes to the lights and nowhere else.
     /// </summary>
     [SupportedOSPlatform("linux")]
     sealed class EvdevKeys : IDisposable

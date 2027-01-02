@@ -1,5 +1,5 @@
 // RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of RGB Manager for MSI Laptops.
 //
@@ -101,7 +101,7 @@ namespace RgbManagerForMsiLaptops.App
             App.ProfileChanged += _profileChanged;
             App.DesignChanged += _designChanged;
             App.SettingsChanged += Follow;   // "rmfml rules on" changes no profile and no design: nothing began to listen, and the rules did nothing
-            if (!Quiet) { ApplyHotkeys(); App.SettingsChanged += ApplyHotkeys; }   // (a command can set one)
+            if (!Quiet) { ApplyHotkeys(); App.SettingsChanged += ApplyHotkeys; App.HotkeyNote = () => HotkeyNote; }   // (a command can set one)
             Follow();
         }
 
@@ -154,13 +154,13 @@ namespace RgbManagerForMsiLaptops.App
         protected void OnAppNow(Action a)
         {
             var done = new ManualResetEvent(false);   // (not disposed: an app's thread that comes after the limit still sets it)
+            Answering = true;   // (before the app's thread has it: what it does may end this watch)
             App.OnUi(delegate
             {
                 try { if (!_ended) a(); }
                 catch (Exception ex) { App.Store.Log("System event: " + ex.Message); }
                 finally { done.Set(); }
             });
-            Answering = true;
             var either = new WaitHandle[] { done, _workCame };
             var waited = System.Diagnostics.Stopwatch.StartNew();
             while (WaitHandle.WaitAny(either, 200) != 0 && waited.ElapsedMilliseconds < AnswerMs) DoWork();

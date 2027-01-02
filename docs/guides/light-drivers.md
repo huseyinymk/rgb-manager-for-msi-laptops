@@ -321,7 +321,7 @@ public IList<HidInfo> FindControllers(DriverHost host)
 | `FindControllers` (`IControllerFinder`) | the start; after every device change (UI thread); the hardware information | Read only; a few milliseconds. |
 | `Open` | the scan; the LED mapping tool (UI thread), for a controller no device package drives yet | Returns at once; connects later. The tool opens such a controller once and keeps its device until the app closes. |
 | `SendFrame` | the render thread only - for a device the LED mapping tool opened itself, one thread of the tool's (the render thread never has that device) | At most `MaxFps` times a second. MUST return within a few milliseconds (the stream watch calls 40 ms "slow"). If the device is busy with a memory write, return `false` - never wait for the write. A wait of a few milliseconds for a lock that only another frame or a single report holds is fine (the SteelSeries hub waits 4 ms at most, then gives up). A slow link (a serial port, the network) hands the frame to a thread of your own and returns; that thread sends the newest frame and drops the older ones. |
-| `Compile`, `CompileLeave`, `Queue` | the render thread; at the app's exit, the thread that ends the app (the UI thread: `Compile` at a tray **Exit**, `CompileLeave` at a Windows shut-down or sign-out) | `Queue` returns at once: the write happens on your own writer thread. |
+| `Compile`, `CompileLeave`, `Queue` | the render thread; at the app's exit, the thread that ends the app (the UI thread: `Compile` at a tray **Exit**, `CompileLeave` at a shutdown or, on Windows, a sign-out) | `Queue` returns at once: the write happens on your own writer thread. |
 | `IsBusy`, `IsConnected`, `IsPresent`, `LastCommit` | the render thread, every frame | Cheap: no I/O and no waiting for it. Volatile fields (the template) or a short lock that is never held during I/O (the SteelSeries hub's) are both fine. |
 | `IsPresent`, `Status` | the device watch, four times a second (a pool thread), and the pages (UI thread) | Cheap, as above. The app learns every change from it (the start page's cards, the status strip): you raise no event. |
 | `Rescan` (`IRescannable`) | a pool thread (the test bench's too, while its stream runs) | May take the time a scan takes. It runs while frames are sent: guard what it shares with `SendFrame` (the template: its lock). |
@@ -356,7 +356,7 @@ others keep their frames, their memory writes and their exit states, and the ren
 | `Compile` | Nothing is handed over for that change. |
 | `SameAs` / `HasPrograms` | "Not the same" (the state is handed over) / "runs programs". |
 | `Queue` | The state does not count as written: the engine hands it over again, at the next frame it may write. |
-| `Compile` (a tray **Exit**) / `CompileLeave` (a Windows shut-down or sign-out), `Queue` at the exit | That device keeps what it had; the others get their exit states. |
+| `Compile` (a tray **Exit**) / `CompileLeave` (a shutdown, or a sign-out on Windows), `Queue` at the exit | That device keeps what it had; the others get their exit states. |
 | `Diagnostics()` | "diagnostics failed: …" in its place in the report. |
 | `Rescan`, `Flush`, `Dispose` | A line in the log; the other devices go on. |
 
@@ -403,11 +403,11 @@ If the controller keeps colors or programs, the engine tells you **what** it sho
    `Queue` returns at once; your writer thread writes the newest state and drops older ones not written yet.
 3. `IsBusy` is true while the writer writes; `LastCommit` changes when the memory was written (a frame on the LEDs is
    gone then - the engine sends it again).
-4. `CompileLeave` is what the device keeps after the app exits at a Windows shut-down or sign-out (a tray **Exit**
-   hands it `Compile`'s state - below): like `Compile`, and program slots the previous state used beyond the new one
-   get a harmless program, so the firmware has no old animation left. Better still, every slot your writer filled in
-   the session: the SteelSeries driver darkens each slot up to the highest it wrote, so a design of ten programs
-   followed by one of two leaves no old program in slots 3 to 10.
+4. `CompileLeave` is what the device keeps after the app exits at a shutdown, or at a sign-out on Windows (a tray
+   **Exit** hands it `Compile`'s state - below): like `Compile`, and program slots the previous state used beyond the
+   new one get a harmless program, so the firmware has no old animation left. Better still, every slot your writer
+   filled in the session: the SteelSeries driver darkens each slot up to the highest it wrote, so a design of ten
+   programs followed by one of two leaves no old program in slots 3 to 10.
 
 **The programs are the engine's model** (`DeviceProgram`, `src/Engine/Model/DeviceProgram.cs`): up to 16 color steps,
 each a fade to a color over a duration in 10 ms units, the color changing on a 160 ms tick, and an optional wave: the
@@ -428,8 +428,8 @@ pages show no "H". Declare `PersistentTable` alone if it keeps static colors.
 **What the controller keeps after the app.** At a tray **Exit** a device with a streamed zone gets `Compile` of its
 design - the streamed zones approximated by programs where the device plays them -, every other device the state still
 pending, if any, and the engine waits for `Flush`. It is `Compile` there, not `CompileLeave`: the engine hands no
-previous state and asks for no old program slot to be darkened at that exit. At a Windows shut-down or sign-out, the
-setting **Lights before the app runs** (Settings › General) chooses what the memory holds, each through
+previous state and asks for no old program slot to be darkened at that exit. At a shutdown, and on Windows at a sign-out
+too, the setting **Lights before the app runs** (Settings › General) chooses what the memory holds, each through
 `CompileLeave`: **Dark** (the default), **Start-up animation (in-device version)** or **Normal lighting (in-device
 version)**. Once the profile's shutdown triggers have played, the engine hands every device with a memory its dark
 state at once - `CompileLeave` with a dark still, from the render thread, while the app still runs - and with **Dark**

@@ -1,5 +1,5 @@
 // RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of RGB Manager for MSI Laptops.
 //
@@ -64,7 +64,7 @@ namespace RgbManagerForMsiLaptops.App
             get
             {
                 return L.T("The links in my projects are first asked of my own domain, yamakoglu.com. When an address changes, I can correct the link without publishing a new version.") + "\r\n\r\n"
-                    + L.T("Normally my server answers with the expected address, and the page opens at once. If my user name changes, or the repository moves or is closed, I enter the new address on my server. The version you have does not know that address, so it asks you. A new address is not opened before you confirm it.")
+                    + L.T("Normally my server answers with the expected address, and the page opens at once. If my user name changes, or the repository moves or is closed, I enter the new address on my server. The version you have does not know that address, so it asks you. A new address is not opened before you confirm it.") + "\r\n\r\n" + L.T("Once you confirm where the repository is now, its other links follow without a question.")
                     + "\r\n\r\n" + Installer.DeveloperName;
             }
         }

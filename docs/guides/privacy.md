@@ -35,7 +35,8 @@ It protects the links against a change of address.
 
 For each link, the app's source code already trusts one address, and the app still asks yamakoglu.com for it. If the
 answer is the address the app expects, it is used directly. If it is another one than the source code has, the app
-shows it to you, asks you to check it, and uses it only if you confirm.
+shows it to you, asks you to check it, and uses it only if you confirm. Once you confirm where the repository is now,
+its other links follow without a question.
 
 This keeps the links valid if, for example, this repository on GitHub moves or the address of the developer's profile
 changes. You can think of it as a link shortener.

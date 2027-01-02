@@ -128,7 +128,7 @@ To add a laptop, write a driver, improve a translation or build the app yourself
 
 ## License
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 Free software under the [GPL-3.0-only](LICENSE) license, without any warranty. Licenses of the libraries:
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)

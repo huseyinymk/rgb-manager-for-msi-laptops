@@ -130,7 +130,7 @@ Untuk menambahkan laptop, menulis driver, memperbaiki terjemahan, atau membangun
 
 ## Lisensi
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 Perangkat lunak bebas dengan lisensi [GPL-3.0-only](../../LICENSE), tanpa jaminan apa pun. Lisensi pustaka yang
 dipakai: [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)

@@ -1,5 +1,5 @@
 // RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of RGB Manager for MSI Laptops.
 //
@@ -414,11 +414,14 @@ namespace RgbManagerForMsiLaptops.App
             if (!_layoutDue) LayOut();
         }
         bool _layoutDue, _given;   // _given: the view has got its LEDs
+        /// <summary>In a low view the picture gets some of the room that is kept free around it.</summary>
+        public bool Tight;
 
         void LayOut()
         {
             _layoutDue = false;
             int pad = Theme.S(12);
+            if (Tight) pad = Math.Min(pad, ClientRectangle.Height / 8);
             Rectangle r = ClientRectangle;
             r.Inflate(-pad, -pad);
             if (r.Width < 4) r.Width = 4;

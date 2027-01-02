@@ -129,7 +129,7 @@ sai, [hãy báo tại đây](https://github.com/huseyinymk/rgb-manager-for-msi-l
 
 ## Giấy phép
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 Phần mềm tự do theo giấy phép [GPL-3.0-only](../../LICENSE), không kèm bất kỳ bảo hành nào. Giấy phép của các thư
 viện: [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)

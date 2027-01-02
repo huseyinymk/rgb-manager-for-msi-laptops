@@ -1,5 +1,5 @@
 // RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of RGB Manager for MSI Laptops.
 //
@@ -59,6 +59,7 @@ namespace RgbManagerForMsiLaptops.App
             _icon = new Avalonia.Controls.TrayIcon { ToolTipText = text, Menu = _menu, IsVisible = false };
             if (Ui.Form.Icon != null) using (var s = new System.IO.MemoryStream(Ui.Form.Icon)) _icon.Icon = new Avalonia.Controls.WindowIcon(s);
             _icon.Clicked += delegate { RaiseActivated(); };
+            Avalonia.Controls.TrayIcon.SetIcons(Avalonia.Application.Current, new Avalonia.Controls.TrayIcons { _icon });   // (one that is not in the application's list is never made)
         }
 
         public override bool Visible { get { return _icon.IsVisible; } set { if (value) MenuChanged(); _icon.IsVisible = value; } }

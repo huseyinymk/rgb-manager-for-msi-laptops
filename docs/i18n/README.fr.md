@@ -133,7 +133,7 @@ Pour ajouter un ordinateur, écrire un pilote, améliorer une traduction ou comp
 
 ## Licence
 
-Copyright (C) 2026 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
+Copyright (C) 2026, 2027 Hüseyin Yamakoğlu · [huseyin@yamakoglu.com](mailto:huseyin@yamakoglu.com)
 
 Logiciel libre sous licence [GPL-3.0-only](../../LICENSE), sans aucune garantie. Licences des bibliothèques&nbsp;:
 [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)

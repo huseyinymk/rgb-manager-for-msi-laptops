@@ -1,5 +1,5 @@
 // RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of RGB Manager for MSI Laptops.
 //
@@ -90,7 +90,8 @@ namespace RgbManagerForMsiLaptops.App
             _app.ExitRequested += delegate { Ui.Application.Post(OnTrayExit); };
             _watch = SystemWatch.Of(app);
             _watch.BeforeSave = CaptureWindowSettings;
-            _watch.SessionEnds = delegate(StopMode mode) { _stopMode = mode; ShutdownCore(); };
+            // (Windows ends the process itself once it is answered; Linux waits for it)
+            _watch.SessionEnds = delegate(StopMode mode) { _stopMode = mode; ShutdownCore(); if (OperatingSystem.IsLinux()) Application.Exit(); };
             _watch.CloseAsked = ExitApplication;
             _watch.DevicesChanged = CheckNewControllers;
             // (ApplyLook - but the welcome shows the prints one after the other, and takes the settings' as it is left)

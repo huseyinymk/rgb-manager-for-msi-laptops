@@ -1,5 +1,5 @@
 // RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of RGB Manager for MSI Laptops.
 //
@@ -218,7 +218,7 @@ namespace RgbManagerForMsiLaptops.Engine
     /// A controller a light driver has opened. Called by the engine: SendFrame / Compile / Queue from the
     /// render thread (CompileLeave too, for the dark state of a session's end: WriteSessionLeave), the rest from any
     /// thread - and (missing here, the guide's section 5 has them) at the app's exit Compile (a
-    /// tray Exit) or CompileLeave (a Windows shut-down or sign-out: a tray Exit was named
+    /// tray Exit) or CompileLeave (a shutdown, or a sign-out on Windows: a tray Exit was named
     /// with CompileLeave) and Queue from the thread that ends the app (the UI thread at both: RenderLoop.Stop), and
     /// SendFrame of a device the LED mapping tool opened itself from a thread of the tool's (the render thread never has
     /// that device). Members must not throw; the engine guards every call anyway, falls back
@@ -264,7 +264,7 @@ namespace RgbManagerForMsiLaptops.Engine
         DeviceState Compile(StillDescription still);
 
         /// <summary>
-        /// Compiles what the device should hold after a Windows shut-down or sign-out - the exit's dark or leave-behind
+        /// Compiles what the device should hold after a shutdown, or a sign-out on Windows - the exit's dark or leave-behind
         /// state (RenderLoop: StopMode.Dark / LeaveBehind), and the dark state a session's end hands over at once while the
         /// app still runs (WriteSessionLeave): like Compile, and the program slots that <paramref name="previous"/> used
         /// beyond the new state get a black program, so the firmware has no old animation to show at the next power-on.

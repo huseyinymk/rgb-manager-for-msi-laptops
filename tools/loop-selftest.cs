@@ -1,5 +1,5 @@
 // RGB Manager for MSI Laptops - lighting for the keyboards, light bars and lid logos of MSI laptops
-// Copyright (C) 2026 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
+// Copyright (C) 2026, 2027 Hüseyin Yamakoğlu <huseyin@yamakoglu.com>
 //
 // This file is part of RGB Manager for MSI Laptops.
 //
@@ -2612,6 +2612,7 @@ static partial class LoopSelfTest
                 LedKeeperWatchTests(app);
                 LiveIconTests(); SiteMarkTests();
                 NotificationAreaIconTests();
+                OneWindowTests();
                 ExplainTipTests();
                 AuditControlTests(host, app);   // findings in the controls and views
                 ScheduleWhileDirtyTests(app);   // the last: it changes the brightness and the profile for a moment
@@ -3756,18 +3757,63 @@ static partial class LoopSelfTest
             IntPtr hwnd = ((RgbManagerForMsiLaptops.Ui.MessageWindow)it.GetField("_window", any).GetValue(icon)).Handle;
             const int callback = 0x0400 + 0x200, up = 0x0202, doubleClick = 0x0203;
             SendMessage(hwnd, callback, IntPtr.Zero, (IntPtr)up);
+            int inside = opened;
+            RgbManagerForMsiLaptops.Ui.Application.DoEvents();
             int afterClick = opened;
             SendMessage(hwnd, callback, IntPtr.Zero, (IntPtr)doubleClick);
             SendMessage(hwnd, callback, IntPtr.Zero, (IntPtr)up);
+            RgbManagerForMsiLaptops.Ui.Application.DoEvents();
             int afterDouble = opened;
             SendMessage(hwnd, callback, IntPtr.Zero, (IntPtr)up);
+            RgbManagerForMsiLaptops.Ui.Application.DoEvents();
             int afterAnother = opened;
             bool added = (bool)it.GetField("_added", any).GetValue(icon);
             ((IDisposable)icon).Dispose();
             Check(afterClick == 1 && afterDouble == 2 && afterAnother == 3 && !added,
                   "a click opens the app once, a double click once more (not twice), a click after it again (clicks " + afterClick + "/" + afterDouble + "/" + afterAnother + ")");
+            Check(inside == 0, "what a click on the icon opens waits for its turn: Windows hands the click over in the middle of whatever the thread waits for (" + inside + " opened inside the message)");
         }
         catch (Exception ex) { Check(false, "the notification-area icon: " + (ex.InnerException ?? ex).Message); }
+    }
+
+    /// <summary>
+    /// A form has one window on the screen, however often it is asked to show itself: the system hands over messages while it
+    /// makes a window, and a second click that came then made the form a second window - the first one stayed on the screen with
+    /// a picture that never changed again.
+    /// </summary>
+    static void OneWindowTests()
+    {
+        Console.WriteLine("---- one window for a form");
+        RgbManagerForMsiLaptops.Ui.IPlatform real = RgbManagerForMsiLaptops.Ui.Application.Platform;
+        var platform = (ClickedPlatform)System.Reflection.DispatchProxy.Create(typeof(RgbManagerForMsiLaptops.Ui.IPlatform), typeof(ClickedPlatform));
+        platform.Real = real;
+        var f = new RgbManagerForMsiLaptops.Ui.Form();
+        int shown = 0;
+        f.Shown += delegate { shown++; };
+        platform.Inside = f.Show;
+        string failed = "";
+        try
+        {
+            RgbManagerForMsiLaptops.Ui.Application.Start((RgbManagerForMsiLaptops.Ui.IPlatform)(object)platform);
+            f.Show();
+        }
+        catch (Exception ex) { failed = ", " + ex.Message; }
+        finally { RgbManagerForMsiLaptops.Ui.Application.Start(real); }
+        bool visible = f.Visible && f.IsActive;
+        f.Close();
+        Check(platform.Made == 1 && shown == 1 && visible && failed == "", "a form asked to show itself while its window is being made gets one window (" + platform.Made + " made, shown " + shown + " times" + failed + ")");
+    }
+
+    /// <summary>The platform of the window checks, where a click comes while a window is being made. (Open for DispatchProxy, which makes a type of it.)</summary>
+    public class ClickedPlatform : System.Reflection.DispatchProxy
+    {
+        public RgbManagerForMsiLaptops.Ui.IPlatform Real; public Action Inside; public int Made;
+        protected override object Invoke(System.Reflection.MethodInfo m, object[] args)
+        {
+            object made = m.Invoke(Real, args);
+            if (m.Name == "NewHost") { Made++; Action a = Inside; Inside = null; if (a != null) a(); }
+            return made;
+        }
     }
 
     /// <summary>
@@ -4069,6 +4115,45 @@ static partial class LoopSelfTest
                   "the first card follows the main brightness (the zone follows it: " + follows + "): at 40 % \"" + at40 + "\" (want " + want40 + "), one preview frame after 65 % \"" + at65 + "\" (want " + want65 + ")");
         }
         catch (Exception ex) { Check(false, "the start page's card brightness (" + (ex.InnerException ?? ex).Message + ")"); }
+
+        // the smallest window on a laptop with many lights: a strip's picture is wide enough to be read, whatever else has a card.
+        // By the weights alone the bar of four lights got a picture of some 25 pixels
+        try
+        {
+            string zoneError;
+            ZoneInfo pad = DevicePackages.Zone(PackageStore.BuiltIn.Find("5-light-touch-pad-lid-logo"), "touch-pad", null, out zoneError);
+            System.Reflection.BindingFlags inside = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+            var sizes = new List<string>(); bool readable = true, whole = true;
+            foreach (int lights in new[] { 4, 3, 2 })
+                foreach (var window in new[] { new System.Drawing.Size(AppSettings.MinWindowWidth, AppSettings.MinWindowHeight), new System.Drawing.Size(1280, 800) })
+                    using (var page = new RgbManagerForMsiLaptops.App.HomePage(app))
+                    {
+                        System.Reflection.FieldInfo field = page.GetType().GetField("_cards", inside);
+                        var cards = new List<object>(); foreach (object c in (System.Array)field.GetValue(page)) cards.Add(c);
+                        if (lights == 4) cards.Add(page.GetType().GetMethod("MakeCard", inside).Invoke(page, new object[] { pad, "x", RgbManagerForMsiLaptops.App.ZoneViews.Create(pad), CallStatic(page.GetType(), "WeightOf", pad) }));
+                        while (cards.Count > lights) cards.RemoveAt(cards.Count - 1);
+                        System.Array all = System.Array.CreateInstance(cards[0].GetType(), cards.Count);
+                        for (int i = 0; i < cards.Count; i++) all.SetValue(cards[i], i);
+                        field.SetValue(page, all);
+                        page.Size = new System.Drawing.Size(RgbManagerForMsiLaptops.App.Theme.S(window.Width), RgbManagerForMsiLaptops.App.Theme.S(window.Height - 56));   // (without the window's header)
+                        page.GetType().GetMethod("LayoutCards", inside).Invoke(page, null);
+                        string one = lights + " lights in " + window.Width + " x " + window.Height + ":"; int bottom = 0;
+                        foreach (object c in cards)
+                        {
+                            var view = (RgbManagerForMsiLaptops.App.LedViewBase)FieldOf(c, "View"); var card = (RgbManagerForMsiLaptops.Ui.Control)FieldOf(c, "Card");
+                            view.SetFrame(new byte[view.Leds.Length * 3]);
+                            using (var b = new RgbManagerForMsiLaptops.Ui.Bitmap(view.Width, view.Height)) view.DrawToBitmap(b, new System.Drawing.Rectangle(0, 0, view.Width, view.Height));
+                            one += " " + view.HeroRect.Width + "x" + view.HeroRect.Height;
+                            if (((ZoneInfo)FieldOf(c, "Zone")).Id == "bar" && view.HeroRect.Width < RgbManagerForMsiLaptops.App.Theme.S(400)) readable = false;
+                            if (view.HeroRect.Width < RgbManagerForMsiLaptops.App.Theme.S(50)) readable = false;
+                            bottom = card.Bottom;
+                        }
+                        if (bottom > page.Height) whole = false;
+                        sizes.Add(one + (bottom > page.Height ? " (" + (bottom - page.Height) + " below the page)" : ""));
+                    }
+            Check(readable && whole, "the start page's pictures can be read with up to four lights, in the smallest window too (" + string.Join("; ", sizes.ToArray()) + ")");
+        }
+        catch (Exception ex) { Check(false, "the start page's pictures in the smallest window (" + (ex.InnerException ?? ex).Message + ")"); }
 
         // Ctrl+Z right after a selection change - before its undo snapshot's moment - takes back that change alone,
         // and Redo brings it back: it took back the layer added before it too, and the change fell out of the history
@@ -19924,7 +20009,7 @@ static partial class LoopSelfTest
             foreach (string command in new[] { "profile " + timedName, "next", "prev" })
             {
                 string got = app.RunCommand(command);
-                if (got != "ERR Windows is ending the session" || !shows(mine)) wrong.Add("\"" + command + "\" answered \"" + got + "\", the profile " + app.CurrentProfileName);
+                if (got != (OperatingSystem.IsWindows() ? "ERR Windows is ending the session" : "ERR the computer is shutting down") || !shows(mine)) wrong.Add("\"" + command + "\" answered \"" + got + "\", the profile " + app.CurrentProfileName);
             }
             // the active profile is not deleted: the first of the list could not take its place
             string error;
@@ -23070,7 +23155,7 @@ static partial class LoopSelfTest
         // repository's files (whoever is given the exe is given them)
         {
             Func<string, string> file = delegate(string name) { return File.ReadAllText(Path.Combine(Environment.GetEnvironmentVariable("RMFML_REPO"), name)); };
-            Check(RgbManagerForMsiLaptops.App.Installer.Copyright == "Copyright © 2026 Hüseyin Yamakoğlu"
+            Check(RgbManagerForMsiLaptops.App.Installer.Copyright == "Copyright © 2026, 2027 Hüseyin Yamakoğlu"
                   && RgbManagerForMsiLaptops.App.Assets.License == file("LICENSE") && RgbManagerForMsiLaptops.App.Assets.License.Contains("Version 3, 29 June 2007")
                   && RgbManagerForMsiLaptops.App.Assets.ThirdParty == file("THIRD-PARTY-NOTICES.md"),
                   "the copyright line (" + RgbManagerForMsiLaptops.App.Installer.Copyright + "), and the license and the other makers' licenses in the exe, word for word");
@@ -26262,6 +26347,28 @@ static partial class LoopSelfTest
         string ownText = RgbManagerForMsiLaptops.App.Updates.Readable(own, heads);
         Check(!System.Text.RegularExpressions.Regex.IsMatch(ownText, @"[#`]|\]\(|\*\*") && ownText.Contains("•  Animation editor: "), "the changelog itself reads without a mark left in it");
 
+        // GitHub shows every line end of a release's text: the workflow that hands it over has to join the wrapped lines
+        string bash = OperatingSystem.IsWindows() ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Git", "bin", "bash.exe") : "/bin/bash";
+        if (!File.Exists(bash)) Console.WriteLine("info  the release's text is not tried: no " + bash);
+        else
+        {
+            string flow = File.ReadAllText(Path.Combine(SelfTestShared.Repo.Root, ".github", "workflows", "build.yml")); int from = flow.IndexOf("awk -v h=", StringComparison.Ordinal), to = flow.IndexOf("> ../notes.md", StringComparison.Ordinal);
+            var split = new List<string>(); string lost = "";
+            foreach (string version in new[] { RgbManagerForMsiLaptops.App.Installer.Version, "1.0.0" })
+            {
+                var start = new System.Diagnostics.ProcessStartInfo(bash) { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, StandardOutputEncoding = Encoding.UTF8, WorkingDirectory = Path.Combine(SelfTestShared.Repo.Root, "docs") };
+                start.ArgumentList.Add("-c"); start.ArgumentList.Add(flow.Substring(from, to - from));
+                foreach (var v in new[] { new[] { "v", version }, new[] { "GITHUB_SERVER_URL", "https://github.com" }, new[] { "GITHUB_REPOSITORY", "a/b" }, new[] { "GITHUB_REF_NAME", "v" + version } }) start.Environment[v[0]] = v[1];
+                string notes; using (var p = System.Diagnostics.Process.Start(start)) { notes = p.StandardOutput.ReadToEnd().Replace("\r", ""); p.WaitForExit(); }
+                string before = "";
+                foreach (string line in notes.Split('\n')) { if (line != "" && before != "" && !line.StartsWith("- ", StringComparison.Ordinal)) split.Add(line.Trim()); before = line; }
+                int begins = own.IndexOf("## [" + version + "]", StringComparison.Ordinal), ends = own.IndexOf("\n## [", begins, StringComparison.Ordinal); if (ends < 0) ends = own.IndexOf("\n[", begins, StringComparison.Ordinal);
+                string part = own.Substring(own.IndexOf('\n', begins), ends - own.IndexOf('\n', begins));
+                if (notes.Trim() == "" || RgbManagerForMsiLaptops.App.Updates.Readable(part, heads).Trim() != RgbManagerForMsiLaptops.App.Updates.Readable(notes, heads).Trim()) lost += " " + version;
+            }
+            Check(split.Count == 0 && lost == "", "the text of a release has no line end inside a sentence, and nothing is lost (" + split.Count + " broken" + (split.Count > 0 ? ", the first before: " + split[0] : "") + "; another text:" + (lost == "" ? " none" : lost) + ")");
+        }
+
         var file = new byte[300000]; new Random(5).NextBytes(file);
         string sum = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(file)).ToLowerInvariant(), folder = Path.Combine(Path.GetTempPath(), "update-test-" + Guid.NewGuid().ToString("N")), why;
         Func<string, RgbManagerForMsiLaptops.App.Updates.Release> release = delegate(string address) { return new RgbManagerForMsiLaptops.App.Updates.Release { Version = "99.0.0", Page = RgbManagerForMsiLaptops.App.Updates.ReleasesPage, Notes = "## 99.0.0\n### Added\n- Something new", File = address, Size = file.Length, Sha256 = sum }; };
@@ -26398,6 +26505,7 @@ static partial class LoopSelfTest
         SendMessage(hwnd, 0x0400 + 0x200, IntPtr.Zero, (IntPtr)0x0405);
         icon.ShowBalloon("t", "x", null);
         SendMessage(hwnd, 0x0400 + 0x200, IntPtr.Zero, (IntPtr)0x0405);
+        RgbManagerForMsiLaptops.Ui.Application.DoEvents();
         icon.Dispose();
         Check(clicked == 1 && activated == 0, "a click on the notification opens what it tells of, and nothing where it tells of nothing to open (" + clicked + ", " + activated + ")");
 
@@ -26522,6 +26630,19 @@ static partial class LoopSelfTest
             source.Confirm(s, repo); after.Add(s.MovedLinks.Count.ToString());
             Check(string.Join("; ", after.ToArray()) == moved + "; known; " + moved + ", asks about " + moved + "-2; " + moved + "; 0", "a confirmed address is not asked about again, the app's own never, a third one is (" + string.Join("; ", after.ToArray()) + ")");
 
+            // one question for a repository that moved: its other links follow, one of another repository or a changed user asks as before
+            source.Confirm(s, moved);
+            Func<RgbManagerForMsiLaptops.App.Link, string, string> goesTo = delegate(RgbManagerForMsiLaptops.App.Link link, string to) { using (SameAnswer server = leads(to)) { serverField.SetValue(null, server.Address); string asked2, at2 = link.Find(s, out asked2); return at2 == to && asked2 == null ? "follows" : asked2 == to ? "asks" : at2 + " " + asked2; } };
+            // (an address that climbs out of the repository it begins with: what is opened is asked about, or it is none)
+            Func<string, string> climbs = delegate(string to) { using (SameAnswer server = leads(to)) { serverField.SetValue(null, server.Address); string asked2, at2 = RgbManagerForMsiLaptops.App.Link.Releases.Find(s, out asked2); return at2.Contains("someone") ? "OPENS " + at2 : "safe"; } };
+            string movedApi = moved.Replace("https://github.com/", "https://api.github.com/repos/") + "/releases";
+            string together = goesTo(RgbManagerForMsiLaptops.App.Link.Releases, moved + "/releases") + " " + goesTo(RgbManagerForMsiLaptops.App.Link.Report, moved + "/issues/new") + " " + goesTo(RgbManagerForMsiLaptops.App.Link.NewVersions, movedApi) + ", "
+                + goesTo(RgbManagerForMsiLaptops.App.Link.Releases, moved + "-2/releases") + " " + goesTo(RgbManagerForMsiLaptops.App.Link.Releases, "https://github.com.example.com/" + moved.Substring(19) + "/releases") + " " + goesTo(RgbManagerForMsiLaptops.App.Link.Developer, "https://github.com/another-name")
+                + " " + climbs(moved + "/../../someone/else/releases") + " " + climbs(moved + "/%2e%2e/%2E%2E/someone/else/releases") + " " + climbs(moved + "/..%2f..%2fsomeone/else");
+            s.MovedLinks = new Dictionary<string, string>();
+            string alone = goesTo(RgbManagerForMsiLaptops.App.Link.Releases, moved + "/releases"); serverField.SetValue(null, null);
+            Check(together == "follows follows follows, asks asks asks safe safe safe" && alone == "asks", "the links of a repository whose new place was confirmed follow it, others ask (" + together + "; nothing confirmed: " + alone + ")");
+
             // a press: found on a thread of its own, then opened - or asked about, and opened when it is confirmed
             Func<string, string, string> pressed = delegate(string to, string answer)
             {
@@ -26641,7 +26762,7 @@ static partial class LoopSelfTest
                 // under them the two lines of the license, and nothing more
                 var labels = new List<RgbManagerForMsiLaptops.App.DarkLabel>(); Collect(button("License").Parent.Parent, labels);
                 string lines = string.Join(" | ", labels.FindAll(l => !(l.Parent.GetType().Name == "AboutHead")).ConvertAll(l => l.Text).ToArray());
-                Check(lines == "Copyright © 2026 Hüseyin Yamakoğlu | Licensed under the GNU GPL 3.0", "the About page says whose the app is and its license in two lines (" + lines + ")");
+                Check(lines == "Copyright © 2026, 2027 Hüseyin Yamakoğlu | Licensed under the GNU GPL 3.0", "the About page says whose the app is and its license in two lines (" + lines + ")");
 
                 // GitHub's mark as GitHub gives it out: its white at full opacity, whatever the button's state
                 var mark = RgbManagerForMsiLaptops.App.UiUtil.LoadEmbeddedImage("RgbManagerForMsiLaptops.App.github-icon.png");
@@ -26911,6 +27032,17 @@ static partial class LoopSelfTest
             if (OperatingSystem.IsWindows())
             {
                 ok("settings hotkey.lights alt+ctrl+f9", () => app.Settings.HotkeyToggleLights == "Ctrl+Alt+F9");
+                // another program may hold it: the terminal says what the window says under its boxes, and only where a hotkey is asked about
+                System.Reflection.FieldInfo noteOf = app.GetType().GetField("HotkeyNote"); string held = "In use by another program (not registered): Ctrl+Alt+F9 (Lights off / on)";
+                if (noteOf == null) Check(false, "a hotkey another program holds is told of in the terminal (no such note)");
+                else
+                {
+                    object noteWas = noteOf.GetValue(app); noteOf.SetValue(app, (Func<string>)(() => held));
+                    Func<string, string> says2 = line => { run(line); return text; };
+                    string set1 = says2("settings hotkey.lights alt+ctrl+f9"), read1 = says2("settings hotkey.lights"), other1 = says2("settings fps");
+                    noteOf.SetValue(app, noteWas);
+                    Check(set1.Contains(held) && read1.Contains(held) && !other1.Contains(held), "a hotkey another program holds is told of in the terminal (" + set1.Trim() + ")");
+                }
                 refused("settings hotkey.lights win+f9", "is no hotkey");
                 // what the window's box refuses: such a key typed in no program any more
                 refused("settings hotkey.lights a", "can only be an F-key");
@@ -28944,10 +29076,14 @@ static partial class LoopSelfTest
                 object origin = fromFolder.Invoke(null, new object[] { folder, licenses });
                 return origin + ": " + CallStatic(typeof(RgbManagerForMsiLaptops.App.Updates), "HowText", origin);
             };
-            string debian = way("/usr/lib/rgb-manager-for-msi-laptops/", false), arch = way("/usr/lib/rgb-manager-for-msi-laptops/", true), own2 = way("/home/me/.local/lib/rgb-manager-for-msi-laptops/", false), tree = way("/home/me/code/bin/", false);
+            string debian = way("/usr/lib/rgb-manager-for-msi-laptops/", false), arch = way("/usr/lib/rgb-manager-for-msi-laptops/", true), own2 = way("/home/me/.local/lib/rgb-manager-for-msi-laptops/", false), tree = way(checkout + "/bin/", false), unpacked = way(loose + "/", false);
             Check(debian.StartsWith("Deb: ", StringComparison.Ordinal) && debian.Contains("sudo apt install ./rgb-manager-for-msi-laptops_debian_amd64.deb") && arch.StartsWith("Pacman: ", StringComparison.Ordinal) && arch.Contains("sudo pacman -U rgb-manager-for-msi-laptops_arch_x86_64.pkg.tar.gz")
                   && own2.StartsWith("Archive: ", StringComparison.Ordinal) && own2.Contains("tar xf rgb-manager-for-msi-laptops_linux_x64.tar.gz && ./rgb-manager-for-msi-laptops/install.sh") && tree.StartsWith("Build: ", StringComparison.Ordinal),
                   "each Linux package says how a newer version is installed (" + debian + " / " + arch + " / " + own2 + " / " + tree + ")");
+            // a downloaded file that was started and not installed called itself a build of the source code
+            string here = RgbManagerForMsiLaptops.App.Updates.OriginText(RgbManagerForMsiLaptops.App.Updates.Origin);
+            Check(unpacked.StartsWith("Loose: ", StringComparison.Ordinal) && unpacked.Contains("https://yamakoglu.com/r/rmfml-releases") && here == "Not installed yet." && !RgbManagerForMsiLaptops.App.Updates.Looks(RgbManagerForMsiLaptops.App.Updates.Origin),
+                  "a copy that is not installed says so, and where the newest version is (" + unpacked + "; this one: " + here + ")");
             // a release's files keep their names from version to version: the workflow gives them, and every README says them
             string repository = SelfTestShared.Repo.Root, notSaid = "";
             var pages = new List<string>(Directory.GetFiles(Path.Combine(repository, "docs", "i18n"), "README.*.md")) { Path.Combine(repository, "README.md") };
@@ -30913,6 +31049,11 @@ static partial class LoopSelfTest
             File.WriteAllText(file, "[Desktop Entry]\nExec=rmfml start\nX-GNOME-Autostart-enabled=false\n"); bool gnome = shown();
             File.WriteAllText(file, "[Desktop Entry]\nExec=rmfml start\nHidden=true\n"); bool hidden = shown();
             Check(there && !gnome && !hidden, "switched off in a Linux desktop's list, the start is off in the app (" + there + ", " + gnome + ", " + hidden + ")");
+            // ...and the app's switch is that list's: off, the entry stays in it, for every desktop's word for it; on again, none of these is left
+            Func<bool, string> turned = delegate(bool on) { bool done = (bool)CallStatic(linux, "Switch", on); string t = File.Exists(file) ? File.ReadAllText(file) : ""; return done + " " + shown() + (t.Contains("\nHidden=true\n") ? " hidden" : "") + (t.Contains("\nX-GNOME-Autostart-enabled=false\n") ? " off" : "") + (t.Contains("\nExec=") ? " kept" : ""); };
+            File.WriteAllText(file, "[Desktop Entry]\nExec=rmfml start\nX-GNOME-Autostart-enabled=true\n");
+            string off = turned(false), onAgain = turned(true); File.Delete(file); string nothing = turned(false);
+            Check(off == "True False hidden off kept" && onAgain == "True True kept" && nothing == "True False", "the app's switch turns the entry off in the desktop's list and leaves it there (" + off + "; " + onAgain + "; without an entry: " + nothing + ")");
         }
         finally { Environment.SetEnvironmentVariable("XDG_CONFIG_HOME", was); Directory.Delete(config, true); }
 
